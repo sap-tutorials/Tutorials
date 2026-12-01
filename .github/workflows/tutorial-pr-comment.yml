@@ -1,12 +1,14 @@
 name: Tutorial PR Comment
 on:
   workflow_run:
-    workflows: ["Tutorial PR Checks"]
-    types: [completed]
+    workflows: [ "Tutorial PR Checks" ]
+    types: [ completed ]
 jobs:
   comment:
-    uses: sap-tutorials/tutorial-ci/.github/workflows/post-results.yml@v1
+    uses: sap-tutorials/tutorial-ci/.github/workflows/post-results.yml@97a261e1464cc5c99bfd9f960f2159a4bbce7dfa # reviewed release
     permissions:
       actions: read
       contents: read
     secrets: inherit
+    with:
+      ci_ref: 97a261e1464cc5c99bfd9f960f2159a4bbce7dfa
