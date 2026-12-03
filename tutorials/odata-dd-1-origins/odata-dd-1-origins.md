@@ -162,7 +162,6 @@ Here's an example of the Atom format, representing the weblog at <https://qmacro
     <content type="html">&lt;p&gt;(Get to all the parts in this series via the &lt;a href=&quot;https://qmacro.org/blog/posts/2026/01/01/modules-modularity-and-reuse-in-cds-models/&quot;&gt;series post&lt;/a&gt;.)&lt;/p&gt;
       &lt;p&gt;In &lt;a href=&quot;https://qmacro.org/blog/posts/2026/01/01/modules-modularity-and-reuse-in-cds-models-part-1-an-introduction/#wrapping-up&quot;&gt;
       ... (the rest of the blog post content)
-1&lt;/a&gt;
     </content>
   </entry>
 </feed>
@@ -182,7 +181,7 @@ feed
   +-- ...
 ```
 
-While the XML representation of RSS is not namespaced, Atom's is - notice the non-qualified (i.e. default) `xmlns` attribute in the opening `<feed>` tag:
+While, in the XML representation, the core RSS elements are not namespaced, Atom's are - notice the non-qualified (i.e. default) `xmlns` attribute in the opening `<feed>` tag:
 
 ```xml
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
@@ -225,7 +224,7 @@ The Atom Publishing Protocol specification also includes the concept of a servic
 </service>
 ```
 
-You will see that these fundamental building blocks of Atom are alive and well in the OData protocol today. In fact, this example Atom Publishing Protocol service document ... was taken from an [OData Specification Document](https://docs.oasis-open.org/odata/odata-atom-format/v4.0/cs01/odata-atom-format-v4.0-cs01.html#_Toc365464533).
+You will see that these fundamental building blocks of Atom are alive and well in the OData protocol today. In fact, this example Atom Publishing Protocol service document is from an [OData Specification Document](https://docs.oasis-open.org/odata/odata-atom-format/v4.0/cs01/odata-atom-format-v4.0-cs01.html#_Toc365464533).
 
 ### Consider the basics of OData
 

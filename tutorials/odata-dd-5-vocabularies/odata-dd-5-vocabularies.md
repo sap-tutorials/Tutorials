@@ -49,16 +49,16 @@ Here's what the relevant section of the wrapper in [the Northbreeze OData servic
 </edmx:Edmx>
 ```
 
-What are these references? Well, section [3.3 Element edmx:Reference](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752504) of the CSDL standards document is helpful here (as well as section [3.1 Element edmx:Edmx](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752504) telling us that there can be zero or more of them within an `<edmx:Edmx>` element).
+What are these references? Well, section [3.3 Element edmx:Reference](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752504) of the CSDL standards document is helpful here (as well as section [3.1 Element edmx:Edmx](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752501) telling us that there can be zero or more of them within an `<edmx:Edmx>` element).
 
 Basically, `edmx:Reference` elements point to external CSDL documents, specific content from which (indicated by the `edmx:Include` elements within) is then added to the overall scope of the referring (OData metadata) document.
 
 Think of it like an "include" or "import" as found in various programming languages; these references might look like this in pseudo-JavaScript, for example:
 
 ```javascript
-import { "Org.OData.Capabilities.V1" as "Capabilities" } from "https://oasis-tcs.github.io/.../Org.OData.Capabilities.V1.xml";
-import { "com.sap.vocabularies.Common.v1" as "Common" } from "https://sap.github.io/.../Common.xml";
-import { "Org.OData.Core.V1" as "Core" } from "https://oasis-tcs.github.io/.../Org.OData.Core.V1.xml";
+import { "Org.OData.Capabilities.V1" as Capabilities } from "https://oasis-tcs.github.io/.../Org.OData.Capabilities.V1.xml";
+import { "com.sap.vocabularies.Common.v1" as Common } from "https://sap.github.io/.../Common.xml";
+import { "Org.OData.Core.V1" as Core } from "https://oasis-tcs.github.io/.../Org.OData.Core.V1.xml";
 ```
 
 ### Meet the OData vocabularies
@@ -127,10 +127,10 @@ If we look specifically at the [XML representation](https://oasis-tcs.github.io/
 
 It's another EDMX document! There is definitely a certain beauty to the OData specifications that is special.
 
-Anyway, there are two thing of note here:
+There are two things of note here:
 
 - this document _also_ has references to vocabularies
-- there is a single `<Schema>` element, with the OData namespace "Org.Data.Capabilities.V1"
+- there is a single `<Schema>` element, with the OData namespace "Org.OData.Capabilities.V1"
 
 And that specific schema is exactly the one that's referenced in the `<edmx:Include>` element within our first `<edmx:Reference>` element:
 

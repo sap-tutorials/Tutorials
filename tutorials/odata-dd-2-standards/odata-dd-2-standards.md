@@ -72,13 +72,13 @@ There's the main standard itself, the "OData Version 4.01 OASIS Standard". This 
 - OData Version 4.01 Part 2: URL Conventions
 - ABNF components: OData ABNF Construction Rules Version 4.01 and OData ABNF Test Cases Version 4.01
 
-The [Augmented Backus-Naur form](https://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_form) (ABNF) resource is the formal grammar of the OData protocol as described, in a form (ABNF) which is common for such protocol format descriptions. There's the grammar itself in one file, and a series of test cases for the grammar in another. It's rare that you'll need to consult this.
+The [Augmented Backus-Naur form](https://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_form) (ABNF) resource is the formal grammar of the OData protocol as described, in a form (ABNF) which is common for such protocol format descriptions. There's the grammar itself in one file, and a series of test cases for the grammar in another. It's unlikely that we will find ourselves needing to consult this.
 
 The other two documents that form the main standard, Parts 1 and 2, are where most things in this OData mission, and most things that you'll encounter in normal circumstances when working with OData, are described.
 
 Notice that each of these documents is available in different formats:
 
-- an authorititave source format
+- an authoritative source format
 - other formats (downstream from the source format)
 
 In this case, the authoritative source format for parts 1 and 2 is `.docx`, but in other OData standards documents cases, it is sometimes `.md`. Practically, one can use the `.html` format, as `.docx` is not compatible with the open Web.
