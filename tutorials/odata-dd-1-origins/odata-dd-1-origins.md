@@ -335,7 +335,7 @@ Technically speaking in OData terms, by following this link you are performing a
 
 These days, particularly with OData V4, the default representation of entity set resources is JSON. With earlier versions of OData that default was XML ... specifically Atom flavored XML! In fact, some OData servers still support the Atom flavored XML, which we can explicitly ask for using HTTP's `Accept` header in the request.
 
-Try this now, if you have access to an HTTP client, such as `curl` on the command line, or [Postman](https://web.postman.co/) on the Web.
+Try this now, if you have access to an HTTP client, such as `curl` on the command line, or [Postman](https://www.postman.com) on the Web.
 
 If you want to use `curl`, try this:
 
