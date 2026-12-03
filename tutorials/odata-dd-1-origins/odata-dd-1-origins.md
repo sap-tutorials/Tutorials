@@ -130,7 +130,7 @@ Some may call Atom a successor to RSS. Unlike RSS, which is just a _format_ spec
 
 Like RSS, the vast majority of Atom use is as machine readable representations of weblogs.
 
-Here's an example of the Atom format, representing the weblog at <https://qmacro.org/blog/> (the Atom feed itself is at <https://qmacro.org/feed/feed.xml>); just two entries are shown, for brevity:
+Here's an example of the Atom format, representing the weblog at <https://qmacro.org/blog/> (the Atom feed itself is at <https://qmacro.org/feed.xml>); just two entries are shown, for brevity:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
