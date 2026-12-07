@@ -44,39 +44,81 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      # Determine the single changed tutorial slug (if exactly one), so the
-      # rebuild can run in fast slug-targeted mode (~2 min) instead of a full
-      # rebuild (~10 min). Mirrors notify-qa.yml.template. Needs full history
-      # (fetch-depth: 0) for the before..after diff. Empty slug (0 or >1
-      # tutorials touched) → rebuild-content.yml falls back to a full rebuild.
-      - uses: actions/checkout@v4
+      # Determine the changed tutorial slug(s), so the rebuild can run in fast
+      # slug-targeted mode (~2 min) instead of a full rebuild (~10 min). Mirrors
+      # notify-qa.yml.template. Needs full history (fetch-depth: 0) for the
+      # before..after diff.
+      #   - exactly 1 changed tutorial  → slug=<slug>
+      #   - 2..CAP changed tutorials    → slugs=<csv>  (#2803)
+      #   - 0, >CAP, or any invalid slug charset → both empty (full rebuild —
+      #     a huge push is effectively full anyway, and an invalid slug must
+      #     never reach the dispatch payload).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { fetch-depth: 0 }
-      - name: Determine changed slug
+      - name: Determine changed slug(s)
         id: slug
         run: |
-          changed=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }} \
+          BEFORE="${{ github.event.before }}"
+          SHA="${{ github.sha }}"
+          # Slugs whose tutorials/<slug>/ directory was ENTIRELY removed in this
+          # push (#2349). --diff-filter=D lists deleted paths; a slug counts as
+          # deleted only if NO file under tutorials/<slug>/ survives in the after
+          # tree (guards a partial delete, e.g. removing one screenshot). These
+          # route to the unpublish lane in rebuild-content.yml, NOT the fetch lane
+          # (fetch-tutorials hard-fails on a slug missing from upstream discovery).
+          deleted_raw=$(git diff --name-only --diff-filter=D "$BEFORE" "$SHA" \
             | awk -F/ '/^tutorials\//{print $2}' | sort -u)
-          count=$(echo "$changed" | wc -l)
-          # Only emit a slug when EXACTLY one tutorial changed AND it matches the
-          # strict slug charset (whole-value POSIX case match). Anything else →
-          # empty slug → rebuild-content.yml runs a full rebuild. Validating here
-          # (sender) too — not just the receiver — keeps a malformed dir name out
-          # of the dispatch payload entirely.
-          if [ "$count" = "1" ] && [ -n "$changed" ]; then
-            case "$changed" in
-              *[!a-z0-9-]* | -* ) echo "slug=" >> "$GITHUB_OUTPUT" ;;
-              *) echo "slug=$changed" >> "$GITHUB_OUTPUT" ;;
-            esac
-          else
-            echo "slug=" >> "$GITHUB_OUTPUT"
+          surviving=$(git ls-tree -r --name-only "$SHA" \
+            | awk -F/ '/^tutorials\//{print $2}' | sort -u)
+          deleted=""
+          for cand in $deleted_raw; do
+            # Keep only candidates with no surviving file under tutorials/<cand>/.
+            if ! echo "$surviving" | grep -qx "$cand"; then
+              case "$cand" in
+                *[!a-z0-9-]* | -* ) : ;;                # non-slug charset → skip
+                *) deleted="${deleted:+$deleted,}$cand" ;;
+              esac
+            fi
+          done
+          echo "deleted_slugs=$deleted" >> "$GITHUB_OUTPUT"
+
+          # Changed (added/modified) tutorial slugs, EXCLUDING deletions — a lone
+          # deletion must not emit slug=<deleted> and trip the fetch hard-fail.
+          changed=$(git diff --name-only --diff-filter=d "$BEFORE" "$SHA" \
+            | awk -F/ '/^tutorials\//{print $2}' | sort -u)
+          count=$(echo "$changed" | grep -c . || true)
+          # Emit a scoped payload so the rebuild stays slug-targeted (~2 min)
+          # instead of demoting to a full-corpus rebuild (~10 min):
+          #   - exactly 1 changed tutorial  → slug=<slug>
+          #   - 2..CAP changed tutorials    → slugs=<csv>  (#2803)
+          #   - 0, >CAP, or any slug failing the strict charset → both empty.
+          # Validating here (sender) too — not just the receiver — keeps a
+          # malformed dir name out of the dispatch payload entirely. Mirrors the
+          # receiver validation in rebuild-content.yml's mode step and the
+          # notify-qa.yml.template sender.
+          SLUG_CAP=20
+          slug=""
+          slugs=""
+          valid=1
+          for s in $changed; do
+            case "$s" in *[!a-z0-9-]* | -* ) valid=0 ;; esac
+          done
+          if [ "$valid" = "1" ] && [ "$count" -ge 1 ] && [ "$count" -le "$SLUG_CAP" ]; then
+            if [ "$count" = "1" ]; then
+              slug="$changed"
+            else
+              slugs=$(echo "$changed" | paste -sd, -)
+            fi
           fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
       # GitHub App token (preferred). Activates when this repo has
       # USE_GITHUB_APP=true and the TUTORIALS_APP_* secrets populated. Falls
       # back to the classic TUTORIALS_DISPATCH_TOKEN PAT while unset.
       - name: Generate GitHub App token
         id: app-token
         if: ${{ vars.USE_GITHUB_APP == 'true' }}
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ secrets.TUTORIALS_APP_ID }}
           private-key: ${{ secrets.TUTORIALS_APP_PRIVATE_KEY }}
@@ -93,6 +135,14 @@ jobs:
           # Single changed slug (empty if 0 or >1 or non-slug-charset) →
           # rebuild-content.yml uses it to run slug-targeted (fast) vs full.
           SLUG: ${{ steps.slug.outputs.slug }}
+          # Multi-slug (#2803): a push that changed 2..CAP tutorials sends a
+          # comma-separated list so the rebuild stays slug-targeted (O(N))
+          # instead of demoting to a ~10-min full rebuild. Receiver validates
+          # every entry against the strict slug charset before use.
+          SLUGS: ${{ steps.slug.outputs.slugs }}
+          # Tutorials whose dir was entirely deleted (#2349) → rebuild-content.yml
+          # routes these to the unpublish (soft-delete) lane, not the fetch lane.
+          DELETED_SLUGS: ${{ steps.slug.outputs.deleted_slugs }}
           # Pin the github context values into env too, so the JSON body is
           # assembled entirely from shell vars via jq (no template interpolation
           # into the payload string).
@@ -105,8 +155,8 @@ jobs:
           # of the JSON — the string-interpolation form was a json-injection risk).
           BODY=$(jq -nc \
             --arg repo "$REPO" --arg ref "$REF" --arg sha "$SHA" \
-            --arg env "$TARGET_ENV" --arg slug "$SLUG" \
-            '{event_type:"tutorial-updated", client_payload:{repository:$repo, ref:$ref, sha:$sha, environment:$env, slug:$slug}}')
+            --arg env "$TARGET_ENV" --arg slug "$SLUG" --arg slugs "$SLUGS" --arg deleted "$DELETED_SLUGS" \
+            '{event_type:"tutorial-updated", client_payload:{repository:$repo, ref:$ref, sha:$sha, environment:$env, slug:$slug, slugs:$slugs, deleted_slugs:$deleted}}')
           curl -X POST \
             -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \

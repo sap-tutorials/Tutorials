@@ -14,11 +14,11 @@ time: 20
 
 ## You will learn
 
-- How CAP can effortlessly provide OData services
+- How to get the Northbreeze OData service running locally with CAP
 
 ## Intro
 
-In order to take you through various OData concepts in the [OData Deep Dive](https://developers.sap.com/mission.odata-deep-dive.html) mission, we'll need an OData service. Running your own instance of the OData service upon which subsequent tutorials in this mission are based means that you can explore & try out more than read-only concepts. The OData service is deliberately simple and is called Northbreeze, because it's based upon, and a cut down version, of the original [Northwind](https://services.odata.org/V4/Northwind/Northwind.svc/) service.
+In order to take you through various OData concepts in the [OData Deep Dive](https://developers.sap.com/mission.odata-deep-dive.html) mission, we'll need an OData service. Running your own instance of the OData service upon which subsequent tutorials in this mission are based means that you can explore & try out more than read-only concepts. The OData service is deliberately simple and is called Northbreeze, because it's based upon, and a cut-down version, of the original [Northwind](https://services.odata.org/V4/Northwind/Northwind.svc/) service.
 
 The service is provided by a CAP server, and the definition is in a publicly available repository, along with the definition of a container image.
 
@@ -53,7 +53,7 @@ docker run \
   --rm \
   --tty \
   --publish 4004:4004 \
-  ghcr.io/sap-samples/odd
+  ghcr.io/sap-samples/odd:latest
 ```
 
 This should first emit `docker` output:
@@ -64,7 +64,7 @@ latest: Pulling from sap-samples/odd
 c74c1b58c0fe: Pull complete
 599d5b6b6766: Extracting [===>] ...
 c9b629762372: ...
-Digest: sha256:c2678197eb57da768edee4184901be3fa96d4c894a3396d09a2e5e36a1c91c42
+Digest: sha256:c2678197eb57da768edee4184901be3fa96d4c894a3396...
 Status: Downloaded newer image for ghcr.io/sap-samples/odd:latest
 ```
 
@@ -94,7 +94,7 @@ cds serve all --with-mocks --in-memory?
   decl: 'northbreeze/srv/main.cds:4'
 }
 [cds] - server listening on { url: 'http://localhost:4004' }
-[cds] - server v9.7.0 launched in 260 ms
+[cds] - server ... launched in 260 ms
 [cds] - [ terminate with ^C ]
 ```
 
@@ -113,3 +113,4 @@ Head over to <https://odd.cfapps.eu10.hana.ondemand.com/> ("odd" is short for "O
 ### Further info
 
 - [Capire](https://cap.cloud.sap/docs/) - the official CAP documentation
+- [SAP-samples/odata-dd-server](https://github.com/SAP-samples/odata-dd-server) - the source repo

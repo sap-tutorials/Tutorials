@@ -43,7 +43,7 @@ One of the annotations we took a brief first look at in the previous tutorial wa
 </Schema>
 ```
 
-The XML element structure contained within the `<Annotation>` element is the annotation term's value. [Staring at](https://qmacro.org/blog/posts/2017/02/19/the-beauty-of-recursion-and-list-machinery/#initial-recognition) this structure for a bit, we see that it's a [collection](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752651) of records, each of which have two properties (or fields) "rel" and "href", for which there are corresponding string values.
+The XML element structure contained within the `<Annotation>` element is the annotation term's value. Thinking about this structure for a bit, we see that it's a [collection](https://docs.oasis-open.org/odata/odata/v4.0/errata03/os/complete/part3-csdl/odata-v4.0-errata03-os-part3-csdl-complete.html#_Toc453752651) of records, each of which have two properties (or fields) "rel" and "href", for which there are corresponding string values.
 
 There's only a single record in the collection, and it looks like this:
 
@@ -151,7 +151,7 @@ Level 1 (the "Core" vocabulary)
 
 - that vocabulary has the short alias "Core"
 - within the "Core" vocabulary, the "Links" term is defined as a Collection of the "Link" complex type
-- that "Link" complex type has two properties, "url" and "href"
+- that "Link" complex type has two properties, "rel" and "href"
 
 Level 2 (annotations used for vocabulary content)
 
@@ -246,4 +246,4 @@ By the way, this OData service is being served by a CAP Node.js server, where th
 ### Further info
 
 - the [@readonly](https://cap.cloud.sap/docs/guides/services/constraints#readonly) section of the Input Validation topic in Capire
-- if you're wondering why there's a third vocabulary [com.sap.vocabularies.Common.v1](https://sap.github.io/odata-vocabularies/vocabularies/Common.xml) included in the references section of this OData service's metadata document, but there are no "Common" terms used, that's just because this is served by a CAP server, and the CAP compiler will by default always include references to both the "Core" and "Common" vocabularies (see the `csn2annotationEdm` function in `@sap/cds-compiler/lib/edm/annotations/genericTranslations.js` for details)
+- if you're wondering why there's a third vocabulary [com.sap.vocabularies.Common.v1](https://sap.github.io/odata-vocabularies/vocabularies/Common.xml) included in the references section of this OData service's metadata document, but there are no "Common" terms used, that's just because this is served by a CAP server, and the CAP compiler will by default always include references to both the "Core" and "Common" vocabularies (see the `csn2annotationEdm` function in `@sap/cds-compiler/lib/edm/annotations/genericTranslations.js` for details, and bear in mind the details of this function may change over time)
