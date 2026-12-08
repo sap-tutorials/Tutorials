@@ -8,8 +8,8 @@ author_name: Juliana Morais
 author_profile: https://github.com/Juliana-Morais
 ---
 
-# Use Free Tier to Create a Service Instance for Data Attribute Recommendation
-<!-- description --> Create a service instance and the associated service key for Data Attribute Recommendation using the free tier service plan.
+# Create a Service Instance for Data Attribute Recommendation
+<!-- description --> Create a service instance and the associated service key for Data Attribute Recommendation using the free tier (or the standard) service plan.
 
 ## Prerequisites
 - You have created an account on SAP BTP to try out free tier service plans: [Get an Account on SAP BTP to Try Out Free Tier Service Plans](btp-free-tier-account)

@@ -8,8 +8,8 @@ author_name: Juliana Morais
 author_profile: https://github.com/Juliana-Morais
 ---
 
-# Use Free Tier to Set Up Account for Data Attribute Recommendation and Get Service Key
-<!-- description --> Use the Free Tier service plan and an SAP BTP booster to automatically create a service instance, and the associated service key for Data Attribute Recommendation.
+# Set Up Account for Data Attribute Recommendation and Get Service Key
+<!-- description --> Use the free tier (or the standard) service plan and an SAP BTP booster to automatically create a service instance, and the associated service key for Data Attribute Recommendation.
 
 ## Prerequisites
 - You have created an account on SAP BTP to try out free tier service plans: [Get an Account on SAP BTP to Try Out Free Tier Service Plans](btp-free-tier-account)
@@ -29,8 +29,6 @@ author_profile: https://github.com/Juliana-Morais
 2. Access your global account.
 
     ![global account](global-account.png)
-
-    >You can also perform this tutorial series using a trial account. For that, follow the steps in [Use Trial to Set Up Account for Data Attribute Recommendation and Get Service Key](cp-aibus-dar-booster-key).
 
 
 
@@ -90,7 +88,7 @@ Click **Download Service Key** to save the service key locally on your computer.
 
 ![Service Key](booster-success-key.png)
 
->If you face any issue with the booster **Set up account for Data Attribute Recommendation**, you can alternatively follow the steps in [Use Free Tier to Create a Service Instance for Data Attribute Recommendation](cp-aibus-dar-free-service-instance) to manually create the service instance and service key for Data Attribute Recommendation using the free tier service plan.
+>If you face any issue with the booster **Set up account for Data Attribute Recommendation**, you can alternatively follow the steps in [Create a Service Instance for Data Attribute Recommendation](cp-aibus-dar-free-service-instance) to manually create the service instance and service key for Data Attribute Recommendation using the free tier (or the `standard`) service plan.
 
 Step 4 is optional. If you're not interested, you can set it to **Done** and go directly to the next tutorial.
 
