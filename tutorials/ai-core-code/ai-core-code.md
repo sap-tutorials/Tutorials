@@ -571,3 +571,36 @@ response.__dict__
 Check the status of the execution.The execution may go from **UNKNOWN** to **RUNNING**. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
 
 [OPTION END]
+
+### Scheduling Execution (optional)
+
+AI core Also provides the functionality to auto schedule Executions based on Time. 
+
+To schedule an Execution at particular time of the day visit ML `operations > schedules` and click on Add
+
+![image](img/ail/Schedule1.jpg)
+
+Choose scenario as House price and click on next
+
+![image](img/ail/Schedule2.jpg)
+
+Choose Executable and click on next.
+
+![image](img/ail/Schedule3.jpg)
+
+Now a screen will appear where you can choose between the available Execution config and click on next
+
+![image](img/ail/Schedule4.jpg)
+
+Now we need to choose the Schedule for our execution. Enter name as `Demo-Schedule` and choose between date and time in case you need to run the Execution for once else Choose recurring Enter the cron Job and choose the start and end date and click on Review
+
+![image](img/ail/Schedule5.jpg)
+
+Check all the details before creating the execution and click on Create.
+
+![image](img/ail/Schedule6.jpg)
+
+You would be able to see the schedule created under schedules tab in ML operations
+
+![image](img/ail/Schedule7.jpg)
+
