@@ -75,7 +75,7 @@ Create a file `main.py`. Paste the following snippet in the file.
 ```PYTHON
 # Load Datasets
 from sklearn import datasets
-data_house = datasets.fetch_california_housing()
+data_house = datasets.fetch_california_housing(data_home='/app/src')
 X = data_house['data']
 y = data_house['target']
 #
@@ -453,6 +453,8 @@ Click **Create Execution**. You will be redirected to your execution details pag
 
 Click the **refresh icon**.
 
+Check the status of your execution. The execution may go from **UNKNOWN** to **RUNNING**. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
+
 [OPTION END]
 
 
@@ -502,7 +504,7 @@ Use your own configuration ID to start an execution with the **BODY**:
 
 Use your execution ID to get information on the status of your execution.
 
-![image](img/postman/dead.png)
+The execution may go from **UNKNOWN** to **RUNNING**. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
 
 
 [OPTION END]
@@ -566,183 +568,6 @@ response = ai_core_client.execution.get(
 response.__dict__
 ```
 
-[OPTION END]
-
-The execution will go from **UNKNOWN** to **RUNNING** then to the **DEAD** state. Resolving this is covered in next step.
-
-
-### Look for error logs in execution
-
-
-
-[OPTION BEGIN [SAP AI Launchpad]]
-
-In the **Overview** tab in the **Status details** section, you will find the most recent log from your execution. You should see a stack trace of errors.
-
-![image](img/ail/status.png)
-
-> **INFORMATION**: In the rare case that you observe the status: `Task currently un-schedulable due to lack of resource`, wait for a few minutes, it will automatically resolve itself and your execution will continue to run.
-
-Click the **Logs** tab to see the stack trace generated from your code.
-
-![image](img/ail/log.png)
+Check the status of the execution.The execution may go from **UNKNOWN** to **RUNNING**. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
 
 [OPTION END]
-
-
-[OPTION BEGIN [Postman]]
-
-Use your execution ID to get the logs from SAP AI Core. You should see a stack trace of errors.
-
-> **WARNING**: You are required to use the `start` parameter when getting logs from an execution older than an hour.
-
-![image](img/postman/log.png)
-
-[OPTION END]
-
-[OPTION BEGIN [SAP AI Core SDK]]
-
-To query the execution logs, paste and edit the snippet below, using your execution ID. You should see a stack trace of errors.
-
-```PYTHON
-# get execution logs
-response = ai_core_client.execution.query_logs(
-    execution_id = 'e06a4ab94956c569',
-    resource_group = 'default',
-    start = datetime(1990, 1, 1) # Optional, required when execution is older than one hour
-)
-
-for log in response.data.result:
-    print(log.__dict__)
-```
-
-![image](img/aics/logs.png)
-
-[OPTION END]
-
-We can see that `scikit-learn` was unable to create directory for caching. Let's resolve this in the next step.
-
-
-### Fix and update code
-
-
-Update the highlighted line in `main.py`. Set the parameter `data_home` of function `dataset.fetch_california_housing` to `/app/src`. You had already set elevated permissions for this directory in your `Dockerfile`.
-
-![image](img/code-update.png)
-
-Build your code again, this time with a new tag. We use `02`, i.e. the second version of your Docker image.
-
-```BASH
-docker build -t docker.io/<YOUR_DOCKER_USERNAME>/house-price:02 .
-```
-
-![image](img/code-build-2.png)
-
-Upload your code to your Docker registry.
-
-```BASH
-docker push docker.io/<YOUR_DOCKER_USERNAME>/house-price:02
-```
-
-![image](img/code-push-2.png)
-
-
-### Update your AI workflow
-
-
-Locate your workflow (YAML file) in GitHub. Click on the **Pencil Icon** to edit your workflow. The original code is also available by following [this link](https://raw.githubusercontent.com/SAP-samples/ai-core-samples/main/02_ai_core/tutorials/01_create_your_first_machine_learning_project_using_sap_ai_core/01_03_build_a_house_price_predictor_with_sap_ai_core/step-8-code-pipeline.yaml)
-
-![image](img/pipeline-update.png)
-
-Update your workflow by adding the new `02` tag to the `ai.sap.com/version` and the Docker image name.
-
-![image](img/pipeline-update2.png)
-
-Click **Commit Changes** after editing.
-
-> ### Why update the version each time you make changes to your workflow?
-> The executable version is denoted by `ai.sap.com/version`. SAP AI Core syncs you workflows every three minutes and the version number is easily observable. You can be confident that your changes have synced. An alternative method of checking is to check that the latest **REVISION** number from GitHub is reflected in AI Core.
-
-
-### Create execution
-
-
-
-[OPTION BEGIN [SAP AI Launchpad]]
-
-Go to SAP AI Launchpad. Click **ML Operations** > **Configuration**.
-
-Look at the **Scenario** version in the configuration named `code-workflow-1`. If it shows `Version 2.0`, it has synced successfully, if not, please wait for ~ 3 minutes and refresh the page.
-
-![image](img/ail/run-2.png)
-
-Click on `code-workflow-1` to see your configuration details. Click **Create Execution**. A new run of your workflow will start.
-
-Check the status of your execution. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
-
-![image](img/ail/final.png)
-
-[OPTION END]
-
-
-[OPTION BEGIN [Postman]]
-
-On Postman, list the executables in the same way as before, for the scenario `learning-code`. You should see that the version has updated to `2.0`. If not please wait for ~ 3 minutes and list the executables again.
-
-Create a new execution, using the procedure and configuration ID from the previous steps.
-
-Check the status of your execution. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
-
-[OPTION END]
-
-[OPTION BEGIN [SAP AI Core SDK]]
-
-Use the code snippet to list the executables for the scenario `learning-code`. You should see that the version has updated to `2.0`. If not please wait for ~ 3 minutes and list the executables again.
-
-```PYTHON
-response = ai_core_client.executable.query(
-    scenario_id = "learning-code", resource_group='default'
-)
-
-for executable in response.resources:
-    print(executable.__dict__)
-```
-
-Create a new execution, using the procedure and configuration ID from the previous steps.
-
-Check the status of your execution. When the status turns to **COMPLETED**, you will see the output of the `print` statement from your code. You may need to check the **Logs** to see this.
-
-[OPTION END]
-
-
-### Scheduling Execution (optional)
-
-AI core Also provides the functionality to auto schedule Executions based on Time. 
-
-To schedule an Execution at particular time of the day visit ML `operations > schedules` and click on Add
-
-![image](img/ail/Schedule1.jpg)
-
-Choose scenario as House price and click on next
-
-![image](img/ail/Schedule2.jpg)
-
-Choose Executable and click on next.
-
-![image](img/ail/Schedule3.jpg)
-
-Now a screen will appear where you can choose between the available Execution config and click on next
-
-![image](img/ail/Schedule4.jpg)
-
-Now we need to choose the Schedule for our execution. Enter name as `Demo-Schedule` and choose between date and time in case you need to run the Execution for once else Choose recurring Enter the cron Job and choose the start and end date and click on Review
-
-![image](img/ail/Schedule5.jpg)
-
-Check all the details before creating the execution and click on Create.
-
-![image](img/ail/Schedule6.jpg)
-
-You would be able to see the schedule created under schedules tab in ML operations
-
-![image](img/ail/Schedule7.jpg)
