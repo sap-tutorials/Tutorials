@@ -1,6 +1,6 @@
 ---
 author_name: Aum Chotaliya
-author_profile: https://github.tools.sap/I748539
+author_profile: https://github.com/AumSap
 parser: v2
 auto_validation: true
 time: 30
