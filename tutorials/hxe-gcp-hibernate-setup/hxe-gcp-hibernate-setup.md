@@ -2,7 +2,7 @@
 parser: v2
 auto_validation: false
 primary_tag: products>sap-hana\,-express-edition
-tags: [  tutorial>intermediate, topic>java, products>sap-hana\,-express-edition ]
+tags: [  tutorial>intermediate, programming-tool>java, products>sap-hana\,-express-edition ]
 time: 30
 ---
 
@@ -180,13 +180,13 @@ After the adjustment the properties should look something like this:
   <flyway.version>5.1.3</flyway.version>
 
   <jdbc.username>WORKSHOP_01</jdbc.username>
-  <jdbc.password>P4ssword</jdbc.password>
+  <jdbc.password>YOUR_DATABASE_PASSWORD</jdbc.password>
   <jdbc.host>132.154.10.5</jdbc.host>
   <jdbc.port>39015</jdbc.port>
   <jdbc.url>jdbc:sap://${jdbc.host}:${jdbc.port}/</jdbc.url>
 
   <google.project.id>hxe-hibernate-tutorial</google.project.id>
-  <google.api.key>AIzaSyAVCKWHyKRc8NR4RdeFm_JWfFStrRVQYpw</google.api.key>
+  <google.api.key>YOUR_GOOGLE_MAPS_API_KEY</google.api.key>
   <maps.api.key.parameter>key=${google.api.key}</maps.api.key.parameter>
 </properties>
 ```
