@@ -154,7 +154,7 @@ The following steps are for illustrative purposes only and are not meant to be f
 
    ```SQL
    --DELETE FROM MAINTENANCE;
-   IMPORT FROM PARQUET FILE 'azure://danstestsa:sp=racwdl&st=2021-01-09T13:00:46Z&se=2021-01-10T13:00:46Z&sv=2019-12-12&sr=c&sig=TP%2BVYhcvSPDc4DZxcls6vN%2BCLHDNagedbei2IuEZsWU%3D@myblobcontainer/maintenance.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
+   IMPORT FROM PARQUET FILE 'azure://danstestsa:sp=racwdl&st=2021-01-01T00:00:00Z&se=2021-01-02T00:00:00Z&sv=2019-12-12&sr=c&sig=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ%3D@myblobcontainer/maintenance.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
    ```
 
 ### Use data lake Files for export and import from an SAP HANA Cloud, SAP HANA database (optional)
@@ -519,7 +519,7 @@ The following steps walk through the process of exporting to and importing data 
 
    --Uses the private key as part of the SQL statement
    --EXPORT INTO PARQUET FILE 'gs://<client_email>:<private_key>@<bucket>/<object_id>' FROM MAINTENANCE;
-   EXPORT INTO PARQUET FILE 'gs://hc-service-account@hc-storage-proj.iam.gserviceaccount.com:-----BEGIN PRIVATE KEY-----MIIEv...-----END PRIVATE KEY-----@hc-storage-bucket/maintenance2.parquet' FROM MAINTENANCE;
+   EXPORT INTO PARQUET FILE 'gs://hc-service-account@hc-storage-proj.iam.gserviceaccount.com:<private_key>@hc-storage-bucket/maintenance2.parquet' FROM MAINTENANCE;
    ```
 
    >An alternative to the above SQL commands is to use the Export Data Wizard. The Wizard can be accessed by right clicking a table or view and choosing **Export Data**. When using the export wizard, the "gs://" prefix is not needed when specifying the GCS Path.
@@ -545,7 +545,7 @@ The following steps walk through the process of exporting to and importing data 
 
    --Uses the private key as part of the SQL statement
    --IMPORT FROM PARQUET FILE 'gs://<client_email>:<private_key>@<bucket>/<object_id>' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
-   IMPORT FROM PARQUET FILE 'gs://hc-service-account@hc-storage-proj.iam.gserviceaccount.com:-----BEGIN PRIVATE KEY-----MIIEvg...-----END PRIVATE KEY-----@hc-storage-bucket/maintenance2.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
+   IMPORT FROM PARQUET FILE 'gs://hc-service-account@hc-storage-proj.iam.gserviceaccount.com:<private_key>@hc-storage-bucket/maintenance2.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
    ```
 
 For additional details see the topic [Importing and Exporting Data](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-administration-guide/importing-and-exporting-data) in the SAP HANA Cloud Administration Guide.
@@ -724,7 +724,7 @@ The following steps walk through the process of using Microsoft Azure storage se
 
     An example string is shown below:
 
-    `danstestsa:sp=racwdl&st=2021-01-09T13:00:46Z&se=2021-01-10T13:00:46Z&sv=2019-12-12&sr=c&sig=TP%2BVYhcvSPDc4DZxcls6vN%2BCLHDNagedbei2IuEZsWU%3D@myblobcontainer/maintenance`
+    `danstestsa:sp=racwdl&st=2021-01-01T00:00:00Z&se=2021-01-02T00:00:00Z&sv=2019-12-12&sr=c&sig=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ%3D@myblobcontainer/maintenance`
 
     ![Secret Key Azure](secretKeyAzure.png)
 
@@ -757,7 +757,7 @@ The following steps walk through the process of using Microsoft Azure storage se
     The equivalent SQL statement is shown below:
 
    ```SQL
-   IMPORT MAINTENANCE FROM 'azure://danstestsa:sp=racwdl&st=2021-01-09T13:00:46Z&se=2021-01-10T13:00:46Z&sv=2019-12-12&sr=c&sig=TP%2BVYhcvSPDc4DZxcls6vN%2BCLHDNagedbei2IuEZsWU%3D@myblobcontainer/maintenance' WITH REPLACE;
+   IMPORT MAINTENANCE FROM 'azure://danstestsa:sp=racwdl&st=2021-01-01T00:00:00Z&se=2021-01-02T00:00:00Z&sv=2019-12-12&sr=c&sig=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ%3D@myblobcontainer/maintenance' WITH REPLACE;
    ```
 
    For additional details see the topic [Importing and Exporting Data](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-administration-guide/importing-and-exporting-data) in the SAP HANA Cloud Administration Guide.
@@ -878,7 +878,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
     An example string is shown below:
 
-    `AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance`
+    `AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance`
 
     ![Export Data Wizard](exportAWSStorageWizard.png)
 
@@ -898,7 +898,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
    ```SQL
    --EXPORT MAINTENANCE AS PARQUET INTO 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance' WITH REPLACE;
+   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance' WITH REPLACE;
    ```
 
     The previously stored credentials can be used for export using SQL:
@@ -924,7 +924,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
     An example string is shown below:
 
-    `AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance`
+    `AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance`
 
     Select **Load** to load the catalog object in the wizard.
 
@@ -936,7 +936,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
    ```SQL
    --IMPORT MAINTENANCE AS PARQUET FROM 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   IMPORT MAINTENANCE AS PARQUET FROM 's3-us-east-1://AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance' WITH REPLACE;
+   IMPORT MAINTENANCE AS PARQUET FROM 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance' WITH REPLACE;
    ```
 
     Alternatively, the previously stored credentials can be used for import:
