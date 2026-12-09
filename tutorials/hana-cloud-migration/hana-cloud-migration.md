@@ -85,7 +85,7 @@ This tutorial uses an SAP HANA Cloud free tier instance as the migration target.
 
 - [Set Up Your SAP HANA Cloud, SAP HANA Database and Understand the Basics](group.hana-cloud-get-started-1-trial)
 
-- [SAP Learning Journey - Provisioning and Administration with SAP HANA Cloud](https://learning.sap.com/learning-journeys/provision-and-administer-databases-in-sap-hana-cloud)
+- [Provisioning and Administration with SAP HANA Cloud](https://learning.sap.com/courses/provisioning-and-administering-databases-in-sap-hana-cloud)
 
 - [SAP Discovery Center - Learn the fundamentals of SAP HANA Cloud, SAP HANA database](https://discovery-center.cloud.sap/protected/index.html#/missiondetail/3643/)
 

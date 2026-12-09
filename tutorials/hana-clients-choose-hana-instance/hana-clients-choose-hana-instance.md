@@ -24,7 +24,7 @@ primary_tag: software-product>sap-hana-cloud
 
 ## Intro
 
-This tutorial covers how to configure an [SAP HANA](https://www.sap.com/products/hana.html) instance in the cloud or on-premise, to enable connections through various [SAP HANA Client](https://help.sap.com/docs/SAP_HANA_CLIENT) interfaces, along with tips to streamline the process and avoid common pitfalls.
+This tutorial covers how to configure an [SAP HANA](https://www.sap.com/products/data-cloud/hana/what-is-sap-hana.html) instance in the cloud or on-premise, to enable connections through various [SAP HANA Client](https://help.sap.com/docs/SAP_HANA_CLIENT) interfaces, along with tips to streamline the process and avoid common pitfalls.
 
 For more information on SAP HANA Cloud, consult [Introduction to SAP HANA Cloud](https://help.sap.com/docs/hana-cloud/feature-scope-description-for-sap-hana-cloud-3dd959f1b8574cb0ba19ab05cfc0d3ae/introduction-to-sap-hana-cloud).
 
@@ -80,7 +80,7 @@ The instructions on how to setup a free SAP HANA Cloud instance within the SAP B
 
 - [Set Up Your SAP HANA Cloud, SAP HANA Database and Understand the Basics](group.hana-cloud-get-started-1-trial)
 
-- [SAP Learning Journey - Provisioning and Administering Databases in SAP HANA Cloud](https://learning.sap.com/learning-journey/provision-and-administer-databases-in-sap-hana-cloud)
+- [Provisioning and Administering Databases in SAP HANA Cloud](https://learning.sap.com/courses/provisioning-and-administering-databases-in-sap-hana-cloud)
 
 - [SAP Discovery Center - SAP HANA Cloud, SAP HANA Database Fundamentals](https://discovery-center.cloud.sap/protected/index.html#/missiondetail/3643/)
 

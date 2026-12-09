@@ -154,7 +154,7 @@ The following steps are for illustrative purposes only and are not meant to be f
 
    ```SQL
    --DELETE FROM MAINTENANCE;
-   IMPORT FROM PARQUET FILE 'azure://danstestsa:sp=racwdl&st=2021-01-09T13:00:46Z&se=2021-01-10T13:00:46Z&sv=2019-12-12&sr=c&sig=TP%2BVYhcvSPDc4DZxcls6vN%2BCLHDNagedbei2IuEZsWU%3D@myblobcontainer/maintenance.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
+   IMPORT FROM PARQUET FILE 'azure://danstestsa:sp=racwdl&st=2021-01-01T00:00:00Z&se=2021-01-02T00:00:00Z&sv=2019-12-12&sr=c&sig=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ%3D@myblobcontainer/maintenance.parquet' INTO MAINTENANCE WITH FAIL ON INVALID DATA;
    ```
 
 ### Use data lake Files for export and import from an SAP HANA Cloud, SAP HANA database (optional)
@@ -757,7 +757,7 @@ The following steps walk through the process of using Microsoft Azure storage se
     The equivalent SQL statement is shown below:
 
    ```SQL
-   IMPORT MAINTENANCE FROM 'azure://danstestsa:sp=racwdl&st=2021-01-09T13:00:46Z&se=2021-01-10T13:00:46Z&sv=2019-12-12&sr=c&sig=TP%2BVYhcvSPDc4DZxcls6vN%2BCLHDNagedbei2IuEZsWU%3D@myblobcontainer/maintenance' WITH REPLACE;
+   IMPORT MAINTENANCE FROM 'azure://danstestsa:sp=racwdl&st=2021-01-01T00:00:00Z&se=2021-01-02T00:00:00Z&sv=2019-12-12&sr=c&sig=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ%3D@myblobcontainer/maintenance' WITH REPLACE;
    ```
 
    For additional details see the topic [Importing and Exporting Data](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-administration-guide/importing-and-exporting-data) in the SAP HANA Cloud Administration Guide.
@@ -898,7 +898,8 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
    ```SQL
    --EXPORT MAINTENANCE AS PARQUET INTO 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance' WITH REPLACE;
+   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN
+@maitrysawsbucket/maintenance' WITH REPLACE;
    ```
 
     The previously stored credentials can be used for export using SQL:
@@ -936,7 +937,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
    ```SQL
    --IMPORT MAINTENANCE AS PARQUET FROM 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   IMPORT MAINTENANCE AS PARQUET FROM 's3-us-east-1://AKIA3JHRPYB6KY3LSI76:dW9q+KxA0rgtaoBY3MnAAQIS96ypVEDvgxE8rIpt@maitrysawsbucket/maintenance' WITH REPLACE;
+   IMPORT MAINTENANCE AS PARQUET FROM 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance' WITH REPLACE;
    ```
 
     Alternatively, the previously stored credentials can be used for import:

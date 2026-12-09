@@ -112,11 +112,12 @@ The following steps are required to create a bearer token that will be used in s
    @uaa_url = https://tracy-wai-ie3a8mut.authentication.us30.hana.ondemand.com
 
    #From the clientid field.  Example value shown below.
-   @clientid = sb-f2a41f04-3eb7-441b-875f-df9e3fe6d8c2-6414!b5208|hc-us30-apigateway-hana-cloud!b2649
+   @clientid = sb-00000000-1234-abcd-1234-abcdef123456-1234!b0001|hc-us30-apigateway-hana-cloud!123
 
    #From the clientsecret field.  Example value shown below.
-   @clientsecret = 381b11e9-29c4-44ed-b609-2c937dcfa5c1$z8euxr_CXT2L9Wb_RRWaOtNxM5ZvhUbyBQp7ZvLS7Wc=
-
+   @clientsecret = 
+   00000000-1234-abcd-1234-abcdef123456$abcdefghijklmnopqrstuvwxyz01234_ABCDEFGHIJK=
+   
    #Provides start and end timestamps for alerts or metrics using REST Client plugin's dynamic variables
    @4DaysAgo    = {{$datetime iso8601 -4 d}} 
    @3DaysAgo    = {{$datetime iso8601 -3 d}} 
@@ -397,10 +398,10 @@ If you wish to access alerts, metrics, and metering for multiple instances with 
    @uaa_url = https://dansftsubaccount.authentication.ca10.hana.ondemand.com
 
    #From the clientid field.  Example value shown below.
-   @clientid = sb-19ebffce-3592-4cfb-8869-4087a60ce38c!b2030|subaccount-admin-api-xsuaa!b71
+   @clientid = sb-00000000-1234-abcd-1234-abcdef123456!b1234|subaccount-admin-api-xsuaa!b12
 
    #From the clientsecret field.  Example value shown below.
-   @clientsecret = c6b58da7-a8a1-48c1-8577-219a7c28e3fa$PsmD4ZRu7mbMeGvip1gmHYrbGWuj67pNqFqkEsEGjQA=
+   @clientsecret = 00000000-1234-abcd-1234-abcdef123456$abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ=
 
    #https:// + baseurl 
    @gateway_url = https://api.gateway.orchestration.prod-ca10.hanacloud.ondemand.com
