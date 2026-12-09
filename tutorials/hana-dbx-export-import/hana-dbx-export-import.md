@@ -935,8 +935,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
     The equivalent SQL statement is shown below:
 
    ```SQL
-   --IMPORT MAINTENANCE AS PARQUET FROM 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   IMPORT MAINTENANCE AS PARQUET FROM 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN@maitrysawsbucket/maintenance' WITH REPLACE;
+   IMPORT MAINTENANCE AS PARQUET FROM 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
    ```
 
     Alternatively, the previously stored credentials can be used for import:
