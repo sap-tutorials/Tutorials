@@ -898,8 +898,7 @@ The following steps walk through the process of AWS S3 storage service as a targ
 
    ```SQL
    --EXPORT MAINTENANCE AS PARQUET INTO 's3-<region>://<access_key>:<secret_key>@<bucket>/<object_id>' WITH REPLACE;
-   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://AKIA1234ABCD1234ABCD:abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMN
-@maitrysawsbucket/maintenance' WITH REPLACE;
+   EXPORT MAINTENANCE AS PARQUET INTO 's3-us-east-1://a:b@maitrysawsbucket/maintenance' WITH REPLACE;
    ```
 
     The previously stored credentials can be used for export using SQL:
