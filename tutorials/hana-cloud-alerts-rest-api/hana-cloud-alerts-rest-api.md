@@ -115,9 +115,8 @@ The following steps are required to create a bearer token that will be used in s
    @clientid = sb-00000000-1234-abcd-1234-abcdef123456-1234!b0001|hc-us30-apigateway-hana-cloud!123
 
    #From the clientsecret field.  Example value shown below.
-   @clientsecret = 
-   00000000-1234-abcd-1234-abcdef123456$abcdefghijklmnopqrstuvwxyz01234_ABCDEFGHIJK=
-   
+   @clientsecret = 00000000-1234-abcd-1234-abcdef123456$abcdefghijklmnopqrstuvwxyz01234_ABCDEFGHIJK=
+
    #Provides start and end timestamps for alerts or metrics using REST Client plugin's dynamic variables
    @4DaysAgo    = {{$datetime iso8601 -4 d}} 
    @3DaysAgo    = {{$datetime iso8601 -3 d}} 
