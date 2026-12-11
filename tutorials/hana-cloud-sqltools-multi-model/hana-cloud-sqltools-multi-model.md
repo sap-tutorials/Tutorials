@@ -31,7 +31,7 @@ A [property graph](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-
 
 SAP HANA Cloud provides the ability to store and perform queries on [spatial data](https://help.sap.com/docs/hana-cloud-database/sap-hana-cloud-sap-hana-database-spatial-reference/sap-hana-cloud-sap-hana-database-spatial-reference) such as a point, a line segment, or a polygon.
 
-This tutorial is meant to be an introduction to these topics.  For additional content see the tutorial groups [Smart Multi-Model Data Processing with SAP HANA Cloud](group.hana-cloud-smart-multi-model-data) and [Introduction to SAP HANA Spatial Data Types](group.hana-aa-spatial-get-started) as well as the multi-model chapters in [Basic Trial - Introduction to SAP HANA Cloud](https://www.sap.com/products/technology-platform/hana/trial.html) that are available once you sign up for the basic trial.
+This tutorial is meant to be an introduction to these topics.  For additional content see the tutorial groups [Smart Multi-Model Data Processing with SAP HANA Cloud](group.hana-cloud-smart-multi-model-data) and [Introduction to SAP HANA Spatial Data Types](group.hana-aa-spatial-get-started) as well as the multi-model chapters in [Basic Trial - Introduction to SAP HANA Cloud](https://www.sap.com/products/technology-platform/hana/trial.html) that are available once you sign up for the basic trial.  For details on integration with LangChain, see [LangChain integration for SAP HANA Cloud](https://github.com/SAP/langchain-integration-for-sap-hana-cloud/tree/main).
 
 ---
 
