@@ -128,7 +128,7 @@ spec:
 Use the following information as reference:
     
 -	**URL**: Paste the URL of your GitHub repository.
-    - Example: **https://github.tools.sap/your-username/your-repository**
+    - Example: **https://github.com/your-username/your-repository**
 
 -	**Username**: Your GitHub username.
     - Example: **johndoe**

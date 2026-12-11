@@ -19,6 +19,22 @@ author_profile: https://github.com/noravth
 SAP AI Core setup and basic knowledge: [Initial Setup](https://help.sap.com/docs/AI_CORE/2d6c5984063c40a59eda62f4a9135bee/38c4599432d74c1d94e70f7c955a717d.html)
 SAP AI Core instance with **Extended Service Plan** (required for Generative AI Hub) Python 3.10 or higher installed. Basic familiarity with Python and REST APIs.
 
+> 🚨 If you running this as part of the Developer Garage at TechEd Berlin 2026 please follow the instructions below to get a service key from SAP AI Core.
+
+### 🚨 ONLY FOR DEVELOPER GARAGE AT TECHED 2026 IN BERLIN
+There are temporary (limited lifetime) service keys available for your use
+at the Developer Garage during SAP TechEd 2026 in Berlin. In this step, you'll
+retrieve such a service key, and store the credentials in your .env file. Instructions will follow below.
+
+The keys are available in a GitHub repo, and are rotated (old ones expired, new
+ones minted) on a regular basis. Always chose the latest one and ask a Developer Advocate for the password. They can be found in the
+[keys/](https://github.com/SAP-samples/teched2026-sk-gen/tree/main/keys)
+directory of the `SAP-samples/teched2026-sk-gen` repo on GitHub, stored in
+password-protected ZIP files, which are suffixed with a timestamp
+(YYYYMMDDHHMMSS), like this:
+
+![service key zip files](img/sk-files.png)
+
 ---
 
 ### Architecture Overview
@@ -37,7 +53,7 @@ The agent follows a simple three-step flow:
 
 This tutorial uses the **E-Commerce Delivery & Shipping Dataset 2026**, which contains 50,000 simulated e-commerce orders with logistics attributes such as shipping method, carrier, distance, package weight, warehouse processing time, weather conditions, and delivery outcome.
 
-You can download the dataset from Kaggle: [E-Commerce Delivery and Shipping Data 2026](https://www.kaggle.com/datasets/datascikhan/e-commerce-delivery-and-shipping-data-2026)
+The dataset is already downloaded and added to this repository [(payload_data.py)](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/payload_data.py). The original data you can find on Kaggle: [E-Commerce Delivery and Shipping Data 2026](https://www.kaggle.com/datasets/datascikhan/e-commerce-delivery-and-shipping-data-2026). You do NOT need to download it for this tutorial.
 
 The agent uses a representative sample of 50 training rows (every 1,000th order) plus 10 test rows drawn from that dataset. The two prediction targets are:
 
@@ -51,6 +67,8 @@ The agent uses a representative sample of 50 training rows (every 1,000th order)
 ### Deploy TabPFN-3.5 Plus on SAP AI Core
 
 Before writing any code you need a running deployment of TabPFN-3.5 Plus in your SAP AI Core instance.
+
+> 🚨 As part of the Developer Garage at TechEd 2026 use this deployment ID: `d845a8b8465ba1e6` and move on to the next step.
 
 Use the following values when creating the deployment:
 
@@ -66,9 +84,17 @@ Once the deployment status is **Running**, copy the deployment ID. You will need
 
 ---
 
+### Create your project folder
+
+Create a new empty folder on your machine for this project — for example `prior-labs-agent`. Open it in VS Code using **File > Open Folder**.
+
+All files you create in this tutorial (`.env`, `payload_data.py`, and `agent-prior-labs.py`) go in this folder.
+
+---
+
 ### Configure environment variables
 
-Create a file named `.env` in your project folder and add the following variables. Never commit this file! Add `.env` to your `.gitignore`. When deploying to Cloud Foundry you can simply bind those variables using [environmental variables](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html).
+Create a file named `.env` in your project folder and add the following variables. Use the [.env.example](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/.env.example) as a reference. Never commit this file! Add `.env` to your `.gitignore`. When deploying to Cloud Foundry you can simply bind those variables using [environmental variables](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html).
 
 ```
 AICORE_AUTH_URL=https://<your-subdomain>.authentication.<region>.hana.ondemand.com/oauth/token
@@ -88,16 +114,24 @@ You can find all SAP AI Core credentials in the SAP BTP cockpit under your SAP A
 
 ### Install Python dependencies
 
-In your terminal/IDE of your choice: Create and activate a virtual environment, then install the required packages:
+In your terminal/IDE of choice: Create and activate a virtual environment, then install the required packages:
+
+> 🚨 For the Developer Garage at TechEd 2026 in Berlin, open the integrated terminal in VS Code (**Terminal > New Terminal**). Create and activate a virtual environment using the commands for your OS, then run the install command.
+>
+> **macOS/Linux:**
+> ```
+> python3 -m venv .venv
+> source .venv/bin/activate
+> ```
+>
+> **Windows:**
+> ```
+> python -m venv .venv
+> .venv\Scripts\activate
+> ```
 
 ```
-python -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-.venv\Scripts\activate           # Windows
-```
-
-```
-pip install langchain langchain-litellm requests pandas python-dotenv mcp
+pip install --isolated langchain langchain-litellm requests pandas python-dotenv mcp
 ```
 
 ---
@@ -160,7 +194,9 @@ def _get_auth_token() -> str:
 
 Calling TabPFN or SAP-RPT via Generative AI Hub work differently from most ML APIs: you do not need to train the model separately. Instead, you send everything in one request: rows with known labels teach the model on the fly (in context learning), and rows marked with a `[PREDICT]` placeholder become the test set (missing values to predict).
 
-All shipment data lives in a separate file. Download [payload_data.py](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/payload_data.py) and place it next to `agent-prior-labs.py`. In `agent-prior-labs.py`, import the two names you need:
+All shipment data lives in a separate file. Download [payload_data.py](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/payload_data.py) and place it next to `agent-prior-labs.py`. 
+
+In `agent-prior-labs.py`, import the two names you need:
 
 ```python
 from payload_data import payload, GROUND_TRUTH
@@ -377,35 +413,6 @@ forecast_agent = create_agent(
 )
 ```
 
-**Main**
-
-Invoke the agent with a user message and print the results:
-
-```python
-def main():
-    result = forecast_agent.invoke(
-        {"messages": [{"role": "user", "content": "Run the TabPFN predictions and write a concise logistics operations summary."}]}
-    )
-
-    print("\n" + "=" * 50)
-    print("E-commerce Logistics Report:")
-    print("=" * 50)
-    print(result["messages"][-1].content)
-
-    for msg in result["messages"]:
-        if hasattr(msg, "content") and isinstance(msg.content, str):
-            try:
-                data = json.loads(msg.content)
-                if "predictions" in data:
-                    evaluate_predictions(msg.content)
-                    break
-            except (json.JSONDecodeError, KeyError):
-                pass
-
-if __name__ == "__main__":
-    main()
-```
-
 ---
 
 ### Add the evaluation function
@@ -445,6 +452,37 @@ The function expects the raw JSON string returned by `call_tabpfn`. It computes:
 - **Accuracy** for the classification task — how many `LATE` predictions matched the known label.
 
 `evaluate_predictions` is called from `main()` by scanning the agent's message history for the tool result that contains a `"predictions"` key. Because the agent passes the raw JSON through as a tool response, the function can parse it directly without any additional state.
+
+---
+
+### Add the main function
+
+Finally, add `main()` to invoke the agent and print the results, followed by the entry-point guard:
+
+```python
+def main():
+    result = forecast_agent.invoke(
+        {"messages": [{"role": "user", "content": "Run the TabPFN predictions and write a concise logistics operations summary."}]}
+    )
+
+    print("\n" + "=" * 50)
+    print("E-commerce Logistics Report:")
+    print("=" * 50)
+    print(result["messages"][-1].content)
+
+    for msg in result["messages"]:
+        if hasattr(msg, "content") and isinstance(msg.content, str):
+            try:
+                data = json.loads(msg.content)
+                if "predictions" in data:
+                    evaluate_predictions(msg.content)
+                    break
+            except (json.JSONDecodeError, KeyError):
+                pass
+
+if __name__ == "__main__":
+    main()
+```
 
 ---
 
@@ -489,4 +527,4 @@ International
 
 The complete agent script is available at [agent-prior-labs.py](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/agent-prior-labs.py).
 
-A template for all required environment variables is provided in [env.example](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/env.example). Copy it to `.env` and fill in your values before running the agent.
+A template for all required environment variables is provided in [.env.example](https://github.com/sap-tutorials/Tutorials/blob/master/tutorials/ai-core-prior-labs-langgraph/.env.example). Copy it to `.env` and fill in your values before running the agent.

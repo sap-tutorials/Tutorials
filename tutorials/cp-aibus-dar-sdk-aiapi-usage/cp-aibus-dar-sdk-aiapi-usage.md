@@ -68,7 +68,7 @@ Enter `touch dar_service_key.json` to create an empty JSON file.
 
 [OPTION END]
 
-Go ahead and open the newly created file in a text editor. Then, paste the complete service key that you created in [Use Free Tier to Set Up Account for Data Attribute Recommendation and Get Service Key](cp-aibus-dar-booster-free-key) or [Use Trial to Set Up Account for Data Attribute Recommendation and Get Service Key](cp-aibus-dar-booster-key) into the file and save it.
+Go ahead and open the newly created file in a text editor. Then, paste the complete service key that you created in [Set Up Account for Data Attribute Recommendation and Get Service Key](cp-aibus-dar-booster-free-key) into the file and save it.
 
 ![Service Key](service-key.png)
 
@@ -319,7 +319,7 @@ Now, you have successfully uploaded the training dataset and dataset schema, reg
 
 Next, the machine learning model must be deployed. That means, the model becomes available for productive usage and can serve inference requests, for example, to make predictions.
 
-Please note that deploying models can incur costs. See [Free Tier Option and Trial Account Technical Constraints](https://help.sap.com/docs/data-attribute-recommendation/data-attribute-recommendation/free-tier-option-and-trial-account-technical-constraints) and [Metering and Pricing](https://help.sap.com/docs/data-attribute-recommendation/data-attribute-recommendation/metering-and-pricing).
+Please note that deploying models can incur costs. See [Free Tier Option Technical Constraints](https://help.sap.com/docs/data-attribute-recommendation/data-attribute-recommendation/free-tier-option-and-trial-account-technical-constraints) and [Metering and Pricing](https://help.sap.com/docs/data-attribute-recommendation/data-attribute-recommendation/metering-and-pricing).
 
 [OPTION BEGIN [Windows]]
 
