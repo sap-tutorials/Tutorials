@@ -62,7 +62,9 @@ When refreshing a CAP or Node.js tutorial, verify:
 
 ---
 
-## 4. Product & Service Name Changes (Tranches 1 & 2 — Approved & Live)
+## 4. Product & Service Name Changes (SAP Naming Center + Tranches 1 & 2)
+
+For live bidirectional old↔new terminology verification, query the **SAP Naming Center** via the anonymous `lookup_sap_term` tool on `https://developers.sap.com/mcp/search`, `GET https://developers.sap.com/build/glossary`, or SAGE's built-in Naming Center audit (`auditMarkdownNaming`).
 
 All 27 entries from **Tranche 1** and **Tranche 2** are approved and live.
 - **Core rule:** Use the **approved full name at first mention** in body text, and permitted short forms afterward.
