@@ -36,6 +36,7 @@ on:
     branches: [master, main]
     paths:
       - '**.md'
+      - '**.vr'
       - '**.png'
       - '**.jpg'
       - '**.gif'
@@ -149,14 +150,15 @@ jobs:
           REPO: ${{ github.repository }}
           REF: ${{ github.ref }}
           SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
         run: |
           # Build the payload with jq so every value is correctly JSON-escaped
           # (a slug / ref / repo containing quotes or backslashes can't break out
           # of the JSON — the string-interpolation form was a json-injection risk).
           BODY=$(jq -nc \
-            --arg repo "$REPO" --arg ref "$REF" --arg sha "$SHA" \
+            --arg repo "$REPO" --arg ref "$REF" --arg sha "$SHA" --arg actor "$ACTOR" \
             --arg env "$TARGET_ENV" --arg slug "$SLUG" --arg slugs "$SLUGS" --arg deleted "$DELETED_SLUGS" \
-            '{event_type:"tutorial-updated", client_payload:{repository:$repo, ref:$ref, sha:$sha, environment:$env, slug:$slug, slugs:$slugs, deleted_slugs:$deleted}}')
+            '{event_type:"tutorial-updated", client_payload:{repository:$repo, ref:$ref, sha:$sha, actor:$actor, environment:$env, slug:$slug, slugs:$slugs, deleted_slugs:$deleted}}')
           curl -X POST \
             -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
