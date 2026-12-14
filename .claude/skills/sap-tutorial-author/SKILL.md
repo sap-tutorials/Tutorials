@@ -11,13 +11,16 @@ the [`sap-tutorials`](https://github.com/sap-tutorials) GitHub organization.
 
 ## 1. Repository & File Layout Conventions
 
-- **Public PROD source:** `sap-tutorials/<repo>/tutorials/<slug>/<slug>.md` (or `tutorials/<slug>.md` with images in `tutorials/<slug>/`).
-- **Private QA source & quizzes (`rules.vr`):** `sap-tutorials/<repo>-Contribution/tutorials/<slug>/<slug>.md` and `rules.vr`.
-  - Previews render on the QA channel at `/tutorials-qa/<slug>` (requires `Tutorial.Author` scope).
-  - Never put `rules.vr` in the public repository — quiz answers and AI grading specs belong only in `<repo>-Contribution`.
+- **Single-Repo Authoring (`#1729` — migrated repositories carrying `.github/workflows/tutorial-pr.yml`, starting with `developer-advocates`):**
+  - Both `<slug>.md` and `rules.vr` live side-by-side at `sap-tutorials/<repo>/tutorials/<slug>/`.
+  - Opening or updating a Pull Request automatically builds `/tutorials-qa/<slug>` from the PR branch; Squash-merging to `main` publishes to Production (`/tutorials/<slug>`).
+  - Quiz answers in `rules.vr` are stored server-side in HANA (`@stored-in-ims`); PR branches automatically sync & strip any newly authored `[x]` or `###Match` answers before merge.
+- **Legacy Dual-Repo Authoring (unmigrated `-Contribution` repositories):**
+  - Public PROD source: `sap-tutorials/<repo>/tutorials/<slug>/<slug>.md`.
+  - Private QA source & quizzes (`rules.vr`): `sap-tutorials/<repo>-Contribution/tutorials/<slug>/<slug>.md` and `rules.vr`.
 - **Slug rules:** The filename (without `.md`) is the canonical **slug**. Slugs MUST be **lowercase** (`[a-z0-9-]`) and globally unique across `sap-tutorials`.
 - **Images:** Place images in the `<slug>/` folder next to `<slug>.md` and reference them with **relative paths** (`![alt](001-setup.png)`), never raw `https://github.com/...` URLs.
-- **Branch protection:** Direct pushes to `main`/`master` are blocked by org rulesets. Always create a feature branch and open a pull request.
+- **Branch protection, Git worktrees & no forks:** Direct pushes to `main`/`master` are blocked by org rulesets. Always create a feature branch **in `sap-tutorials/<repo>`** (or use **Git worktrees** via `git fetch origin && git worktree add --no-track ../wt-<slug>/<repo> -b feat/<slug> origin/main` + `git push -u origin feat/<slug>` for parallel work and parallel AI agent sessions) and open a pull request. Do **not** fork if you have write access — fork PRs lose QA previews and `rules.vr` answer sync, and `Fork PR Guard` fails the PR check on cleartext `rules.vr` edits (#3449).
 
 ---
 
@@ -76,7 +79,7 @@ Step 2 content here...
 | `tags` | **Yes** | Array. First element MUST be `tutorial>beginner`, `tutorial>intermediate`, or `tutorial>advanced`. All tags must exist in `/build/tags`. |
 | `time` | **Yes** | Integer minutes for total estimated completion time. |
 | `author_name`, `author_profile` | Recommended | Author display name and GitHub profile URL. |
-| `auto_validation` | Optional | Set `true` only when a `rules.vr` quiz exists in `<repo>-Contribution`. |
+| `auto_validation` | Optional | Set `true` when a `rules.vr` quiz file is present for the tutorial. |
 | `video` | Optional | `{ url: "https://www.youtube.com/watch?v=...", title: "..." }` — renders a 16:9 player at the top of Steps. Do not duplicate with an inline `<iframe>`. |
 | `testedWith` | Optional | Map of up to 10 tool/version pairs (e.g. `"@sap/cds": "10.x"`). Renders a "Tested with" badge and feeds the freshness detector. |
 | `variables` | Optional | Reader-personalized or author-fixed (`value:`, `display: false`) variables substituted via `{{var:name}}`. |
