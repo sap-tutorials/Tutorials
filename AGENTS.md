@@ -13,6 +13,9 @@ repository should follow the rules below and load the specialized skills in `.cl
 | [`sap-tutorial-author`](.claude/skills/sap-tutorial-author/SKILL.md) | Writing a new tutorial, converting plain Markdown to platform directives (`:ui`, `:menu`, `:kbd`, `:icon`, `:ask`, callouts, `console`/`tree`/diff fences, `:::walkthrough`, `:::figure`, `::compare`, smart links, variables/placeholders), validating frontmatter tags, or running pre-PR lint checks. |
 | [`sap-tutorial-branching`](.claude/skills/sap-tutorial-branching/SKILL.md) | Adding OS-conditional blocks (`Windows`/`macOS`/`Linux`/`BAS`), synced option tabs (`sync=runtime\|account\|ide`), in-tutorial branch groups (`[BRANCH_BEGIN ...]`), or step skip-runs (`skipIf`). |
 | [`sap-tutorial-freshness-upgrade`](.claude/skills/sap-tutorial-freshness-upgrade/SKILL.md) | Auditing or updating tutorials for deprecated CLI flags (`cf` v8, `@sap/cds` 7–10, `npm`), CAP 10 breaking changes, `testedWith` frontmatter, and the 27 approved Tranche 1 & 2 SAP product/service name changes. |
+| [`sap-blog-to-tutorial`](.claude/skills/sap-blog-to-tutorial/SKILL.md) | Converting an existing online blog post (SAP Community, Medium, Dev.to, or local HTML/Markdown) and its images into a `parser: v2` SAP developer tutorial with localized images and verified `/build/tags`. |
+| [`sap-architecture-center-to-tutorial`](.claude/skills/sap-architecture-center-to-tutorial/SKILL.md) | Importing and adapting an SAP Architecture Center item (`architecture.learning.sap.com` / `SAP/architecture-center`) into a hands-on `parser: v2` tutorial with exported `.drawio` diagrams (`::diagram`), timed steps, and source attribution. |
+| [`sap-tutorial-author-onboarding`](.claude/skills/sap-tutorial-author-onboarding/SKILL.md) | Interactive step-by-step onboarding coach for new SAP tutorial authors following `mission-tutorial-authoring` (GitHub access, `Tutorials Author` BTP role, Git/VS Code/worktrees, SAGE setup, first tutorial, quiz, QA preview, and PR publish). |
 
 ## Repository Conventions & Guardrails
 
@@ -20,8 +23,9 @@ repository should follow the rules below and load the specialized skills in `.cl
    - Each tutorial lives at `tutorials/<slug>/<slug>.md` (or `tutorials/<slug>.md`) with its images in `tutorials/<slug>/`.
    - The filename (without `.md`) is the canonical **slug** (`/tutorials/<slug>`). Slugs MUST be lowercase (`[a-z0-9-]`) and unique across the `sap-tutorials` org.
    - Reference images using **relative paths** (`![alt](001-step.png)`), never raw `https://github.com/...` URLs.
-2. **Never commit `rules.vr` to this public repository:**
-   - Quiz validation files (`rules.vr`), reference answers, and AI grading specs belong exclusively in the private companion repository (`sap-tutorials/<repo>-Contribution/tutorials/<slug>/rules.vr`).
+2. **`rules.vr` location (Single-Repo vs. Legacy Dual-Repo):**
+   - **Migrated Single-Repo repositories** (carrying `.github/workflows/tutorial-pr.yml`, such as `developer-advocates`): `tutorials/<slug>/rules.vr` lives in this public repository with answers stored in HANA (`@stored-in-ims`); PR branches sync & strip `[x]` / `###Match` answers automatically.
+   - **Unmigrated Dual-Repo repositories:** Quiz validation files (`rules.vr`) live in the private companion repository (`sap-tutorials/<repo>-Contribution/tutorials/<slug>/rules.vr`) until that topic repository is migrated.
 3. **Branch protection — always open a PR:**
    - Direct pushes to the default branch (`main`/`master`) are blocked by org rulesets. Always create a feature branch and open a pull request.
 4. **Frontmatter & tag validation (`parser: v2`):**
