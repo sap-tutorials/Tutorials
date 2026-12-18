@@ -108,7 +108,7 @@ Click on **Add and Open in API Designer**.
     
 ![picture](new7.png)
 
-Here you need to navigate to the **Code** tab in order to modify your script. Here you can find a downloadable [example OpenAPI Specification](https://github.com/sap-tutorials/Tutorials-Contribution/raw/master/tutorials/btp-integration-suite-mcp-gateway/OpenAPISpecification_Example.yaml).
+Here you need to navigate to the **Code** tab in order to modify your script. 
 
 10. Add the incident operations to your OpenAPI specification.
 
