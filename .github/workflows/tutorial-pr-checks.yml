@@ -4,9 +4,9 @@ on:
     types: [ opened, synchronize, reopened ]
 jobs:
   checks:
-    uses: sap-tutorials/tutorial-ci/.github/workflows/tutorial-pr-checks.yml@e103a3fc051ebc1eea8df5492199fe1136e6f871 # reviewed release
+    uses: sap-tutorials/tutorial-ci/.github/workflows/tutorial-pr-checks.yml@6ab06504326824fe2c7a809737281a7b884747d4 # reviewed release
     permissions:
       contents: read
     secrets: inherit
     with:
-      ci_ref: e103a3fc051ebc1eea8df5492199fe1136e6f871
+      ci_ref: 6ab06504326824fe2c7a809737281a7b884747d4
