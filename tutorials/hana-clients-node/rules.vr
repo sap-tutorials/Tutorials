@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] npm is the package manager for Node.js and contains the SAP HANA client for Node.js
+[ ] Node.js programs can be debugged with Visual Studio Code
+[ ] Synchronous or asynchronous calls can be made with the SAP HANA client for Node.js
+[ ] Connections obtained from a connection pool can improve the performance of an application that makes multiple, brief connections to the database
+[VALIDATE_9]

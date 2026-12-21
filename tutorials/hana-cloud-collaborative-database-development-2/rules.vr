@@ -1,0 +1,16 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+In which of these project folders in your development space did you create an .hdbtable file in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] db
+[ ] node_modules
+[ ] src
+[ ] .vscode
+[ ] projects
+[ ] user
+[VALIDATE_6]

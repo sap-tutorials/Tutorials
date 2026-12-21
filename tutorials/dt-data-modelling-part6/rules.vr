@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which operator name do you search for?
+
+###Match
+@stored-in-ims
+[ ] ES
+[ ] DT
+[VALIDATE_2]

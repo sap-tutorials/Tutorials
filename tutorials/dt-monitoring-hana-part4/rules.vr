@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What prerequisite step is required before you can adjust alert thresholds? 
+
+###Match
+@stored-in-ims
+[ ] In SAP HANA Studio, open "Administration" and go to the "Configuration" tab. Click on the drop-down of "esserver.ini" followed by "namesserver". Double-click on "active" and set the new value to "true".
+[ ] In SAP HANA Studio, open "Administration" and go to the "Configuration" tab. Click on the drop-down of "nameserver.ini" followed by "statisticsserver". Double-click on "active" and set the new value to "true".
+[VALIDATE_1]

@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA client provides a JDBC driver to enable Java applications to query SAP HANA
+[ ] DBeaver uses the Python driver to communicate to SAP HANA
+[ ] jdbc:sap//host_name:port/?encrypt=true&validateCertificate=false is a valid connection string
+[ ] Visual Studio Code can be used to debug Java applications that use the SAP HANA JDBC driver
+[VALIDATE_6]

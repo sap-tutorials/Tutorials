@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which key combination triggers Code Completion while editing your local annotation file?
+
+###Match
+@stored-in-ims
+[ ] Shift + Space
+[ ] CMD/Ctrl + H
+[ ] Shift + CMD/Ctrl + Space
+[ ] CMD/Ctrl + Space
+[VALIDATE_7]

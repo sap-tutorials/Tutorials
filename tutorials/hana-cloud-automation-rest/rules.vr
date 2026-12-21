@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP Service Manager provides a REST API that can be used to administer SAP HANA Cloud instances provisioned to the subaccount
+[ ] A first step in using the REST API is to request a bearer token for authentication
+[ ] By default, the bearer token expires after 24 hours
+[ ] The example application shown in this tutorial was a Python app that stopped the SAP HANA Cloud instance at a specified time
+[ ] The example application shown in the tutorial was a Node.js application that updated the description of the instance
+[VALIDATE_4]

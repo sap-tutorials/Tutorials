@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] Alerts can have a threshold and severity values
+[ ] Details of triggered SAP HANA database alerts can be found using the Alerts app in SAP HANA Cloud Central
+[ ] ANS stands for Alert Notification service and is a service of the SAP Business Technology Platform (BTP)
+[ ] The ANS only provides three action types; email, Microsoft Teams, and Slack
+[VALIDATE_9]

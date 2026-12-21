@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which npm script would you select to preview your app with backend data?
+
+###Match
+@stored-in-ims
+[ ] start
+[ ] start-mock
+[ ] start-local
+[ ] start-backend
+[VALIDATE_7]

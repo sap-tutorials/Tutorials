@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the result of the SELECT statement
+
+###Match
+@stored-in-ims
+[ ] An error message. SAP HANA does not like the word DUMMY.
+[ ] `DUMMY`
+[ ] X
+[VALIDATE_3]

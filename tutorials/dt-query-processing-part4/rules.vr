@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+You need to turn on what level of tracing before you can open the detailed plan for the Dynamic Tiering portion of the query?
+
+###Match
+@stored-in-ims
+[ ] ERROR
+[ ] WARNING
+[ ] INFO
+[ ] DEBUG
+[VALIDATE_1]

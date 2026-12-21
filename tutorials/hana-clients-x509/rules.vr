@@ -1,0 +1,14 @@
+[VALIDATE_13]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] A X.509 certificate can be used for authentication to an SAP HANA database
+[ ] The X.509 provider's issuer value must match the certificate authority's common name
+[ ] When using SAP CommonCryptoLib, the client certificate must be stored in a pse file
+[ ] This tutorial demonstrated hdbsql and a Node.js application authenticating with SAP HANA using a client certificate
+[VALIDATE_13]

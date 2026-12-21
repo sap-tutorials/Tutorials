@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the purpose of the main entity?
+
+###Match
+@stored-in-ims
+[ ] shows data of the sub-object page
+[ ] controls the navigation to another entity
+[ ] defines the data shown in the list report
+[VALIDATE_3]

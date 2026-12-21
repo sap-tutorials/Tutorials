@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Verify everything is up and running by checking the status of which service?
+
+###Match
+@stored-in-ims
+[ ] dtserver
+[ ] dbserver
+[ ] esserver
+[VALIDATE_1]

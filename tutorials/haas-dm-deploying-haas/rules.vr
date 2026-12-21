@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which service plan should you choose when creating your instance?
+
+###Match
+@stored-in-ims
+[ ] standard
+[ ] enterprise
+[VALIDATE_3]

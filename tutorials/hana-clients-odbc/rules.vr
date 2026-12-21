@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA client provides an ODBC driver to enable applications like Microsoft Excel to query SAP HANA using ODBC
+[ ] A 32-bit application can use a 64-bit data source
+[ ] The ODBC Data Source Administrator is used to create data sources which contain connection parameters needed to connect to a database
+[ ] SAP HANA client install is available as a 32-bit or a 64-bit install on Windows
+[VALIDATE_4]

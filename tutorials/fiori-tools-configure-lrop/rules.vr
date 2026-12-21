@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which command would you enter into the Visual Studio Code command palette to give yourself access to step-by-step instructions for adding new functionality to your app?
+
+###Match
+@stored-in-ims
+[ ] SAP Fiori tools: Open Guided Development
+[ ] SAP Fiori tools - Application Generator: Launch
+[ ] SAP Fiori tools - Service Modeler: Open Service Modeler
+[ ] SAP Fiori tools - Application Modeler: Show Page Map
+[VALIDATE_4]

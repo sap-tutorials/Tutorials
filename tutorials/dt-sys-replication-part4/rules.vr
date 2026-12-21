@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which order of operations is correct? 
+
+###Match
+
+@stored-in-ims
+[ ] Disable system replication for an SAP HANA system by first disabling system replication on the primary system and then unregistering the secondary system.
+[ ] Disable system replication for an SAP HANA system by first unregistering the secondary system and then disabling system replication on the primary system.
+[VALIDATE_2]

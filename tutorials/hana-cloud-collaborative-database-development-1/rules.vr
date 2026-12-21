@@ -1,0 +1,10 @@
+[VALIDATE_7]
+###Rule
+exact-match
+
+###Question
+Fill in the blank:<div>&nbsp;</div>Enter the complete version of the SQL statement mentioned here. (It is used to view what user you are currently connected with): <div>&nbsp;</div>SELECT __________ "current user" FROM ________;
+
+###Match
+@stored-in-ims
+[VALIDATE_7]

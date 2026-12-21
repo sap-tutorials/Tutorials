@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+If you increase the Dbspace file size from 100MB to 110MB, which of the following is true?
+
+###Match
+@stored-in-ims
+[ ] Reserved Size decreases from 25MB to 15MB
+[ ] Dbspace File Size decreases from 25MB to 15MB
+[VALIDATE_1]

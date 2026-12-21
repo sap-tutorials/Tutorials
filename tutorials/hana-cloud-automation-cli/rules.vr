@@ -1,0 +1,15 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] A benefit of running commands from the command line is that they are repeatable and can be scheduled
+[ ] SAP HANA Cloud instances can be provisioned into multiple runtime environments including Cloud Foundry and the subaccount (Other)
+[ ] The BTP CLI can be used with an SAP HANA Cloud instance provisioned to the subaccount (other)
+[ ] The BTP CLI can be used with an SAP HANA Cloud instance provisioned to Cloud Foundry
+[ ] The parameters used by the two CLIs are in JSON format and are identical
+[VALIDATE_8]

@@ -1,0 +1,16 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements is/are true? 
+
+###Match
+@stored-in-ims
+[ ] While creating a role we can SELECT privileges with grant which will enable the person assigned to this role to grant privileges to other.
+[ ] While creating a role it is not possible to grant privileges.
+[ ] While assigning privileges, Privileges with Grant Option column should be left unchanged to avoid enabling the person to grant privileges to others.
+[ ] The '#' character at the end of the role name is absolutely necessary to create roles with grant or admin options.
+[ ] Connecting your project with GitHub via HTTPS offers higher security and it requires a GitHub token.
+[VALIDATE_8]

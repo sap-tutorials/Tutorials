@@ -1,0 +1,15 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which step provides the connection of the application to the OData service, when creating an SAP Fiori elements application?
+
+###Match
+@stored-in-ims
+[ ] Floorplan Selection
+[ ] Data Source and Service Selection
+[ ] Entity Selection
+[ ] Project Selection
+[VALIDATE_2]
+

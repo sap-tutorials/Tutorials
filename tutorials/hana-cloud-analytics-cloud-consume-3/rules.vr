@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+The story that we have created in this scenario was based on:
+
+###Match
+@stored-in-ims
+[ ] Flat file
+[ ] Dimension Calculation View
+[ ] HANA Column Tables
+[ ] Live Data Model
+[VALIDATE_3]

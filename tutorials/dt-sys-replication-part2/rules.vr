@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which menu path is correct?
+
+###Match
+
+@stored-in-ims
+[ ] Configuration and Monitoring > Configure System Replication
+[ ] Backup and Recovery > Configure System Replication
+[ ] Lifecycle Management > Configure System Replication
+[VALIDATE_2]

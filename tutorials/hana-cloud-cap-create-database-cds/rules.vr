@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+How many results appear in the output?
+
+###Match
+@stored-in-ims
+[ ] 1
+[ ] 2
+[ ] 3
+[ ] None of the above
+[VALIDATE_6]

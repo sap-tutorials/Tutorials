@@ -1,0 +1,15 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+To register the original primary system as the secondary system, which action do you select on the Configure System Replication dialog? 
+
+###Match
+
+@stored-in-ims
+[ ] Enable system replication
+[ ] Register secondary system
+[ ] Unregister secondary system
+[ ] Perform takeover
+[VALIDATE_2]

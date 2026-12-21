@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+The prepared query plan opens in what perspective? 
+
+###Match
+@stored-in-ims
+[ ] SAP HANA PlanViz perspective
+[ ] SAP HANA query plan editor
+[VALIDATE_3]

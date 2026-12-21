@@ -1,0 +1,16 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements is/are true? ?
+
+###Match
+@stored-in-ims
+[ ] In comparison to using an HDBTABLE, an HDBMIGRATIONTABLE can save considerable time and resources while handling changes in data structures.
+[ ] Adding the ending '.txt' to the file name will signal to SAP Business Application Studio, that this file shall not be deployed to create an HDI object in the database.
+[ ] In comparison to using an HDBMIGRATIONTABLE, an HDBTABLE can save considerable time and resources while handling changes in data structures.
+[ ] Adding the ending '.hdbmigrationtable' to the file name will signal to SAP Business Application Studio, that this file shall not be deployed to create an HDI object in the database.
+[ ] An hdbmigrationtable object also needs to have a block of code at the very end that defines all migration steps.
+[ ] An hdbtable object also needs to have a block of code at the very end that defines all migration steps.
+[VALIDATE_6]

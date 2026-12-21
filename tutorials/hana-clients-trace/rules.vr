@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] DEBUG is a valid trace level that can be set
+[ ] An ODBC connection can be traced with the hdbsqldbc_cons utility
+[ ] FLUSH is a useful tracing option when investigating crashes
+[ ] Trace settings for JDBC can be configured through the command line, a GUI, or a connection string
+[VALIDATE_4]

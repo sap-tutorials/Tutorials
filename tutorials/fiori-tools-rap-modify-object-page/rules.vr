@@ -1,0 +1,42 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+A section in an object page is ...
+
+###Match
+@stored-in-ims
+[ ] defined in a projection view file.
+[ ] given by the object page definition in the SAP Fiori elements standard.
+[ ] created by a collection facet definition.
+[VALIDATE_3]
+
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What determines the position of a column in the booking table?
+
+###Match
+@stored-in-ims
+[ ] The position of the associated line item in the projection view file.
+[ ] The value of property 'position' in the associated line item.
+[ ] The position is determined by the property name of the column (in alphabetical order).
+[VALIDATE_6]
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+What is the page map used for?
+
+###Match
+@stored-in-ims
+[ ] Showing the UI structure of the application.
+[ ] Maintaining parameters to control the application behavior.
+[ ] Providing generators for all SAP Fiori elements floorplans.
+[VALIDATE_8]
