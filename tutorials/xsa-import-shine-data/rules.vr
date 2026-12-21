@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How many rows does the table TCURC have?
+
+###Match
+@stored-in-ims
+[ ] 10 - 20
+[ ] 100 -200
+[ ] 201 - 400
+[ ] More than 400
+[VALIDATE_4]

@@ -1,0 +1,43 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What is the total number of records?
+
+###Match
+@stored-in-ims
+[ ] 1
+[ ] 2
+[ ] 3
+[ ] None, I get an error
+[VALIDATE_6]
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+What is displayed when clicking on the URL in Web IDE?
+
+###Match
+@stored-in-ims
+[ ] The XML definition of an OData service
+[ ] A list of OData endpoints
+[ ] A 503 error
+[VALIDATE_7]
+
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+Which recipe takes longer?
+
+###Match
+@stored-in-ims
+[ ] Mac and Cheese
+[ ] Salmon Roll
+[ ] Nutella cupcake
+[VALIDATE_9]

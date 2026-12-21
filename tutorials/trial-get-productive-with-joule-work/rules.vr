@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+SAP-RPT is a table-native AI foundation model by SAP designed to make fast, accurate predictions and classifications directly from structured business data (spreadsheets and database tables) using in-context learning, without requiring custom model training. It's pronounced "rapid one", but what does "RPT" actually stand for?
+
+###Match
+@stored-in-ims
+[ ] Rapid Predictor and Transformer
+[ ] Relational Pretrained Transformer
+[ ] Review Produce Transmit
+[VALIDATE_6]

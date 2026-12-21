@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Can you successfully access the application you deployed and get the tenant-related information?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_2]

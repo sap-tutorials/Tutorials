@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What happens when you execute the view?
+
+###Match
+@stored-in-ims
+[ ] There is a preview of 1000 rows as a result
+[ ] There is a warning about the status of the build of the database module.
+[ ] The editor prompts for the input parameter.
+[VALIDATE_6]

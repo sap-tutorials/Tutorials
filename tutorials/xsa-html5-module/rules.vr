@@ -1,0 +1,29 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What happens when you click on the button in the new web page?
+
+###Match
+@stored-in-ims
+[ ] The button turns grey
+[ ] You can see the picture of a cat
+[ ] A popup message is shown
+[ ] The button fades away
+[VALIDATE_4]
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is the name of the file automatically created in the resources folder?
+
+###Match
+@stored-in-ims
+[ ] Detail.view.xml
+[ ] index.html
+[ ] web.json
+[ ] manifest.json
+[VALIDATE_1]

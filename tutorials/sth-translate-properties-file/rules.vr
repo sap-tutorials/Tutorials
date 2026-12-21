@@ -1,0 +1,15 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which file types are available to create a File Project in SAP Translation Hub?
+
+###Match
+@stored-in-ims
+[ ] Java properties File
+[ ] Simple JSON File
+[ ] ABAP XLIFF File
+[ ] PDF file
+[ ] jpg
+[VALIDATE_9]

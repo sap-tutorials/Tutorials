@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Mark the actions you see available under Git
+
+###Match
+@stored-in-ims
+[ ] Pull
+[ ] Comment
+[ ] Merge
+[ ] Compare
+[VALIDATE_5]

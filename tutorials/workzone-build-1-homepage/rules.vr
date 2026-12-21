@@ -1,0 +1,15 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+What kind of content can you add to your Home page?
+
+###Match
+@stored-in-ims
+[ ] Apps
+[ ] Widgets
+[ ] Cards
+[ ] Text
+[VALIDATE_8]

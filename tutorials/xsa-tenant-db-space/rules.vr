@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What are the value under `Mapped Spaces`
+
+###Match
+@stored-in-ims
+[ ] <<Tenant Database>> + <<Space>>
+[ ] <<Name of the space>> ( <<Organization>> )
+[ ] Nothing
+[ ] SAP + <<Organization>>
+[VALIDATE_5]
