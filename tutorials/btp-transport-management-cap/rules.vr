@@ -1,0 +1,65 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+What is true about the destination created in this step?
+
+###Match
+@stored-in-ims
+[ ] It is used by SAP Cloud Transport Management to deploy content to the trial subaccount
+[ ] It points to the SAP Cloud Deployment Service in the target subaccount
+[ ] It will be referenced in the transport node configuration of SAP Cloud Transport Management
+[ ] It is used by SAP Business Application Studio to push code changes to GitHub
+[VALIDATE_10]
+
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+What happens automatically after you push a code change to your GitHub repository in this setup?
+
+###Match
+@stored-in-ims
+[ ] The webhook triggers the CI/CD pipeline
+[ ] The pipeline builds an MTAR file from the source code
+[ ] The MTAR is attached to a transport request and uploaded to the import queue of SAP Cloud Transport Management
+[ ] The transport request is automatically imported into the trial subaccount
+[VALIDATE_9]
+
+
+[VALIDATE_14]
+###Rule
+multiple-choice
+
+###Question
+What are the key benefits of integrating SAP Continuous Integration and Delivery with SAP Cloud Transport Management as shown in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Code changes pushed to GitHub automatically trigger a CI/CD pipeline, eliminating manual build and packaging steps.
+[ ] The integration enables controlled, staged delivery: transport requests are placed in an import queue and only deployed to the target subaccount when explicitly triggered.
+[ ] SAP Cloud Transport Management provides a central place to manage and monitor all transports across your landscape, including detailed import logs.
+[ ] The setup enforces a clean separation between development (DEV subaccount) and deployment (trial subaccount), reducing the risk of untested changes reaching target systems.
+[VALIDATE_14]
+
+
+[VALIDATE_99]
+###Rule
+multiple-choice
+
+###Question
+🎮 Easter egg! In Pokémon GO terms, which of the following best describes what you just built?
+
+###Match
+@stored-in-ims
+[ ] The DEV node is a PokeStop where items (transport requests) are picked up
+[ ] The CI/CD pipeline is the incubator that hatches your app into an MTA archive egg
+[ ] The import queue is your Pokémon storage box, ready for deployment
+[ ] SAP BTP is Team Rocket trying to steal your transport requests
+[VALIDATE_99]
+
+
+

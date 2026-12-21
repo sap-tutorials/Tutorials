@@ -1,0 +1,29 @@
+
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+Which is the Resource Path in the SAP C4C API that works for creating Sales Orders?
+
+###Match
+@stored-in-ims
+[ ] /SalesOrder
+[ ] /CustomerOrderCollection
+[ ] /CreateSalesOrder
+[VALIDATE_9]
+
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+How do you get the XSD target schema for linking the source with the target message in the Message Mapping Artifact?
+
+###Match
+@stored-in-ims
+[ ] You don't need a XSD schema.
+[ ] It needs to be created from scratch.
+[ ] By checking the box "Generate XML Schema Definition" when connecting with the C4C API in the Request Reply task in the iFlow.
+[VALIDATE_10]
+

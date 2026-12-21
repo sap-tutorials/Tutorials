@@ -1,0 +1,15 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What is the purpose of the destination?
+
+###Match
+@stored-in-ims
+[ ] To enable SAP Content Agent service to export the integration content
+[ ] To inform SAP Content Agent service about the entry node of the transport landscape
+[ ] To store transport requests locally
+[ ] To manage user authentication for SAP BTP
+[ ] To connect SAP Content Agent on the SAP Integration Suite source subaccount with SAP Cloud Transport Management service on the central administrative subaccount
+[VALIDATE_3]

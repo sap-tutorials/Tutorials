@@ -1,0 +1,29 @@
+[VALIDATE_17]
+###Rule
+single-choice
+
+###Question
+Which definition most closely describes the term "Execution"?
+
+###Match
+@stored-in-ims
+[ ] A run of your executable (workflow) in SAP AI Core
+[ ] A binding setting for your configuration.
+[VALIDATE_17]
+
+
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+A Docker Image will bundle the following:
+
+###Match
+@stored-in-ims
+[ ] Code scripts along with directory structure
+[ ] The workflow of SAP AI Core
+[ ] An OS (like Linux) and applications (like python)
+[ ] Directory permissions
+[VALIDATE_5]

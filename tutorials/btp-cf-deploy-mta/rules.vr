@@ -1,0 +1,15 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+What does the MTA deployment descriptor consist of?
+
+###Match
+@stored-in-ims
+[ ] MTA module
+[ ] MTA archive
+[ ] MTA resource
+[ ] .mtaext files
+[VALIDATE_9]

@@ -1,0 +1,28 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Why do you need a service instance?
+
+###Match
+@stored-in-ims
+[ ] To enable SAP Cloud Transport Management using programmatic access
+[ ] To export content directly in your application
+[ ] To upload files manually in SAP Cloud Transport Management service
+[ ] To create the service key
+[VALIDATE_5]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What do you need to do to get started with SAP Cloud Transport Management service?
+
+###Match
+@stored-in-ims
+[ ] Configure entitlements to the service, subscribe to it, set up role collections, create a service instance and a service key
+[ ] Set up a virtual machine, install a local server, configure network security rules
+[VALIDATE_6]
+

@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following entities are compositions of the Project entity?
+
+###Match
+@stored-in-ims
+[ ] Status
+[ ] Activity
+[ ] Employee
+[ ] Member
+[VALIDATE_6]

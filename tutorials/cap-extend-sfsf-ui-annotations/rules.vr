@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which type of parameter is used in a "value help" annotation to filter records in the list?
+
+###Match
+@stored-in-ims
+[ ] Common.ValueList
+[ ] Common.ValueListParameterOut
+[ ] Common.ValueListParameterDisplayOnly
+[ ] Common.ValueListParameterIn
+[VALIDATE_7]

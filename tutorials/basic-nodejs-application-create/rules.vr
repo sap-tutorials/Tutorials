@@ -1,0 +1,13 @@
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Do you have a clear understanding of the project directory structure?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_2]

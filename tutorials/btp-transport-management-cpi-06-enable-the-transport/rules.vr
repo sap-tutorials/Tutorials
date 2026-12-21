@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which setting in the SAP Integration Suite UI needs to be selected to enable the transport using SAP Cloud Transport Management service?
+
+###Match
+@stored-in-ims
+[ ] CTS+ Direct
+[ ] Transport Management Service
+[ ] MTAR Download
+[VALIDATE_3]

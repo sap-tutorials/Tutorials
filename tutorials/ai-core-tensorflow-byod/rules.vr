@@ -1,0 +1,15 @@
+
+[VALIDATE_13]
+###Rule
+multiple-choice
+
+###Question
+Which of the following resource plans should you choose to enable GPU nodes in SAP AI Core?
+
+###Match
+@stored-in-ims
+[ ] infer.s
+[ ] starter
+[ ] infer.m
+[ ] train.l
+[VALIDATE_13]

@@ -1,0 +1,29 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Where would you find help regarding API usage of SAP AI Core?
+
+###Match
+@stored-in-ims
+[ ] SAP API Business Hub (api.sap.com)
+[ ] SAP Product Guide (help.sap.com)
+[ ] SAP Tutorials (developers.sap.com)
+[VALIDATE_6]
+
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which modules/functions are missing from the dir function on the AI API client SDK but present on SAP AI Core SDK? (HINT: Use the screenshots from this step to find out, these are SAP AI Core specific components)
+
+###Match
+@stored-in-ims
+[ ] docker_registry_secrets
+[ ] deployment
+[ ] repositories
+[ ] scenario
+[VALIDATE_7]

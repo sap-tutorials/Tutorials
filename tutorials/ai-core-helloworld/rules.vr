@@ -1,0 +1,58 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+If you have placed an incorrect pipeline, where would you find the error messages?
+
+###Match
+@stored-in-ims
+[ ] Application details
+[ ] Execution Log
+[VALIDATE_6]
+
+
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which is the most unique identifier for your workflow? (Hint: This is the identifier you must ensure is unique across all your workflows, even if you onboard multiple GitHub repositories to your SAP AI Core)
+
+###Match
+@stored-in-ims
+[ ] The name of the workflow file
+[ ] The executable ID (name annotation under metadata, within the workflow file)
+[ ] The scenario ID (scenario.ai.sap.com/id)
+[VALIDATE_4]
+
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+How are scenarios created in SAP AI Core?
+
+###Match
+@stored-in-ims
+[ ] By creating a workflow and mentioning the required scenario in the annotations
+[ ] By calling the create scenario API
+[ ] Scenarios cannot be created
+[VALIDATE_7]
+
+
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+Updating the value of version annotation (api.sap.com/version) in you workflow makes which task easy:
+
+###Match
+@stored-in-ims
+[ ] Tracking the changes in your workflows
+[ ] Quick verification that the commit in GitHub is synced with SAP AI Core (otherwise wait for at least three minutes).
+[VALIDATE_10]

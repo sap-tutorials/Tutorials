@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which command line is used to create a new "empty" CAP project?
+
+###Match
+@stored-in-ims
+[ ] `cf login`
+[ ] `cds add`
+[ ] `cf api`
+[ ] `cds init`
+[VALIDATE_5]

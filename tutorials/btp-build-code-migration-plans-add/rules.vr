@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+From where you can add SAP Build Code standard (Application) plan to your subaccount?
+
+###Match
+@stored-in-ims
+[ ] Service Marketplace
+[ ] Instance and Subscriptions
+[ ] Global Account > Entitlements
+[ ] Subaccount > Entitlements
+[VALIDATE_4]

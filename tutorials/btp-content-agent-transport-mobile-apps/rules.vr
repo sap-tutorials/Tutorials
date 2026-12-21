@@ -7,11 +7,11 @@ multiple-choice
 What role collections provide the access to export content using SAP Content Agent service
 
 ###Match
-[x] Content Agent Admin
+@stored-in-ims
+[ ] Content Agent Admin
 [ ] Content Agent Import Operator
 [ ] Content Agent Viewer
-[x] Content Agent Export Operator
-
+[ ] Content Agent Export Operator
 [VALIDATE_3]
 
 [VALIDATE_5]
@@ -22,11 +22,11 @@ single-choice
 In which account the service instance for Cloud Transport Management service should be created?
 
 ###Match
+@stored-in-ims
 [ ] Dev Source Account
-[x] Central Services Account
+[ ] Central Services Account
 [ ] Target Account
 [ ] None of the above
-
 [VALIDATE_5]
 
 [VALIDATE_6]
@@ -37,9 +37,9 @@ single-choice
 How to check the destination configuration is correct?
 
 ###Match
+@stored-in-ims
 [ ] Using "Check Connection" in SAP BTP Cockpit Destination view.
-[x] Using "Connection Status" in SAP Content Agent UI
-
+[ ] Using "Connection Status" in SAP Content Agent UI
 [VALIDATE_6]
 
 
@@ -51,11 +51,11 @@ single-choice
 To import the transport request, what should be the destination endpoint of target node?
 
 ###Match
+@stored-in-ims
 [ ] SAP Content Agent service
-[x] Deploy service
+[ ] Deploy service
 [ ] Transport Management service
 [ ] None of the above
-
 [VALIDATE_7]
 
 [VALIDATE_10]
@@ -66,11 +66,11 @@ single-choice
 Where is the source node for transport request defined?
 
 ###Match
+@stored-in-ims
 [ ] As additional property (sourceSystemId) in destination
-[x] Select source node in export screen of SAP Content Agent UI
+[ ] Select source node in export screen of SAP Content Agent UI
 [ ] Add tag in Cloud Transport Management service
 [ ] None of the above
-
 [VALIDATE_10]
 
 [VALIDATE_13]
@@ -81,10 +81,9 @@ multiple-choice
 What are the various options to import the transport request?
 
 ###Match
-[x] Import Selected
-[x] Import All
-[x] Enable Automatic Import
-[x] Import Scheduler
-
-
+@stored-in-ims
+[ ] Import Selected
+[ ] Import All
+[ ] Enable Automatic Import
+[ ] Import Scheduler
 [VALIDATE_13]

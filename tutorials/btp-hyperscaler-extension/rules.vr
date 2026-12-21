@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+What are all the services have been consumed using SAP BTP service operator?
+
+###Match
+@stored-in-ims
+[ ] Destination
+[ ] xsuaa
+[ ] Connectivity
+[ ] HTML5 repository service
+[VALIDATE_8]

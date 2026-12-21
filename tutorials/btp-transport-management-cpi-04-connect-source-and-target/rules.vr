@@ -1,0 +1,30 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In the "Transport Integration Content Using SAP Cloud Transport Management Service and SAP Content Agent Service" scenario, you need to configure the transport destination between which entities?
+
+###Match
+@stored-in-ims
+[ ] In the SAP Integration Suite subaccount, configure the destination to the SAP Content Agent service in the target subaccount.
+[ ] In the central administrative subaccount, configure the destination to the SAP Content Agent service in the target subaccount.
+[ ] In the central administrative subaccount, configure the destination to the Process Integration Runtime in the source subaccount.
+[ ] In the SAP Integration Suite subaccount, configure the destination to the SAP Integration Suite in the target subaccount.
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which entities of the SAP Integration Suite transport landscape do you configure in SAP Cloud Transport Management service?
+
+###Match
+@stored-in-ims
+[ ] transport routes
+[ ] transport strategies
+[ ] transport stories
+[ ] transport markers
+[ ] transport nodes
+[VALIDATE_3]
