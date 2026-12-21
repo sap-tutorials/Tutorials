@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Choose the setup type that you use when adding a field to a schema to make sure LLMs are used to extract the information from custom documents.
+
+###Match
+@stored-in-ims
+[ ] manual
+[ ] auto
+[ ] default
+[ ] generative
+[VALIDATE_2]

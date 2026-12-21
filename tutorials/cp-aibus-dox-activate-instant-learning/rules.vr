@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which of the following configuration keys you use to activate the instant learning feature?
+
+###Match
+@stored-in-ims
+[ ] activateDocumentNotifications
+[ ] dataFeedbackCollection
+[ ] enableInstantLearning
+[ ] manualDataActivation
+[VALIDATE_3]

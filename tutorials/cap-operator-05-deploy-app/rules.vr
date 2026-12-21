@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which command is used to add CAP Operator Helm Chart?
+
+###Match
+@stored-in-ims
+[ ] cds add cap-operator --with-templates
+[ ] cds add cap --with-templates
+[ ] cds add operator
+[ ] cds add module --with-templates
+[VALIDATE_3]

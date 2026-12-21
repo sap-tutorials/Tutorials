@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Select the correct command to start your Jupyter server:
+
+###Match
+@stored-in-ims
+[ ] jupyter server
+[ ] git clone service-ticket-intelligence-jupyter-notebook-sample
+[ ] jupyter notebook
+[ ] conda --version
+[VALIDATE_5]

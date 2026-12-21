@@ -1,0 +1,45 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What do you need to do for logs to be picked up by the CF logging system?
+
+###Match
+@stored-in-ims
+[ ] write logs to a file in /var/logs
+[ ] write logs to stdout and stderr
+[ ] use a buildpack that adds them for you
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are valid log types?
+
+###Match
+@stored-in-ims
+[ ] RTR
+[ ] LGR
+[ ] CLL
+[ ] SSH
+[ ] APP
+[ ] DGO
+[VALIDATE_3]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+What does the log cache do?
+
+###Match
+@stored-in-ims
+[ ] speeds up logging
+[ ] stores logs
+[ ] stores metrics
+[ ] provides an API to work with logs and metrics
+[VALIDATE_2]

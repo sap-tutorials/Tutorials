@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Choose the correct service key values you use to get OAuth access token for Personalized Recommendation via any web browser.
+
+###Match
+@stored-in-ims
+[ ] clientid, clientsecret and apiurl
+[ ] tenantid, clientsecret and url
+[ ] clientid, verificationkey and apiurl
+[ ] clientid, clientsecret and url
+[VALIDATE_1]

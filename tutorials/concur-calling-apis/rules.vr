@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What is the multiple use bearer token used for?
+
+###Match
+@stored-in-ims
+[ ] Calling Concur APIs
+[ ] Creating a company request token
+[ ] Saving a file on your local file system
+[VALIDATE_3]

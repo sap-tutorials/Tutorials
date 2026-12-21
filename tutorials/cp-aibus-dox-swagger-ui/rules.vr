@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Choose the correct value that needs to be entered when authorizing the Swagger UI for SAP Document AI.
+
+###Match
+@stored-in-ims
+[ ] "Bearer access_token"
+[ ] "Bearer clientid"
+[ ] "Bearer tenantid"
+[ ] "Bearer clientsecret"
+[VALIDATE_1]

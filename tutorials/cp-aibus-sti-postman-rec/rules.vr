@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Choose the step that comes right after starting the recommendation model training.
+
+###Match
+@stored-in-ims
+[ ] Upload training data
+[ ] Trigger model training
+[ ] Activate model
+[ ] Send inference request
+[VALIDATE_3]

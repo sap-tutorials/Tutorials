@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which headers can be used to process the existing file after polling in SAP Cloud Integration?
+
+###Match
+@stored-in-ims
+[ ] CamelFileNameOnly
+[ ] CamelFileLength
+[ ] CamelFileName
+[ ] CamelFileLastModified
+[VALIDATE_4]

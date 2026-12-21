@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Choose the document type that is NOT one of the SAP Document AI standard document types.
+
+###Match
+@stored-in-ims
+[ ] Invoice
+[ ] Payment Advice
+[ ] Purchase Order
+[ ] Résumé
+[VALIDATE_1]

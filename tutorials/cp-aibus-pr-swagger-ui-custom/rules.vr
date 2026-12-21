@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Choose the data sources that are supported as training data by the Personalized Recommendation service.
+
+###Match
+@stored-in-ims
+[ ] Clickstream
+[ ] Item catalogue
+[ ] User metadata
+[ ] User affinity
+[VALIDATE_2]

@@ -1,0 +1,12 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+What do you need to do when posting a batch inference job?
+
+###Match
+@stored-in-ims
+[ ] The dataset for the batch inference needs to be uploaded.
+[ ] An extra parameter is specified when you post the batch inference.
+[VALIDATE_8]

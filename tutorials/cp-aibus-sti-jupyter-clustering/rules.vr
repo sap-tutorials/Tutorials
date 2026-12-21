@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+After training a model with clusters, when sending an inference request to the service, you CANNOT:
+
+###Match
+@stored-in-ims
+[ ] Retrieve all the clusters in the training dataset.
+[ ] Retrieve cluster based on filter of cluster status.
+[ ] Retrieve cluster based on filter of groupby.
+[ ] Retrieve cluster based on filter of top k cluster.
+[VALIDATE_4]

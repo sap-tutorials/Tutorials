@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+In order to classify new in-coming service requests, what state should the model be in?
+
+###Match
+@stored-in-ims
+[ ] IN_TRAINING
+[ ] ACTIVE
+[ ] READY
+[ ] NEW
+[VALIDATE_4]

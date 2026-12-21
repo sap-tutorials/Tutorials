@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Choose the value that is NOT part of the service keys.
+
+###Match
+@stored-in-ims
+[ ] clientid
+[ ] subaccountid
+[ ] access_token
+[ ] clientsecret
+[VALIDATE_3]

@@ -1,0 +1,15 @@
+
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+What command line you run to install the module which facilitates the creation of SOAP clients and avoids the effort of preparing a SOAP envelope in XML format?
+
+###Match
+@stored-in-ims
+[ ] npm install @sap-cloud-sdk/http-client
+[ ] npm install passport
+[ ] npm install soap
+[ ] npm install @sap-cloud-sdk/connectivity
+[VALIDATE_13]

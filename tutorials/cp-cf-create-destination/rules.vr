@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What does the popover say?
+
+###Match
+@stored-in-ims
+[ ] Failure
+[ ] Connection established (Response code 200).
+[ ] HTTP request (without authentication) to Northwind destination succeeded.
+[ ] Please come back later
+[VALIDATE_5]

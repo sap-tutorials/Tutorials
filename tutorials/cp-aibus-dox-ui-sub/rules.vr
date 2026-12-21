@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Choose the role collection that gives you access to all the features available in the SAP Document AI basic UI.
+
+###Match
+@stored-in-ims
+[ ] Document_Information_Extraction_UI_Document_Viewer_trial
+[ ] Document_Information_Extraction_UI_Data_User_trial
+[ ] Document_Information_Extraction_UI_End_User_trial
+[ ] Document_Information_Extraction_UI_Templates_Admin_trial
+[VALIDATE_5]

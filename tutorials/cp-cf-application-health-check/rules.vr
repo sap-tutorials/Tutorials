@@ -1,0 +1,28 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+What three parts make up a health check?
+
+###Match
+@stored-in-ims
+[ ] the health check's type
+[ ] the health check's name
+[ ] the health check's endpoint
+[ ] the health check's timeout
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which part of the health check is not configurable?
+
+###Match
+@stored-in-ims
+[ ] the health check type
+[ ] the health checks timeout value
+[ ] the two second health check interval
+[VALIDATE_2]

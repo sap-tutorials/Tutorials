@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+How do we manage refresh token expiration?
+
+###Match
+@stored-in-ims
+[ ] By deleting the company request token
+[ ] By getting a multiple use bearer token
+[ ] By comparing timestamps
+[VALIDATE_3]

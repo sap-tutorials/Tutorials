@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Choose the value that is NOT part of the service key you created for your service instance.
+
+###Match
+@stored-in-ims
+[ ] clientid
+[ ] subaccountid
+[ ] access_token
+[ ] clientsecret
+[VALIDATE_5]

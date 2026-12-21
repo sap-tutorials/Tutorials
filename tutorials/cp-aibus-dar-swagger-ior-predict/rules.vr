@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Choose the feature that is NOT used in the inference request of this tutorial.
+
+###Match
+@stored-in-ims
+[ ] BUKRS
+[ ] BELNR
+[ ] GJAHR
+[ ] AUGBL
+[VALIDATE_2]

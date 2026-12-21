@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Choose tasks that are automated by the Set up account for Service Ticket Intelligence booster, according to the Progress dialog box.
+
+###Match
+@stored-in-ims
+[ ] Enabling Cloud Foundry, Assigning Service Quotas, Creating Space and Creating Service Keys
+[ ] Enabling Cloud Foundry, Assigning Service Quotas, Creating Space and Creating Service Instances
+[ ] Enabling Cloud Foundry, Assigning Service Quotas, Assigning Role Collection and Creating Service Instances
+[ ] Assigning Service Quotas, Creating Space, Creating Service Instances and Creating Service Keys
+[VALIDATE_2]

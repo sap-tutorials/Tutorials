@@ -1,0 +1,15 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Besides adding a default extractor, which setup type you use when adding a field to a schema to make sure the service’s machine learning models 
+are used to extract the information from standard documents?
+
+###Match
+@stored-in-ims
+[ ] manual
+[ ] standard
+[ ] default
+[ ] auto
+[VALIDATE_2]

@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Choose the correct status your dataset must have to train a machine learning model with it.
+
+###Match
+@stored-in-ims
+[ ] INVALID_DATA
+[ ] SUCCEEDED
+[ ] NO_DATA
+[ ] VALIDATING
+[VALIDATE_5]

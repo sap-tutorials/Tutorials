@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Choose the authorization policy that gives you access to all the features available in the SAP Document AI workspace.
+
+###Match
+@stored-in-ims
+[ ] Admin
+[ ] ChannelAdmin
+[ ] DiscoveryAdmin
+[ ] DocumentAdmin
+[VALIDATE_7]

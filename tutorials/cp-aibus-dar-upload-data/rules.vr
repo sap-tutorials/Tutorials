@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+What is the status of your dataset right after you upload data?
+
+###Match
+@stored-in-ims
+[ ] SUCCEEDED
+[ ] PENDING
+[ ] VALIDATING
+[ ] NO_DATA
+[VALIDATE_7]
