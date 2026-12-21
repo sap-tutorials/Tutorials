@@ -1,0 +1,10 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+In the JSON response body, what is the name of the property that contains the array of actual campaigns?
+
+###Match
+@stored-in-ims

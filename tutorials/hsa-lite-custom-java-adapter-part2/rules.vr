@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Why is the 'libj' folder copied over from the SAP HANA system?
+
+###Match
+@stored-in-ims
+[ ] It contains Raspbian operating system for Raspberry Pi 2
+[ ] It is the home directory of Streaming Lite installation
+[ ] It contains Java SDK files required to build our custom Java Adapter
+[ ] To free space on the SAP HANA system
+[VALIDATE_1]

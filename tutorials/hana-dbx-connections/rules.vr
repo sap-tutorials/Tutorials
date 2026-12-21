@@ -1,0 +1,14 @@
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are operations that can be performed on an SAP HANA database explorer instance?
+
+###Match
+@stored-in-ims
+[ ] Add a database with different user
+[ ] Add a SAP HANA or SAP HANA data lake database
+[ ] Show a SAP HANA database overview
+[ ] Compress the database
+[VALIDATE_11]

@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The name of the schema used in this tutorial is HOTELS.
+[ ] Column loadable means that the data is read from memory rather than disk.
+[ ] Views can show selected columns from one table only.
+[ ] Functions and stored procedures can contain control statements.
+[VALIDATE_9]

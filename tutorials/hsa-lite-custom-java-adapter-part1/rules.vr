@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is used to create the Custom Java Adapter, for the purposes of this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Java SDK
+[ ] Java Toolkit
+[ ] Javascript
+[ ] Node.js
+[VALIDATE_1]

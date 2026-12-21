@@ -1,0 +1,74 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which free SAP HANA Cloud offering are you using in this exercise?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA, express edition, deployed to SAP BTP
+[ ] SAP HANA Cloud basic trial
+[ ] SAP HANA Cloud in SAP BTP Free trial
+[ ] SAP HANA Cloud free-tier in SAP BTP
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+What are two of the restrictions of the SAP HANA basic trial?
+
+###Match
+@stored-in-ims
+[ ] You will have access to the basic trial systems for 30 days.
+[ ] You will have access to the basic trial systems for 30 days, then it will be extended two times for another 30 days.
+[ ] The basic trial lets users try product capabilities and features hands-on, but only from a basic user perspective.
+[ ] The basic trial lets users try product capabilities and features hands-on, and allows them to administer their own instance.
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What kind of database object is `GX_REVIEWS`?
+
+###Match
+@stored-in-ims
+[ ] Table
+[ ] Column view
+[ ] JSON Collection
+[ ] Graph workspace
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What resampling method were you asked to use in the AutoML pipeline in the exercise?
+
+###Match
+@stored-in-ims
+[ ] SAMPLING
+[ ] SMOTE
+[ ] TomekLinks
+[ ] SMOTETomek
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which SAP products were you asked to use in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud, SAP HANA database
+[ ] SAP Database Explorer (also known as "DBX")
+[ ] SAP Business Application Studio (also known as "BAS")
+[ ] SAP Cloud Application Programming Model (also known as "CAP")
+[VALIDATE_5]

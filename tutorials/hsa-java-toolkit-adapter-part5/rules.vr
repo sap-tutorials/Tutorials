@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which user should you be connected as, to check the $STREAMING_HOME environment variable?
+
+###Match
+@stored-in-ims
+[ ] saphost
+[ ] SIDadm
+[ ] root
+[ ] xs-admin
+[VALIDATE_2]

@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What are the possible ways to call OpenCypher pattern matching statement in SAP HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] Embedded into a calculation view
+[ ] Embedded into an SQL statement
+[ ] From Graph Viewer
+[VALIDATE_3]

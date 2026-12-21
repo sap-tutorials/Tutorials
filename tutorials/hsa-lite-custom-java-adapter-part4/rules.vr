@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which stream is subscribed to see the rows being written into our input stream, using the streamingsubscribe executable?
+
+###Match
+@stored-in-ims
+[ ] streamingsubscribe
+[ ] isFreezerTemperatureReading
+[ ] MQTT_Input_Adapter1
+[ ] FilterEveryFifteenthRow
+[VALIDATE_2]

@@ -1,0 +1,43 @@
+[VALIDATE_1]
+###Rule
+regex-begins-with
+
+###Question
+In the area below, copy your Python output, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+exact-match
+
+###Question
+In the area below, copy your Python output, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+regex-begins-with
+
+###Question
+In the area below, copy your Python output, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+In the area below, copy your Python output, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_4]

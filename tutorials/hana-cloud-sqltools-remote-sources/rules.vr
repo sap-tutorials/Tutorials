@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are true for virtual tables?
+
+###Match
+@stored-in-ims
+[ ] Records can be modified in a virtual table
+[ ] Virtual tables can be joined with non virtual tables
+[ ] Virtual table access is as fast as accessing local tables
+[ ] SAP HANA data lake tables and views can be accessed from SAP HANA Cloud
+[VALIDATE_5]

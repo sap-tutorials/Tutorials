@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Select all the statements that are true:
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA database explorer is included with the SAP HANA Cockpit
+[ ] The SAP HANA database explorer is included with the SAP HANA Client
+[ ] The SAP HANA database explorer is integrated with the SAP Business Application Studio and SAP HANA Web IDE
+[ ] The SAP HANA database explorer running in SAP HANA Cloud receives new features more frequently than the on-premise version
+[VALIDATE_6]

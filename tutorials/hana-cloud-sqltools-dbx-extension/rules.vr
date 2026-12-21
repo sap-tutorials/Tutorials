@@ -1,0 +1,15 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Local connections in the SAP HANA Database Explorer extension can connect to instances in any subaccount without requiring Cloud Foundry authentication
+[ ] SQL console contents can be saved to and loaded from the file system, making it easy to share queries via a Git repository
+[ ] The dependency viewer can be opened by right-clicking either a database object in the catalog browser or a database connection
+[ ] The SAP HANA SQL Statements Collection provides a built-in set of diagnostic and administrative SQL statements from SAP Note 1969700
+[ ] The SAP HANA Database Explorer extension is only available for SAP Business Application Studio
+[VALIDATE_8]

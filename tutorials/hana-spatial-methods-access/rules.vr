@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+The access method ST_StartPoint() can only be used with...
+
+###Match
+@stored-in-ims
+[ ] ST_Point
+[ ] ST_LineString
+[ ] ST_Polygon
+[VALIDATE_4]

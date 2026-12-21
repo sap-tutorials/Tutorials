@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which of the following is NOT true?:
+
+###Match
+@stored-in-ims
+[ ] A multi-store table must have both an in-memory AND disk-based partition.
+[ ] The DEFAULT STORAGE is always in-memory.
+[ ] You must create an "OTHERS" partition for values that do not fall under any other partition's specified range.
+[ ] TEXT is an unsupported data type in multi-store tables.
+[VALIDATE_4]

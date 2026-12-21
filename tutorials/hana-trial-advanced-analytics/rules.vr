@@ -1,0 +1,46 @@
+[AUTOAUTHOR_ALL]
+
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Where is Maria located?
+
+###Match
+@stored-in-ims
+[ ] Munich
+[ ] Waldorf
+[ ] Sao Leopoldo
+[ ] Wrocław
+[VALIDATE_8]
+
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+###Question
+Who are the two most connected developers?
+
+###Match
+@stored-in-ims
+[ ] Sam
+[ ] Saanvi
+[ ] Sol
+[ ] Jose
+[VALIDATE_11]
+
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Who is in the closest office?
+
+###Match
+@stored-in-ims
+[ ] Sofia
+[ ] Sam
+[ ] Sol
+[ ] Johannes
+[VALIDATE_12]

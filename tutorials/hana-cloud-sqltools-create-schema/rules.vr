@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true about the database objects created in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] The name of the schema created in this tutorial is HOTELS
+[ ] Functions and stored procedures can contain control statements
+[ ] Views can only display data from a single table
+[ ] Stored procedures can modify data while user-defined functions are read-only
+[VALIDATE_8]

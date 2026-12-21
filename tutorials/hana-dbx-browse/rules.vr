@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] In a SQL query, a table name must be prefixed with a schema name even if the table is in the currently set schema.
+[ ] When editing records in the table editor, the save button must be pressed to persist the change.
+[ ] The SQL Console provides an analysis view for performing simple visualizations of the data.
+[ ] Searches for database objects can span multiple databases.
+[VALIDATE_5]

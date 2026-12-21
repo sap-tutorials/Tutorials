@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which one of the following is NOT a part of the complete Custom Java Toolkit Adapter:
+
+###Match
+@stored-in-ims
+[ ] A .jar file that implements the Transporter, Formatter and Connector modules
+[ ] The adapter_config.xml file which defines configuration parameters
+[ ] A supporting Java library - `org.eclipse.paho.client.mqttv3.{version}.jar`
+[ ] C and .NET standard libraries
+[VALIDATE_2]

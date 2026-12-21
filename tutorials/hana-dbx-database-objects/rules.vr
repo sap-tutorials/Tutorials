@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Database Objects app is a catalog browser that lets you browse database objects right from SAP HANA Cloud Central.
+[ ] Database Objects app generates SQL code for creating tables.
+[ ] Database Objects app can directly run SQL statements and query the database.
+[VALIDATE_6]

@@ -1,0 +1,15 @@
+[VALIDATE_8]
+
+###Rule
+multiple-choice
+
+###Question
+Which values are available in the "All Environments" select box on top of the Service Marketplace?
+
+###Match
+@stored-in-ims
+[ ] Cloud Foundry
+[ ] Kyma
+[ ] Kubernetes
+[ ] Other
+[VALIDATE_8]

@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SQL Console can be used to quickly execute SQL statements without leaving SAP HANA Cloud Central
+[ ] The SQL Console can be used to query any SAP HANA Cloud, SAP HANA database or data lake Relational Engine in the subaccount
+[ ] The SQL Console can connect to any database given a host, port, and credentials
+[ ] The SQL Console in SAP HANA Cloud central provides a SQL Script debugger
+[VALIDATE_6]

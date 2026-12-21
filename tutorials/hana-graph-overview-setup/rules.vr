@@ -1,0 +1,10 @@
+[VALIDATE_8]
+###Rule
+regex-substring
+
+###Question
+What was the name of the table used as the vertex table in the graph workspace?
+
+###Match
+@stored-in-ims
+[VALIDATE_8]

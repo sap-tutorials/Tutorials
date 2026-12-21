@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of the following files are packaged into the mqtt-input.jar file:
+
+###Match
+@stored-in-ims
+[ ] MqttTransporter.java
+[ ] Streaming-adapter-framework.java
+[ ] MqttCB.java
+[ ] MqttFormatter.java
+[VALIDATE_3]

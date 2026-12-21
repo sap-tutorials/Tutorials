@@ -1,0 +1,13 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+What is the dimension value for a polygon returned by ST_Dimension() method?
+
+###Match
+@stored-in-ims
+[ ] 1
+[ ] 2
+[ ] 0
+[VALIDATE_7]

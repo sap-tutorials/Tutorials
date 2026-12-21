@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which functions are defined in the custom_c_adapter.cpp we have created?
+
+###Match
+@stored-in-ims
+[ ] print_error_and_exit()
+[ ] exec()
+[ ] stream()
+[ ] main()
+[VALIDATE_6]

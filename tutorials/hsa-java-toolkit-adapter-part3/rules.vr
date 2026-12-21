@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is the purpose of the `mqtt_input.cnxml` file:
+
+###Match
+@stored-in-ims
+[ ] To define which parameters will be offered to the user and how HANA Studio will start and stop the adapter.
+[ ] To allow usage of Standard Java Library functions
+[ ] To define the ordering of Transporter and Connector modules
+[ ] To transfer the files edited on the Streaming Server to the client where the HANA Studio is running
+[VALIDATE_1]

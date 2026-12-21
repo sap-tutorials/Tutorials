@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which streaming command line utility is used to subscribe to a stream in our project?
+
+###Match
+@stored-in-ims
+[ ] streamingupload
+[ ] FilterEveryFifteenthRow
+[ ] isFreezerTemperatureReading
+[ ] streamingsubscribe
+[VALIDATE_1]

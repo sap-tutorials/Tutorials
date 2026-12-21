@@ -1,0 +1,19 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+You are creating an SQL view using hexagonal clustering and counting the number of POIs per cluster:
+(Fill in the blank)
+
+```
+SELECT 	ST_ClusterId() AS cluster_id, ST_ClusterCell() AS cluster_cell, COUNT(*) AS count_pois FROM "gis_osm_pois_free_1"	GROUP CLUSTER BY "geom" USING_______ X CELLS 100
+
+```
+
+
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

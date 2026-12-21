@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What is the environment variable `STREAMING HOME` configured to?
+
+###Match
+@stored-in-ims
+[ ] /home/pi/install (or $HOME/install)
+[ ] /home/pi (or $HOME/)
+[ ] /home/pi/HANA (or $HOME/HANA)
+[ ] /home/install/pi
+[VALIDATE_2]

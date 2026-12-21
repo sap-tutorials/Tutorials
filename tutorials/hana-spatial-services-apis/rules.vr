@@ -1,0 +1,15 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Spatial Services is a unified interface to access spatial services from multiple providers
+[ ] SAP HANA Spatial Services is a service of the SAP Business Technology Platform
+[ ] A bearer token is used to give access to the REST API calls
+[ ] This tutorial demonstrated in a Java application how to geocode an address
+[ ] This tutorial demonstrated in a Node.js application how to access the routing REST API
+[VALIDATE_7]
