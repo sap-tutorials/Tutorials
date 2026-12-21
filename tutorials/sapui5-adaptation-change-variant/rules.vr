@@ -1,0 +1,15 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+As a developer, when would you create an SAPUI5 Adaptation Project?  
+
+###Match
+@stored-in-ims
+[ ] To rearrange UI elements in a standard app
+[ ] To tailor the UX for a specific subgroup of business users
+[ ] To tailor the UX for all business users of a standard app
+[ ] To add custom fields to a standard app
+[ ] To create an application variant that can be used in parallel to a standard app, for example, for country specific adjustments
+[VALIDATE_7]

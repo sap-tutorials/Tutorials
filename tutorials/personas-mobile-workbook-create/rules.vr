@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is a flavor in SAP Screen Personas?
+
+###Match
+@stored-in-ims
+[ ] A set of personalizations made to a screen or set of screens
+[ ] A template applied to an SAP screens
+[ ] A quick style that can be applied to a control
+[ ] A specific user role
+[VALIDATE_5]

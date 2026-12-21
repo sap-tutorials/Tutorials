@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is the highest quantity?
+
+###Match
+@stored-in-ims
+[ ] 900,000
+[ ] 1,000,000
+[ ] 1,100,000
+[ ] 1,200,000
+[VALIDATE_1]

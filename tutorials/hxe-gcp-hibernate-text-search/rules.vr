@@ -1,0 +1,16 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which term(s) will be mapped to the term `St` for the term mapping `Street` -> `St`?
+
+###Match
+@stored-in-ims
+[ ] Street
+[ ] St
+[ ] Str
+[ ] Stree
+[ ] S
+[ ] Stre
+[VALIDATE_6]

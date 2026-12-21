@@ -1,0 +1,11 @@
+
+[VALIDATE_2]
+###Rule
+regex
+
+###Question
+Paste the URL of your deployed application.
+
+###Match
+@stored-in-ims
+[VALIDATE_2]

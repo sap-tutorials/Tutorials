@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How many items where sold on January 28th 1997?
+
+###Match
+@stored-in-ims
+[ ] 10,901.0
+[ ] 11,188.4
+[ ] 5,035.3
+[ ] 4,917.6
+[VALIDATE_5]

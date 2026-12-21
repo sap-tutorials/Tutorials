@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How many products are still left after applying these filter criteria?
+
+###Match
+@stored-in-ims
+[ ] 18
+[ ] 60
+[ ] 17
+[ ] 33
+[VALIDATE_5]

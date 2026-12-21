@@ -1,0 +1,51 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which kind of promotional rule will be covered in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Simple promotional rule
+[ ] Promotional rule with an incentive
+[ ] Mix-and-match promotional rule
+[ ] Promotional rule with an additional bonus
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+Copy and paste the code line that indicates the additional bonus ID:
+###Match
+@stored-in-ims
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+For which store is the regular sales price valid?
+
+###Match
+@stored-in-ims
+[ ] FC01
+[ ] FC10
+[ ] 1040
+[VALIDATE_4]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Does SAP Omnichannel Promotion Pricing automatically add the additional bonus (in this example the cleaning kit) to the transaction?
+
+###Match
+@stored-in-ims
+[ ] Yes, the additional bonus is added automatically to the calculation of the effective sales price for the transaction.
+[ ] No, it is checked if the customer fulfills the trigger for the additional bonus. If so, a recommendation is given to the client application to add the additional bonus to the transaction.
+[VALIDATE_6]

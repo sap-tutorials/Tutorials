@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In order to provide the best possible learning experience and minimize the potential for disruption, what functionality is not available in the training system?
+
+###Match
+@stored-in-ims
+[ ] Administrator privileges
+[ ] Editor privileges
+[ ] Scripting privileges
+[ ] Theming privileges
+[VALIDATE_2]

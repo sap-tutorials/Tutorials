@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+What are the two smart data streaming perspectives called?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Administration Console
+[ ] SAP HANA Streaming Development
+[ ] SAP HANA Streaming Run-Test
+[ ] SAP HANA Development
+[VALIDATE_2]

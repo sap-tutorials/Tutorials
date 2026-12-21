@@ -1,0 +1,30 @@
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+###Question
+In terms of OAuth 2.0, what role does the Authorization and Trust Management (xsuaa) service play in the application security setup?
+
+###Match
+@stored-in-ims
+[ ] Resource owner
+[ ] Client application
+[ ] Authorization server
+[ ] Resource server
+[VALIDATE_11]
+
+[VALIDATE_12]
+###Rule
+multiple-choice
+
+###Question
+Which of the following authorization artifacts of applications running in the Cloud Foundry environment on SAP Cloud Platform can be specified at the application design time?
+
+###Match
+@stored-in-ims
+[ ] Scope
+[ ] Role template
+[ ] Role collection
+[ ] Role
+[ ] User group
+[VALIDATE_12]

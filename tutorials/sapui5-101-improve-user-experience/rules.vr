@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Search for "Choco". How many search results do you get?
+
+###Match
+@stored-in-ims
+[ ] None
+[ ] 2
+[ ] 3
+[ ] 8
+[VALIDATE_4]

@@ -1,0 +1,29 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which task is an administrator responsible for to ensure business users can access the new application variant?  
+
+###Match
+@stored-in-ims
+[ ] Creating a new business catalog
+[ ] Creating a new business role
+[ ] Maintaining business roles
+[ ] Creating a new business role template
+[VALIDATE_5]
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Select your answer matching the letter to the options above:
+
+###Match
+@stored-in-ims
+[ ] A
+[ ] B
+[ ] C
+[ ] D
+[VALIDATE_7]

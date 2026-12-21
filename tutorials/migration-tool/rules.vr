@@ -1,0 +1,21 @@
+[VALIDATE_12]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements is true if an ICO is ready for migration but there are no associated templates available?
+
+ 
+
+A. The ICO cannot be migrated.
+B. The migration tooling will create a new template.
+C. The ICO will not be migrated.
+D. The migration tooling will fall back to the default template.
+
+###Match
+@stored-in-ims
+[ ] Only A and C are correct
+[ ] Only B and D are correct
+[ ] Only A and D are correct
+[ ] Only D is correct
+[VALIDATE_12]

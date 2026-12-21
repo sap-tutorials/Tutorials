@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Select the alternatives that are correct
+
+###Match
+@stored-in-ims
+[ ] Service Provider is used for S/4HANA Inbound communications
+[ ] If I need to update the structures of my web service, I need to re-create everything from scratch
+[ ] I can export the WSDL of my web service on SOAMANAGER after the service binding creation
+[ ] None of the previous alternatives are correct
+[VALIDATE_6]

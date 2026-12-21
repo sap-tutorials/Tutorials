@@ -1,0 +1,10 @@
+[VALIDATE_4]
+###Rule
+regex-begins-with
+
+###Question
+How do you connect using isql? Swap out the variables for your own example.
+
+###Match
+@stored-in-ims
+[VALIDATE_4]

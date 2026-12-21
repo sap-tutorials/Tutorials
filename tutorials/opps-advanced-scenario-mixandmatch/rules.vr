@@ -1,0 +1,38 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which kind of promotional rule will be covered in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Simple promotional rule
+[ ] Mix-and-match promotional rule
+[ ] A combination of simple and mix-and-match promotional rule
+[VALIDATE_1]
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+Copy and paste the code line that indicates from which date on the mix-and-match promotion is valid (also called effective date):
+
+###Match
+@stored-in-ims
+[VALIDATE_4]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What is the effective sales price for the whole transaction ?
+
+###Match
+@stored-in-ims
+[ ] 0 Euro
+[ ] 30 Euro
+[ ] 500 Euro
+[VALIDATE_6]

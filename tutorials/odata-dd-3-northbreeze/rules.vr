@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In the data model file db/schema.cds, the entities are related via what CDS construct in CDL?
+
+###Match
+@stored-in-ims
+[ ] Join
+[ ] Composition
+[ ] Association
+[VALIDATE_1]

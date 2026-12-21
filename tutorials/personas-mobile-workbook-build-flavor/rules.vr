@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which SAP Screen Personas feature allows you to create differently sized flavors for use on different devices?
+
+###Match
+@stored-in-ims
+[ ] Responsive Flavors
+[ ] Adaptive Flavors
+[ ] Auto-resize
+[ ] Flavor resize
+[VALIDATE_5]

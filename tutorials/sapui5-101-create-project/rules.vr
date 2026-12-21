@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which entity types do you find in the network trace after expanding the mentioned nodes?
+
+###Match
+@stored-in-ims
+[ ] Customer
+[ ] Company
+[ ] Country
+[ ] Territory
+[VALIDATE_5]

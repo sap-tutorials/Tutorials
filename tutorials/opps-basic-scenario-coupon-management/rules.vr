@@ -1,0 +1,28 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which service is used to create a coupon in SAP Omnichannel Promotion Pricing?
+
+###Match
+@stored-in-ims
+[ ] Data Upload service
+[ ] Coupon Management service
+[ ] Calculation service
+[VALIDATE_1]
+
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How many unique coupon codes were generated?
+
+###Match
+@stored-in-ims
+[ ] None
+[ ] 1,000
+[ ] 100
+[VALIDATE_4]
