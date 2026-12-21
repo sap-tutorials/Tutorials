@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What's the complete URL of the Fiori launchpad sandbox is being served at?
+
+###Match
+@stored-in-ims
+[ ] http://localhost:8080/flp.html
+[ ] http://localhost:8080/test/flp.html
+[ ] http://localhost:8080/test/flpSandbox.html
+[ ] http://localhost:8080/test/flpSandbox/index.html
+[VALIDATE_4]

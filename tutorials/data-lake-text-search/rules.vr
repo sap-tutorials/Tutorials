@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What operators are supported with text search in SAP HANA Cloud, data lake Relational Engine?
+
+###Match
+@stored-in-ims
+[ ] NEAR
+[ ] FUZZY
+[ ] BETWEEN
+[ ] AND, OR
+[VALIDATE_5]

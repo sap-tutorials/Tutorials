@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Putting a check mark in the "Copy as Calculation view(s)" checkbox is:
+
+###Match
+@stored-in-ims
+[ ] Optional
+[ ] Absolutely required
+[ ] Recommended but not required
+[VALIDATE_1]

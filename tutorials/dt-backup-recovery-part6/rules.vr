@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Backups can be performed through:
+
+###Match
+@stored-in-ims
+[ ] Any database in the Systems panel
+[ ] Only the SystemDB database in the Systems panel
+[VALIDATE_2]

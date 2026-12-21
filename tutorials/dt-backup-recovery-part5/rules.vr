@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+The Backup Catalog tab is found by selecting this HANA Studio menu:
+
+###Match
+@stored-in-ims
+[ ] Backup and Recovery > Open Backup Console
+[ ] Backup and Recovery > Configuration
+[VALIDATE_2]

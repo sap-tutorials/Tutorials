@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In Studio, in the list of tables under the Tables folder, Dynamic Tiering tables are given which suffix?
+
+###Match
+@stored-in-ims
+[ ] DT
+[ ] ES
+[ ] EXTENDED
+[VALIDATE_1]

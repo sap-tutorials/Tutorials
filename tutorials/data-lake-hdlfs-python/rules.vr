@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The REST API is leveraged in the Python script to copy data between HDLFS instances.
+[ ] The Python script can be used to copy large files and directories between source and target Data Lake Files instances.
+[ ] Only `.txt` files can be copied using the Python script.
+[VALIDATE_5]

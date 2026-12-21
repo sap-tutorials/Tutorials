@@ -1,0 +1,16 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of steps are required to make federated SAP S/4HANA content available in your SAP Launchpad site?
+
+###Match
+@stored-in-ims
+[ ] Assign SAP S/4HANA role to My Content
+[ ] Assign catalogs and groups to My Content
+[ ] Assign catalogs and groups to site
+[ ] Assign SAP S/4HANA role to site
+[ ] Assign user to role collection
+[VALIDATE_6]

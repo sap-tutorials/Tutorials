@@ -1,0 +1,17 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+When setting up navigation for the app we want to put in our site, we create an "intent". An intent is a combination of which of the following?
+
+###Match
+@stored-in-ims
+[ ] System
+[ ] Channel
+[ ] Visualization
+[ ] Semantic Object
+[ ] Action
+[ ] Page
+[VALIDATE_4]

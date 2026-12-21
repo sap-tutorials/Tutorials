@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How do you install the node package manager (npm)?
+
+###Match
+@stored-in-ims
+[ ] Run "install npm"
+[ ] It'll automatically be installed with Node.js
+[VALIDATE_1]

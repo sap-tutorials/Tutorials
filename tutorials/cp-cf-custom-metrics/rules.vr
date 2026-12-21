@@ -1,0 +1,25 @@
+[VALIDATE_2]
+###Rule
+regex-substring
+
+###Question
+What is the name of the repository for the SAP Java library? (include the dashes)
+
+###Match
+@stored-in-ims
+[VALIDATE_2]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Where do sidecars reside?
+
+###Match
+@stored-in-ims
+[ ] in the same Diego Cell as your application
+[ ] in the same container as your application
+[ ] in a separate container
+[ ] wherever you want
+[VALIDATE_4]

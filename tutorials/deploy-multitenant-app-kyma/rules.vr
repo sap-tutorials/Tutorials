@@ -1,0 +1,12 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Dedicated images are necessary for your applications when deploying them into Kyma runtime.
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_7]

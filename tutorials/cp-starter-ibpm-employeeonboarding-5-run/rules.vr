@@ -1,0 +1,30 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+There are some standard actions available on this task. What are they?
+
+###Match
+@stored-in-ims
+[ ] Show Log
+[ ] Claim
+[ ] Delete
+[ ] Reject
+[VALIDATE_6]
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which among these applications are used to view process visibility events?
+
+###Match
+@stored-in-ims
+[ ] Configure Visibility Scenario
+[ ] Event Acquisition
+[ ] Monitor Visibility Scenario
+[ ] Process Workspace
+[VALIDATE_7]

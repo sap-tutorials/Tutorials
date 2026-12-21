@@ -1,0 +1,27 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which events provide the `cf events` command?
+
+###Match
+@stored-in-ims
+[ ] application events
+[ ] all available events
+[ ] audit events
+[VALIDATE_2]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How long is the retention policy for events on BTP?
+
+###Match
+@stored-in-ims
+[ ] 14 hours
+[ ] 14 days
+[ ] 14 months
+[VALIDATE_4]

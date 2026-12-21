@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Where can you find more information on hdlfscli commands?
+
+###Match
+@stored-in-ims
+[ ] The SAP Help Portal HDLFSCLI Documentation
+[ ] Using hdlfscli -help
+[ ] Stack Overflow
+[ ] In another tutorial
+[VALIDATE_6]

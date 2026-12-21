@@ -1,0 +1,10 @@
+[VALIDATE_9]
+###Rule
+exact-match-precise
+
+###Question
+Enter URL PATH to retrieve ten Expense Report Records owned by users
+
+###Match
+@stored-in-ims
+[VALIDATE_9]

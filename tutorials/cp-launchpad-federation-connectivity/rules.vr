@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which destination(s) do you need to define to enable content federation from an SAP S/4HANA system?
+
+###Match
+@stored-in-ims
+[ ] Design-time destination
+[ ] Runtime destination
+[ ] Dynamic destination
+[ ] Location destination
+[VALIDATE_6]

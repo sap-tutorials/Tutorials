@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+What is the name of the tool that contains various editors where you can configure apps, roles, groups, and catalogs?
+
+###Match
+@stored-in-ims
+[ ] Work Zone Directory
+[ ] Provider Manager
+[ ] Page editor
+[ ] Content Manager
+[VALIDATE_6]

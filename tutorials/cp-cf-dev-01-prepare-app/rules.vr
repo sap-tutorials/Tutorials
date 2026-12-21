@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+In previous versions of the app manifest specification, you could specify routes by listing them all at once using the routes attribute, or by using their hosts and domains. Over time, some attributes in the app manifest that were available for this have been deprecated, including the 'host' attribute. What is the attribute still available now to specify routes?
+
+###Match
+@stored-in-ims
+[ ] domains
+[ ] hosts
+[ ] app-routes
+[ ] routes
+[VALIDATE_5]

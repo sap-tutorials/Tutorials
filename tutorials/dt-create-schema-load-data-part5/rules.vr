@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which value do you increase the isolation level to?
+
+###Match
+@stored-in-ims
+[ ] Either Repeatable Read or Serializable
+[ ] Either Repeatable Read or Read Committed
+[VALIDATE_3]

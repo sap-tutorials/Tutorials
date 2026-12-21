@@ -1,0 +1,16 @@
+
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+What are the capabilities of SAP Workflow Management?
+
+###Match
+@stored-in-ims
+[ ] Workflow
+[ ] Business Rules
+[ ] Process Visibility
+[ ] Process Flexibility
+[ ] Business Application Studio
+[VALIDATE_1]

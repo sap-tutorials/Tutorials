@@ -1,0 +1,15 @@
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is an auto approval policy?
+
+###Match
+@stored-in-ims
+[ ] A policy that gets automatically approved.
+[ ] A policy set for manual action upon meeting the condition.
+[ ] A policy that combines manual approval and auto approval.
+[ ] None of the above
+[VALIDATE_3]

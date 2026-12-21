@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Which of the following endpoints is not supported by the SAP HANA Cloud, Data Lake Files REST API?
+
+###Match
+@stored-in-ims
+[ ] WHOAMI
+[ ] CREATE_FOLDER
+[ ] DELETE
+[ ] LISTSTATUS_BATCH
+[VALIDATE_8]

@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+What would SAP Application Router do?
+
+###Match
+@stored-in-ims
+[ ] Determining the tenant identifier out of the URL.
+[ ] Forwarding the authentication request to the tenant User Account and Authentication (UAA) service and the related identity zone.
+[ ] Getting the customer-specific identity provider (IdP) from the tenant-specific identity zone.
+[ ] Creating a JSON Web Token (JWT) that contains the tenant, the current user, and the authorization scopes of the user.
+[VALIDATE_6]

@@ -1,0 +1,27 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is true when deleting a queue?
+###Match
+@stored-in-ims
+[ ] A queue once created cannot be deleted.
+[ ] If a queue has associated queue subscriptions, it cannot be deleted.
+[ ] The queue subscriptions are not impacted.
+[ ] Associated queue subscriptions are also deleted.
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following options are correct?
+###Match
+@stored-in-ims
+[ ] You can read message from a topic directly.
+[ ] It is possible to subscribe a queue to multiple topics and multiple queues can be subscribed to a single topic.
+[ ] The subscribed queue is not impacted.
+[ ] The subscribed queue is deleted.
+[VALIDATE_4]

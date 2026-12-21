@@ -1,0 +1,12 @@
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+Can you access the application you deployed into the Kyma runtime?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_9]

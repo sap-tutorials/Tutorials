@@ -1,0 +1,32 @@
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which commands are available to you in the Cloud Foundry CLI (select all that are available)?
+
+###Match
+@stored-in-ims
+[ ] login
+[ ] push
+[ ] compile
+[ ] marketplace
+[VALIDATE_2]
+
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+After you log in to CloudFoundry, the CLI tool lists your API Endpoint, User, Org, and Space.
+Which Space is set up for your account?
+
+###Match
+@stored-in-ims
+[ ] hanatrial
+[ ] ondemand
+[ ] trial
+[ ] dev
+[VALIDATE_4]

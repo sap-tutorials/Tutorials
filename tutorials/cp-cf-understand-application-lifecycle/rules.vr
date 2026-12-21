@@ -1,0 +1,28 @@
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+You have modified your Java application code to add a new feature. Which of the following would you use to make sure your application users have access to the new feature?
+
+###Match
+@stored-in-ims
+[ ] cf restart
+[ ] cf push
+[ ] cf restage
+[VALIDATE_2]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How much time do you have to drain your application?
+
+###Match
+@stored-in-ims
+[ ] 10 seconds
+[ ] 10 minutes
+[ ] 10 hours
+[VALIDATE_4]

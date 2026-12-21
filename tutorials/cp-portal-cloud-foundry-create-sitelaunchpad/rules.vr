@@ -1,0 +1,15 @@
+
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+Select 3 tabs that are available when you access SAP Build Work Zone, standard edition.
+
+###Match
+@stored-in-ims
+[ ] Site Directory
+[ ] Content Manager
+[ ] App Editor
+[ ] Channel Manager
+[VALIDATE_1]

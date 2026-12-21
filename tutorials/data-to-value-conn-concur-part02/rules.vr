@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+What are the receivers you need to configure in the copied Integration flow package Receiver Tab:   
+
+###Match
+@stored-in-ims
+[ ] SAP_Concur_API
+[ ] SAP_Concur_Authentication
+[ ] CONCUR_OAUTH2_SECRET
+[ ] SAP_Cloud_Integration
+[VALIDATE_8]

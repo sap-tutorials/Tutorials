@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+The output of the command will show you all available options. One of which is called "--version-rule".
+What values are allowed for this option?
+
+###Match
+@stored-in-ims
+[ ] LOWER
+[ ] HIGHER
+[ ] SAME_HIGHER
+[ ] ALL
+[VALIDATE_5]
