@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The sample app in this tutorial performs a query against the CUSTOMER table
+[ ] In order to connect to a data lake Relational Engine, only the host and port are required
+[ ] Visual Studio Code can be used to debug Go applications that use the data lake Relational Engine Go driver
+[ ] Go is available for Windows, MacOS, and Linux
+[VALIDATE_5]

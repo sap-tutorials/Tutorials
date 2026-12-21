@@ -1,0 +1,13 @@
+
+[VALIDATE_11]
+###Rule
+exact-match
+
+###Question
+Fill in the blank in the code snippet below to define an embedded hierarchy for a quasi-identifier column:<div>&nbsp;</div>
+COLUMN "[column1]" PARAMETERS '{"is_quasi_identifier":true,"hierarchy":{"__________":[["1"],["1-2"]],[["2"],["1-2"]],[["3"],["3-4"]],[["4"],["3-4"]]}}'…);
+
+
+###Match
+@stored-in-ims
+[VALIDATE_11]

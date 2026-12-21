@@ -1,0 +1,15 @@
+
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements is/are true?
+
+###Match
+@stored-in-ims
+[ ] As a recommendation, only grant your collaborator the permission to work on the forked Git repository to preventing any unwanted changes to your main project repository.
+[ ] To create a newly calculated column in the calculation view, you need to add a calculated column to the Aggregation node.
+[ ] To view the final output of your calculation view, right-click on the Aggregation node and select Data Preview to analyze the data.
+[ ] An advantage of using the project template is that the collaborator can have access to the available data without managing roles and privileges.
+[VALIDATE_10]

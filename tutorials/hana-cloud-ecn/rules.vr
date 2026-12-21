@@ -1,0 +1,14 @@
+[VALIDATE_12]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] An Elastic Compute Node (ECN) can be added to address known peak workloads
+[ ] Workloads can be routed to an ECN in multiple ways including mappings in workload classes
+[ ] It is advisable to never delete an ECN
+[ ] An ECN should be created prior to a known peak workload and deleted immediately after
+[VALIDATE_12]

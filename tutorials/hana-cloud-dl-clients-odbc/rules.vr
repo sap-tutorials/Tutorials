@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA Cloud, Data Lake Client provides an ODBC driver
+[ ] ODBC stands for Open Database Connectivity
+[ ] The ODBC Data Source Administrator is used to create data sources which contain connection parameters needed to connect to a database
+[ ] Microsoft Excel is an example of an application which provide the ability to connect using ODBC
+[VALIDATE_4]

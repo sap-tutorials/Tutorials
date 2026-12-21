@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Node.js programs can be debugged with Visual Studio Code
+[ ] Synchronous or asynchronous calls can be made with the data lake Relational Engine client for Node.js
+[ ] The data lake Relational Engine client for Node.js can be installed from the location where the client software was installed
+[ ] The included Node.js promise module makes it easier to work with asynchronous code.
+[VALIDATE_7]

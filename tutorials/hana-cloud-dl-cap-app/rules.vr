@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Select the name of the file which is generated to provide the runtime user with the correct permissions to access the `BOOKSHOP` schema.
+
+###Match
+@stored-in-ims
+[ ] My_HDL_CAP_Project.permissions
+[ ] My_HDL_CAP_Project.hdbgrants
+[ ] My_HANA_Connection.permissions
+[ ] My_HANA_Connection.hdbgrants
+[VALIDATE_5]

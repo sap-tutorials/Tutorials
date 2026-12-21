@@ -1,0 +1,11 @@
+
+[VALIDATE_7]
+###Rule
+exact-match
+
+###Question
+What does the abbreviation SDI stand for?
+
+###Match
+@stored-in-ims
+[VALIDATE_7]

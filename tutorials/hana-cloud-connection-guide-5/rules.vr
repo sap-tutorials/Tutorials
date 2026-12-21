@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which among the following details are required for creating a remote source on SAP HANA Cloud, SAP HANA database pointing to your SAP ECC system?
+
+###Match
+@stored-in-ims
+[ ] ABAP Adapter Name
+[ ] Application Server of SAP ECC
+[ ] Client of SAP ECC
+[ ] Instance number of SAP ECC
+[VALIDATE_6]

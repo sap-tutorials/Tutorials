@@ -1,0 +1,11 @@
+
+[VALIDATE_9]
+###Rule
+exact-match
+
+###Question
+Fill in the blank:<div>&nbsp;</div>To add visualizations to your data, you can use the following import statement: <div>&nbsp;</div>from hana_ml.visualizers.eda import _________
+
+###Match
+@stored-in-ims
+[VALIDATE_9]

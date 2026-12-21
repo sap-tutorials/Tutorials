@@ -1,0 +1,16 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+The spatial functions that help to visualize the results of a spatial query are:
+
+###Match
+@stored-in-ims
+[ ] ST_Transform
+[ ] ST_AsSVGAggr
+[ ] ST_AsGeoJson
+[ ] ST_GeomFromText
+[ ] ST_GeoSpatial
+[VALIDATE_6]

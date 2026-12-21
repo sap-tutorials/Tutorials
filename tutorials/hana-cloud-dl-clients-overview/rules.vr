@@ -1,0 +1,14 @@
+[VALIDATE_11]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are true for data lake Relational Engine?
+
+###Match
+@stored-in-ims
+[ ] It is a disk-based, column-oriented relational database, for querying infrequently updated data
+[ ] It is an in-memory, column-based relational database
+[ ] A data lake Relational Engine can be added to a SAP HANA Cloud free tier or trial instance
+[ ] SAP HANA Cloud Central and DBISQL can be used to connect to a data lake Relational Engine
+[VALIDATE_11]

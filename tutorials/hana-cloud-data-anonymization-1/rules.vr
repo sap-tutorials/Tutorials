@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of these statements are true with respect to data anonymization?
+
+###Match
+@stored-in-ims
+[ ] One of the goals of anonymization is to prevent revealing the identity of people in a dataset based on their unique combination of quasi-identifying attributes.
+[ ] Quasi-identifiers are attributes that do not directly identify individuals but may allow someone to deduce a person's identity based on their unique combination.
+[ ] Removing identifying attributes from a dataset, like names or email addresses is sufficient for anonymizing this dataset.
+[ ] Even when identifying attributes are removed from a dataset, individuals might still be identified by their unique combination of quasi-identifiers.
+[VALIDATE_6]

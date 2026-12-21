@@ -1,0 +1,16 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+The function ST_GeomFromText accepts these as inputs:
+
+###Match
+@stored-in-ims
+[ ] Field name
+[ ] WKT
+[ ] SRS ID
+[ ] OSM ID
+[ ] Amenity
+[VALIDATE_4]

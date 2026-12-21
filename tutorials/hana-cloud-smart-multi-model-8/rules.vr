@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] GRAPH procedures operate on relational objects and operations like tables and SQL.
+[ ] Anonymous blocks approach generates and executes the GRAPH code by creating a database procedure.
+[ ] The database procedure is executed using a CALL statement providing the input parameters.
+[ ] Anonymous blocks execution consists of a DO-BEGIN-END code block.
+[VALIDATE_4]

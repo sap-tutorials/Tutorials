@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA data lake client provides a .NET driver to enable .NET applications to query SAP HANA data lake Relational Engine instances
+[ ] Eclipse must be used to debug a .NET app
+[ ] The SAP HANA data lake interface for .NET supports Microsoft Windows
+[ ] The example application in this tutorial was written in C#
+[VALIDATE_4]

@@ -1,0 +1,16 @@
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of these statements about a PSE are true?
+
+###Match
+@stored-in-ims
+[ ] PSE is short for personal security environment.
+[ ] PSE is short for private secret environment.
+[ ] A PSE makes it easy to store certificates to use for different remote source connections.
+[ ] A PSE can only be used for an SAP HANA on-premise version lower than rev45.
+[ ] To add a certificate to the PSE, you need to know its certificate ID.
+[VALIDATE_7]

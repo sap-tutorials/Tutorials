@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true regarding backup schedule for databases in SAP HANA Cloud, data lake? (Multiple answers may be correct.)
+
+###Match
+@stored-in-ims
+[ ] Incremental backups occur every 12 hours following the full backup.
+[ ] Full backups occur daily at 12:00 AM UTC.
+[ ] Incremental since full backups occur at 12:00 PM UTC each day.
+[ ] Incremental backups occur every 3 hours following the full backup.
+[VALIDATE_6]

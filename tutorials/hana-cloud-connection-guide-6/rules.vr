@@ -1,0 +1,16 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+To create a new user in Communication System app in SAP S/4HANA, you require the following information:
+
+###Match
+@stored-in-ims
+[ ] System ID
+[ ] Inbound and Outbound Users
+[ ] Description
+[ ] System Name
+[ ] Host Name
+[VALIDATE_9]

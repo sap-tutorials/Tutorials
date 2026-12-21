@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true about connecting SAP HANA Cloud, SAP HANA database with SAP Data Intelligence Cloud?
+
+###Match
+@stored-in-ims
+[ ] Establishing a connection type allows you to access tables and views on SAP HANA Cloud.
+[ ] This connection does not require a unique identifier or ID.
+[ ] Metadata Explorer within SAP Data Intelligence Cloud helps to explore the data you have in your database instance.
+[ ] While establishing a connection, you cannot hide any schemas from applications such as the browse and publication tasks in Metadata Explorer.
+[VALIDATE_7]

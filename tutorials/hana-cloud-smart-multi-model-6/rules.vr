@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of these functions cannot help to determine if the table contains POI's as points or polygons?
+
+###Match
+@stored-in-ims
+[ ] ST_VoronoiCell
+[ ] ST_Intersects
+[ ] ST_GeometryType
+[ ] ST_Centroid
+[VALIDATE_4]

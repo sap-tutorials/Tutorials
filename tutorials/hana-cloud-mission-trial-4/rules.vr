@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are correct?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud Central is your main administration area for all SAP HANA Cloud instances
+[ ] SQL queries can be made within SAP HANA Cloud Central
+[ ] Alerts can be viewed within SAP HANA Cloud Central for all instances in a subaccount
+[ ] SAP Business Application Studio can be used as a development environment for SAP HANA Cloud, SAP HANA database
+[VALIDATE_3]

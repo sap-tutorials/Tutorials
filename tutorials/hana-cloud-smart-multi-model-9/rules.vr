@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which among these options can be used as arguments in the built-in graph algorithm Shortest_Path()?
+
+###Match
+@stored-in-ims
+[ ] Graph/Sub-graph
+[ ] Path object
+[ ] Vertices of the path
+[ ] Conditional cost function
+[ ] Direction of edges
+[VALIDATE_5]

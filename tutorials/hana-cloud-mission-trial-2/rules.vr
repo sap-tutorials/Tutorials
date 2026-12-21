@@ -1,0 +1,15 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are correct?
+
+###Match
+@stored-in-ims
+[ ] Entitlements are not required for accessing the SAP HANA Cloud service in the SAP BTP cockpit.
+[ ] A subscription to the plan tools is required to access SAP HANA Cloud Central.
+[ ] A user must be assigned a role collection such as SAP HANA Cloud Administrator before they can access SAP HANA Cloud Central.
+[ ] A BTP Global account can only contain 1 directory and 1 subaccount
+[ ] The SAP HANA Cloud service contains multiple plans including hana, hana-free, relational-data-lake, and relational-data-lake-free
+[VALIDATE_5]

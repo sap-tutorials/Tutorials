@@ -1,0 +1,11 @@
+
+[VALIDATE_8]
+###Rule
+exact-match
+
+###Question
+What is the name of the tool to use for monitoring your SAP HANA Cloud, SAP HANA database?
+
+###Match
+@stored-in-ims
+[VALIDATE_8]

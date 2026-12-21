@@ -1,0 +1,12 @@
+
+[VALIDATE_6]
+###Rule
+regex-with-id-exact-match
+
+###Question
+Fill in the blank:<div>&nbsp;</div>
+The ___________ system view provides you with a list of all available data lake, Relational Engine monitoring views.
+
+###Match
+@stored-in-ims
+[VALIDATE_6]

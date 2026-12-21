@@ -1,0 +1,15 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which of the following application types is the basis of the new Dev Space?
+
+###Match
+@stored-in-ims
+[ ] SAP Fiori
+[ ] SAP Cloud Business Application
+[ ] SAP HANA Native Application
+[ ] SAP Cloud Platform Mobile Services
+[ ] Basic
+[VALIDATE_2]

@@ -1,0 +1,11 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Fill in the Blank: <div>&nbsp;</div>SAP HANA user must have the _____________ system privilege to register the `ABAPAdapter` with SAP HANA Cloud.
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

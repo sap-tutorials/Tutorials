@@ -1,0 +1,15 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of these statements are true regarding SAP HANA data anonymization?
+
+###Match
+@stored-in-ims
+[ ] K-anonymity provides protection by increasing the diversity of sensitive data in a group of people with homogenous quasi-identifiers.
+[ ] The larger the K- value, the lower the probability of people being identified.
+[ ] Differential privacy helps to protect numerical data in the anonymized view by adding random noise to each value.
+[ ] Differential privacy may sometimes result in the destruction of the original data.
+[VALIDATE_9]

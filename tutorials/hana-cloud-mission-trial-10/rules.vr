@@ -1,0 +1,11 @@
+
+[VALIDATE_6]
+###Rule
+exact-match
+
+###Question
+Enter the SQL command used to log in as a different user in the SAP HANA Database Explorer.
+
+###Match
+@stored-in-ims
+[VALIDATE_6]

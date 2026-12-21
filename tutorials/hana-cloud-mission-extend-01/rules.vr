@@ -1,0 +1,16 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of these tools are used to manage and interact with your SAP HANA database in SAP HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] HANA Studio
+[ ] SAP BTP cockpit
+[ ] SAP HANA Cloud cockpit
+[ ] SAP HANA Cloud Central
+[ ] SAP HANA cockpit
+[VALIDATE_6]

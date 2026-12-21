@@ -1,0 +1,11 @@
+
+[VALIDATE_4]
+###Rule
+exact-match
+
+###Question
+What is the default port number for SAP HANA on-premise that you need in order to establish a remote source connection?
+
+###Match
+@stored-in-ims
+[VALIDATE_4]

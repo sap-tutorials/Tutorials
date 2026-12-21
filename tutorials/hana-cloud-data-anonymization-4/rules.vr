@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of these statements are true regarding L-diversity?
+
+###Match
+@stored-in-ims
+[ ] The L-Diversity algorithm will refine the groups in which generalization is applied to ensure that a specified number of individuals (=L) inside a group have the same values.
+[ ] The higher the value you specify for the L-parameter, the greater the number of people in each group with different values.
+[ ] To create an anonymized view with l-diversity, the anonymization algorithm needs to be set to 'L-DIVERSITY' in the ANONYMIZATION expression.
+[ ] L-Diversity is at its best when used in combination with K-diversity.
+[VALIDATE_4]

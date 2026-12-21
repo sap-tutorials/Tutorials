@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What options do you have to improve query performance in a multi-source, hybrid data landscape?
+
+###Match
+@stored-in-ims
+[ ] Using multi-layered federations
+[ ] Using static result cache
+[ ] Using the data provisioning agent
+[ ] Using snapshot replicas
+[ ] Using shared replicas
+[VALIDATE_5]

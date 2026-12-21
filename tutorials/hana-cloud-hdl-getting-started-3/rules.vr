@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Suppose you have provisioned your Data Lake, IQ instance in maximum compatibility mode with SAP HANA Cloud, SAP HANA database. This mode does not support the following data type:
+(Multiple answers may be correct.)
+
+###Match
+@stored-in-ims
+[ ] INTEGER data type
+[ ] CHAR data type
+[ ] VARCHAR data type
+[ ] STRING data type
+[VALIDATE_5]

@@ -1,0 +1,15 @@
+[VALIDATE_12]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] The Self-Service Migration Tool is a free tool included in SAP HANA Cloud Central
+[ ] The Self-Service Migration Tool has options to perform full migrations, selective migrations, or data-only migrations
+[ ] An HDI container can be exported from SAP HANA and imported into SAP HANA Cloud
+[ ] An SAP HANA WEB IDE project can be exported and imported into the SAP HANA Business Application Studio
+[ ] A database migration does not require planning
+[VALIDATE_12]
