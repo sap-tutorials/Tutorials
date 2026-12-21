@@ -1,0 +1,30 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+If you are using public Docker registry, which URL you must use in your Docker registry secret?
+
+###Match
+@stored-in-ims
+[ ] https://index.docker.io
+[ ] docker.io (works with training but not with serving)
+[ ] https://docker.io
+[ ] hub.docker.com
+[ ] hub.docker.io
+[VALIDATE_3]
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Choose the location that you use to read models for serving code.
+
+###Match
+@stored-in-ims
+[ ] Any custom location
+[ ] /home
+[ ] /models
+[ ] /mnt/models
+[VALIDATE_1]

@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true about SAP HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud supports both transactional and analytical operations on the same data structure
+[ ] SAP HANA Cloud free tier instances are automatically shut down overnight
+[ ] SAP HANA Cloud supports additional processing capabilities such as vector and knowledge graph
+[ ] SAP BTP trial provides access to a subaccount where an instance of SAP HANA Cloud can be provisioned
+[VALIDATE_5]

@@ -1,0 +1,12 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Where do you maintain the languages for the reference app?
+
+###Match
+@stored-in-ims
+[ ] in the Run configuration
+[ ] in the Project Settings
+[VALIDATE_12]

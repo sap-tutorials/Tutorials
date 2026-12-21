@@ -1,0 +1,27 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which field in the Deployment Configuration step instructs SAP Fiori generator to add Application Frontend deployment configuration?
+
+###Match
+@stored-in-ims
+[ ] Please choose the target
+[ ] Destination Name
+[ ] Add Router Module
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is the value of <code>service</code> parameter of <code>project1-app-front</code> resource in <code>mta.yaml</code>?
+
+###Match
+@stored-in-ims
+[ ] app-front-service
+[ ] app-front
+[ ] html5-apps-rep
+[VALIDATE_5]

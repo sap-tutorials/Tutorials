@@ -1,0 +1,17 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following details are necessary to set up a QGIS connection to an SAP HANA database in SAP HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] Name of connection
+[ ] Instance name
+[ ] Host name
+[ ] Username
+[ ] Port number
+[ ] Password
+[VALIDATE_8]

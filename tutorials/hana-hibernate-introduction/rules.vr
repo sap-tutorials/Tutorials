@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which syntax element of the Java programming language allows you to define an Entity?
+
+###Match
+@stored-in-ims
+[ ] static class
+[ ] enumeration
+[ ] annotation
+[ ] lambda expression
+[VALIDATE_2]

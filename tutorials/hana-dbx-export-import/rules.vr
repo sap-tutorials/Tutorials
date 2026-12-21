@@ -1,0 +1,14 @@
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The database explorer provides wizards for importing and exporting catalog objects.
+[ ] The import data wizard for HANA Cloud accepts CSV or Parquet formats.
+[ ] SQL statements can be used for importing and exporting.
+[ ] Dropbox is one of the supported cloud storage options for importing and exporting.
+[VALIDATE_9]

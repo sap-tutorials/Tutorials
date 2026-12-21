@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Is the list of Northwind products zero-based or one-based?
+Hint: You can find out when you add a "console.log(oEvent.getSource().getBindingContext());" statement in the handleListItemPress listener.
+
+###Match
+@stored-in-ims
+[ ] zero-based
+[ ] one-based
+[VALIDATE_4]

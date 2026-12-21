@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+After the "stop" operation completes, you check the status of the esserver service by running which command?
+
+###Match
+@stored-in-ims
+[ ] HDB stop
+[ ] HDB info
+[ ] essinfo
+[VALIDATE_1]

@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+What is the Company Request Token used for?
+
+###Match
+@stored-in-ims
+[ ] Removing a Concur App
+[ ] Getting a Refresh Token for API access
+[ ] Decoding JSON
+[VALIDATE_4]

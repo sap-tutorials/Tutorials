@@ -1,0 +1,17 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which among these are graph properties that represent an SAP HANA data-frame?
+
+###Match
+@stored-in-ims
+[ ] create_graph_from_hana_dataframes()
+[ ] edges_hdf
+[ ] hg.Graph()
+[ ] vertices_hdf
+[ ] collect()
+[ ] create_graph_from_edges_dataframe()
+[VALIDATE_8]

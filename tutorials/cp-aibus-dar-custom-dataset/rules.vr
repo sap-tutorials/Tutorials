@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Features in a dataset schema represent:
+
+###Match
+@stored-in-ims
+[ ] fields of the dataset which shall be predicted by the machine learning model.
+[ ] columns of the dataset which are used as inputs to the machine learning model.
+[VALIDATE_1]

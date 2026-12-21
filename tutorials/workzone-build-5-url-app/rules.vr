@@ -1,0 +1,16 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which items must the app be assigned to, in order to make it visible in the Applications page of SAP Work Zone?
+
+
+###Match
+@stored-in-ims
+[ ] Group
+[ ] System
+[ ] Role
+[ ] Workspace
+[VALIDATE_8]

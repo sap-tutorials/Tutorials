@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which among these statements are true for the function ST_VoronoiCell?
+
+###Match
+@stored-in-ims
+[ ] The function allows you to create Voronoi cells.
+[ ] It helps to generate an SVG representation of a geometry.
+[ ] A Voronoi cell of a POI covers the area that is closer to the POI than to any other POI in the list.
+[ ] It helps to perform a spatial union operation and construct one geometry out of a query.
+[VALIDATE_4]

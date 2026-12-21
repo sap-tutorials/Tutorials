@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What code block is used to catch errors thrown by our code?
+
+###Match
+@stored-in-ims
+[ ] try/catch
+[ ] throw/catch
+[ ] error/catch
+[ ] throw/block
+[VALIDATE_5]

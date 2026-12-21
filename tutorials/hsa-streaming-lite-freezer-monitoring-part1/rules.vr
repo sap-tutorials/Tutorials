@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Where will the Streaming Lite project be run on for the purposes of this tutorial?
+
+###Match
+@stored-in-ims
+[ ] SUSE Linux Operating System
+[ ] Arduino Uno Microcontroller Board
+[ ] Raspberry Pi 2 Microcontroller Board
+[ ] Windows 10 Operating System
+[VALIDATE_2]

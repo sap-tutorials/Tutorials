@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Once you navigate to the Dynamic Tiering section of your cockpit, which Dynamic Tiering link do you select?
+
+###Match
+@stored-in-ims
+[ ] Configure Dynamic Tiering
+[ ] Manage Dynamic Tiering Dbspaces
+[ ] Manage Dynamic Tiering Memory
+[ ] Manage Dynamic Tiering Connections
+[VALIDATE_3]

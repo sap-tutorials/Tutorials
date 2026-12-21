@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What resources can *not* be managed using the Terraform Provider for BTP?
+
+###Match
+@stored-in-ims
+[ ] Subaccounts
+[ ] Services
+[ ] Cloud Foundry Spaces
+[ ] Trust Configurations
+[VALIDATE_4]

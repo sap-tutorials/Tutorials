@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Go is available for Windows, MacOS, and Linux
+[ ] In order to connect to an SAP HANA database only the host and port are required
+[ ] Visual Studio Code can be used to debug Go applications that use the SAP HANA Go driver
+[VALIDATE_5]

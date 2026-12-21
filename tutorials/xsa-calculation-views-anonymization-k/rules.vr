@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What does it say under the Mapped Spaces column for the tenant database?
+
+###Match
+@stored-in-ims
+[ ] The name of the space
+[ ] The name of the space and organization
+[ ] SAP
+[ ] It's blank
+[VALIDATE_1]

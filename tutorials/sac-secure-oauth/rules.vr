@@ -1,0 +1,16 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of the following do you do for the exchange the SAML bearer assertion token and the OAuth token?
+
+###Match
+@stored-in-ims
+[ ] Add a new OAuth Client to SAC.
+[ ] Add a new OAuth Client to SAP Cloud Platform.
+[ ] Add a new Trusted Identity Provider to SAC.
+[ ] Add a Trusted Origin to SAP Cloud Platform.
+[ ] Create a new connectivity destination in SAP Cloud Platform.
+[VALIDATE_3]
+ 

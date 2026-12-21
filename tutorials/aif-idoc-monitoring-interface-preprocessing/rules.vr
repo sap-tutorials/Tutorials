@@ -1,0 +1,15 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which activities are supported using preprocessing?
+
+###Match
+@stored-in-ims
+[ ] Monitoring only
+[ ] Mapping only
+[ ] Data checks and monitoring
+[ ] Data checks, mappings, and monitoring
+[VALIDATE_8]

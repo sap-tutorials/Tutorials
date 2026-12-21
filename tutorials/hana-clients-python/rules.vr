@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] pip is the standard package manager for Python.
+[ ] PyPI is a repository for Python packages and includes the SAP HANA client for Python
+[ ] In a Python application, the host, port and credentials can be supplied from hdbuserstore
+[ ] Microsoft Visual Studio Code can be used to debug a Python app
+[VALIDATE_5]

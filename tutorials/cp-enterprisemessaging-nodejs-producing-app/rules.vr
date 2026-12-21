@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which three files do you have to create for your Producer application?
+
+###Match
+@stored-in-ims
+[ ] manifest.yml
+[ ] test data file
+[ ] package.json
+[ ] application file
+[VALIDATE_6]

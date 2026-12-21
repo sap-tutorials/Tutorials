@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+The type of connection that we have created in this scenario is:
+
+###Match
+@stored-in-ims
+[ ] Stream Data
+[ ] Import Data
+[ ] File Loaded Data
+[ ] Live Data Connection
+[VALIDATE_2]

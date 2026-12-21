@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which JavaScript function is involved in triggering this error log (Hint: You can find it in the stack trace) ?
+
+###Match
+@stored-in-ims
+[ ] setInterval()
+[ ] setTimeout()
+[ ] setSync()
+[ ] setAsync()
+[VALIDATE_5]

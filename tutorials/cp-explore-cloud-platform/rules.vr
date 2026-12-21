@@ -1,0 +1,16 @@
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+What kinds of "as a Service" capabilities are available in the SAP Business Technology Platform (BTP)?
+
+
+###Match
+@stored-in-ims
+[ ] Software as a Service
+[ ] Platform as a Service
+[ ] Infrastructure as a Services
+[ ] On Premise services
+[VALIDATE_2]

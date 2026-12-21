@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Where do you enable SAP Translation Hub for your SAP BTP account?
+
+###Match
+@stored-in-ims
+[ ] SAP Store
+[ ] SAP BTP Service Catalog
+[ ] SAP Fiori Launchpad
+[VALIDATE_4]

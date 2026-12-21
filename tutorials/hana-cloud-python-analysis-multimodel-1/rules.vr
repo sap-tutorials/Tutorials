@@ -1,0 +1,16 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the below options represent key information about a database instance that is included in a connection context?
+
+###Match
+@stored-in-ims
+[ ] Instance Port
+[ ] Instance Name
+[ ] Username
+[ ] Instance ID
+[ ] Instance URL
+[ ] User Password
+[VALIDATE_7]

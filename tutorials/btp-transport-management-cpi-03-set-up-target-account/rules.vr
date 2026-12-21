@@ -1,0 +1,32 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Which role does the SAP Content Agent application instance plan need in the target subaccount?
+
+###Match
+@stored-in-ims
+[ ] Admin
+[ ] Read
+[ ] Import
+[ ] Export
+[ ] Security Operator
+[VALIDATE_6]
+
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which values of the SAP Cloud Integration destination must be taken from the service key for the SAP Process Integration Runtime Instance in the target subaccount?
+
+###Match
+@stored-in-ims
+[ ] url
+[ ] createdate
+[ ] clientid
+[ ] tokenurl
+[ ] clientsecret
+[VALIDATE_5]

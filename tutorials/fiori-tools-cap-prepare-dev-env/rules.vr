@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What kind of application do you choose for your development space if you want to use the SAP Cloud Application Programming Model?
+
+###Match
+@stored-in-ims
+[ ] SAP Fiori
+[ ] SAP Hana Native Application
+[ ] Full Stack Cloud Application
+[ ] Basic
+[VALIDATE_4]

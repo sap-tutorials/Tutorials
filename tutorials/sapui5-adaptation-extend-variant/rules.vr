@@ -1,0 +1,15 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Where can you find an overview of all the changes you’ve defined in your SAPUI5 Adaptation Project?  
+
+###Match
+
+@stored-in-ims
+[ ] In the Manifest file
+[ ] In the extension_chart.fragment.xml file
+[ ] In the changes folder of your adaptation project
+[ ] In the OPExtensionController.js file
+[VALIDATE_6]

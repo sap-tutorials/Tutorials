@@ -1,0 +1,10 @@
+[VALIDATE_3]
+###Rule
+regex-begins-with
+
+###Question
+In the text area below, enter the text in your service key file, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_3]

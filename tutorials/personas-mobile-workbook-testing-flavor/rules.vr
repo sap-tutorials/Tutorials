@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+True or false: In addition to copying the direct access link to your flavor to your clipboard, you can also generate a QR code that will navigate you directly to your flavor.
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_3]

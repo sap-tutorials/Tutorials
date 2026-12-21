@@ -1,0 +1,27 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is a dev space?
+
+###Match
+@stored-in-ims
+[ ] A folder in your workspace.
+[ ] A view in your workspace.
+[ ] A preconfigured environment with the required tools and extensions tailored for a specific business scenario.
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the Explorer?
+
+###Match
+@stored-in-ims
+[ ] A file tree containing all the project files and folders.
+[ ] A semantic view of the application.
+[ ] The tool from which you run your application.
+[VALIDATE_3]

@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which component is responsible for sending messages to a Kafka topic?
+
+###Match
+@stored-in-ims
+[ ] Consumer
+[ ] Connector
+[ ] Producer
+[ ] Broker
+[VALIDATE_4]

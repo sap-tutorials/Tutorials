@@ -1,0 +1,30 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What must you do after binding or unbinding a service instance to an application in Cloud Foundry for changes to take effect?
+
+###Match
+@stored-in-ims
+[ ] Restart the Cloud Foundry API server
+[ ] Restage or re-push your application
+[ ] Reinstall the Cloud Foundry CLI
+[VALIDATE_1]
+
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which credential delivery methods are available in Cloud Foundry for service bindings?
+
+###Match
+@stored-in-ims
+[ ] VCAP_SERVICES environment variable
+[ ] File-based VCAP services
+[ ] servicebinding.io (Service Binding K8s)
+[ ] VCAP_APPLICATIONS file
+[VALIDATE_2]
+

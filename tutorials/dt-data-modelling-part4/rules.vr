@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In the Scenario panel, you join the Union_1 and Aggregation nodes together by:
+
+###Match
+@stored-in-ims
+[ ] Right-clicking either node and selecting Join Nodes
+[ ] Clicking on the gray dot at the top of the Union_1 node and dragging it over to the gray dot at the bottom of the Aggregation node
+[VALIDATE_1]

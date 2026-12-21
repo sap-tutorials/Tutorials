@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The current SAP HANA client can connect to multiple HANA versions
+[ ] The SAP HANA client download from Software Center includes cryptographic libraries
+[ ] The SAP HANA client download from SAP Development Tools includes cryptographic libraries
+[ ] The SAP HANA client install offers both a graphical and command line install
+[VALIDATE_4]

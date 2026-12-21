@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] sqlanydb and pyodbc are two different Python drivers that can be used to query a data lake Relational Engine
+[ ] pip is the standard package manager for Python
+[ ] Visual Studio Code can be used to debug a Python app
+[ ] PyPI is a repository for Python packages and includes the data lake Relational Engine client for Python
+[VALIDATE_7]

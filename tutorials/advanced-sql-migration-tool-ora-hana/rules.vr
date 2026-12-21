@@ -1,0 +1,59 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How many tables have been created in Oracle ?
+###Match
+@stored-in-ims
+[ ] 4
+[ ] 5
+[ ] 6
+[ ] 7
+[ ] 8
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How many stored procedures have been extracted from Oracle ?  (Hint: check the output for the extract command in 'reports' folder)
+###Match
+@stored-in-ims
+[ ] 15
+[ ] 23
+[ ] 28
+[ ] 32
+[ ] 36
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the automatic SQL conversion ratio initially estimated by SAP Advanced SQL Migration ?  (Hint: check the output for the extract command in 'reports' folder, look for 'Complexity Assessment Summary')
+###Match
+@stored-in-ims
+[ ] 78%
+[ ] 85%
+[ ] 93%
+[ ] 96%
+[ ] 98%
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How many tables have been created in Hana ?
+###Match
+@stored-in-ims
+[ ] 4
+[ ] 5
+[ ] 6
+[ ] 7
+[ ] 8
+[VALIDATE_5]

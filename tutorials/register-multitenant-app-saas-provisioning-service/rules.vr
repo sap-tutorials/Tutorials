@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Do you check the status of the instance and credential in the Kyma dashboard?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_2]

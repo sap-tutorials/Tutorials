@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+True or False: custom_c_adapter should be executed before running the streamingsubscribe executable to be able to see the rows our custom adapter is sending.
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_2]

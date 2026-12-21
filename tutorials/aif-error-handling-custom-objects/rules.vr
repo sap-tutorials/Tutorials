@@ -1,0 +1,15 @@
+
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which custom object allows you to navigate to a transaction?
+
+###Match
+@stored-in-ims
+[ ] Custom hint
+[ ] Custom data link
+[ ] Custom message text
+[ ] Custom function
+[VALIDATE_8]

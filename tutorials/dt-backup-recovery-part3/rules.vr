@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+To perform recovery, your installed version of SAP HANA should be:
+
+###Match
+@stored-in-ims
+[ ] The same or lower version than the version used to create the BACKUP
+[ ] The same or higher version than the version used to create the BACKUP
+[VALIDATE_2]

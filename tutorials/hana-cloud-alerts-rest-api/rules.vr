@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud offers a REST API to access triggered alerts, metrics, and metering
+[ ] A bearer token is used to give access to the REST API calls
+[ ] Parameters for the events alerts API include alertState and severity
+[ ] Alerts, metrics, and metering can be returned for a specified instance or for multiple instances in a subaccount
+[VALIDATE_7]

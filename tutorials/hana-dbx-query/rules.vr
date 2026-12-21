@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The database explorer has the ability to run queries even after the database and browser session has been closed
+[ ] Syntax checking cannot be disabled
+[ ] Custom keyboard shortcuts are possible in the database explorer
+[ ] The database explorer has a viewer for JSON, XML, spatial, and binary results
+[VALIDATE_7]

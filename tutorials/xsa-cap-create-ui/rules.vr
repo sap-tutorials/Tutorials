@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which variable is not a user-provided variable?
+
+###Match
+@stored-in-ims
+[ ] APPLICATION_CONTROLLER_UUID
+[ ] destinations
+[ ] VCAP_APPLICATION
+[ ] XS_APP_LOG_LEVEL
+[VALIDATE_1]

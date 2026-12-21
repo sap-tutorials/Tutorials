@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What do you have to listen to in your code?
+
+###Match
+@stored-in-ims
+[ ] AnimationEvent fired from the UI theme designer
+[ ] Your favorite music
+[ ] A Post Message containing all the the CSS variables with the current values.
+[ ] An onclick event on a button coming from the UI theme designer
+[VALIDATE_3]

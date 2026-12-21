@@ -1,0 +1,16 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Given below is a SQL statement to grant a role to the Application user. Identify the elements "A" and "B" respectively and select from the given options.<div>&nbsp;</div> 
+grant "A"."B" to "genericRoleForAP";
+
+###Match
+@stored-in-ims
+[ ] Schema name, HDBROLE with grant option
+[ ] HDBROLE with grant option, Schema name
+[ ] Schema name, HDBROLE without grant option
+[ ] HDBROLE without grant option, Schema name
+[VALIDATE_9]

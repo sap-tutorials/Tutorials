@@ -1,0 +1,59 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+What communication options does SAP Business Technology Platform offer to connect applications, services and systems?
+
+###Match
+@stored-in-ims
+[ ] Messages
+[ ] RFC Calls
+[ ] Events
+[ ] API Calls
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Mark advantages SAP Event Mesh offers
+
+###Match
+@stored-in-ims
+[ ] Decouples Communication
+[ ] Handles Peak Loads
+[ ] Facilitates synchronous communication
+[ ] Provides reliable data transmission
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What protocols does Enterprise Messaging support
+
+###Match
+@stored-in-ims
+[ ] AMQP
+[ ] MQTT
+[ ] REST
+[ ] FTP
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which statements hold true
+
+###Match
+@stored-in-ims
+[ ] SAP Event Mesh supports queue subscriptions.
+[ ] A queue subscription ensures that a message is kept in the queue until consumed.
+[ ] Events from an S/4 system can only be sent to a topic.
+[ ] Queue subscription means that a message to a topic is directly send to a queue that is bound to the topic.
+[VALIDATE_4]

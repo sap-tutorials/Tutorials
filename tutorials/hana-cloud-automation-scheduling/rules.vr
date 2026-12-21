@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SQL statement CREATE SCHEDULER JOB can be used to schedule stored procedures within an SAP HANA database instance
+[ ] cron is a common scheduling service on Linux
+[ ] cron is available on Microsoft Windows
+[ ] The SAP BTP Automation Pilot provides a scheduling service for commands
+[VALIDATE_4]

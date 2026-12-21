@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What file extension is obtained by compiling a Streaming Analytics project, that Streaming Lite runs?
+
+###Match
+@stored-in-ims
+[ ] .ccl
+[ ] .ccx
+[ ] .hsa
+[ ] .sds
+[VALIDATE_1]

@@ -1,0 +1,13 @@
+[VALIDATE_16]
+###Rule
+single-choice
+
+###Question
+To which environment do you deploy the reference application?
+
+###Match
+@stored-in-ims
+[ ] SAPUI5 ABAP repository
+[ ] SAP BTP
+[ ] SAP Fiori launchpad
+[VALIDATE_16]

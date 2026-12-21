@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+CAP Operator is available in Kyma as?
+
+###Match
+@stored-in-ims
+[ ] External Module
+[ ] Community Module
+[ ] Manifests
+[ ] Helm Chart
+[VALIDATE_1]

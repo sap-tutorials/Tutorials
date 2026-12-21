@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+What is a primary limitation of using the Groovy Script approach for RFC calls in SAP Cloud Integration?
+
+###Match
+@stored-in-ims
+[ ] It cannot handle dynamic adjustment of import parameters.
+[ ] It requires extensive customization for each different RFC call.
+[ ] It can only execute a single RFC call per script execution.
+[ ] It does not support the use of SAP Java Connector (SAP JCo).
+[VALIDATE_4]

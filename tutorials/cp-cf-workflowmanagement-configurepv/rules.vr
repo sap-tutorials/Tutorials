@@ -1,0 +1,14 @@
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the new approval step that you add in this tutorial?
+###Match
+@stored-in-ims
+[ ] New finalization step
+[ ] New group head approval step
+[ ] New initialization step
+[ ] No new steps
+[VALIDATE_3]

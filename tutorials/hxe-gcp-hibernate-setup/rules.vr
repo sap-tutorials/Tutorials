@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+single-choice
+
+###Question
+Select the correct file which contains the application configuration:
+
+###Match
+@stored-in-ims
+[ ] pom.xml
+[ ] application.properties
+[ ] create_full_schema.sql
+[ ] incidents.csv
+[VALIDATE_8]

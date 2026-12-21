@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+To simplify installation, all the required SAP Fiori tools extensions have been bundled into an Extension Pack. What is the name of that Extension Pack?
+
+###Match
+@stored-in-ims
+[ ] SAP tools Extension Pack
+[ ] SAP Fiori Extensions Pack
+[ ] SAP Fiori tool – Extensions
+[ ] SAP Fiori tools – Extension Pack
+[VALIDATE_3]

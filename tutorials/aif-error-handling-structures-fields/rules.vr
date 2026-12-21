@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+How can you ensure that sensitive data is not displayed in the message monitor?
+
+###Match
+@stored-in-ims
+[ ] Hide empty components
+[ ] Hide fields
+[ ] Define structure labels
+[ ] Cancel message
+[VALIDATE_7]

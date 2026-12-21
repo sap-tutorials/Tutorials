@@ -1,0 +1,16 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which types of calculation view nodes have you used in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Aggregation
+[ ] Union
+[ ] Intersect
+[ ] Join
+[ ] Rank
+[VALIDATE_9]

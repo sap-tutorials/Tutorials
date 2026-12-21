@@ -1,0 +1,10 @@
+[VALIDATE_10]
+###Rule
+regex-substring
+
+###Question
+Input the full console output of the last execution (both stdout & stderr).
+
+###Match
+@stored-in-ims
+[VALIDATE_10]

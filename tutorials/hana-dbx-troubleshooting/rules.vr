@@ -1,0 +1,14 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Procedures, functions, and anonymous blocks can be debugged.
+[ ] The code coverage tool provides the ability to visually see which statements in a stored procedure are executed.
+[ ] SQLScript analysis can indicate potential problems in a procedure or function.  In this tutorial the three rules shown were UNCHECKED_SQL_INJECTION_SAFETY, USE_OF_DYNAMIC_SQL, and UNNECESSARY_VARIABLE.
+[ ] There are multiple trace types.  This tutorial demonstrated a performance trace.
+[VALIDATE_10]

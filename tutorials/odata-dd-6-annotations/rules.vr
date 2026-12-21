@@ -1,0 +1,73 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+"Core" is the alias for the "Org.OData.Core.V1" vocabulary - in what XML element is that connection made (you'll find the answer in the Northbreeze OData metadata document)?
+
+###Match
+@stored-in-ims
+[ ] Reference
+[ ] Schema
+[ ] Include
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+According to the referenced section (14.1 Element edm.Term) of the OData standards document describing the Common Schema Definition Language, which of these are attributes of the edm:Term element?
+
+###Match
+@stored-in-ims
+[ ] Alias
+[ ] Name
+[ ] Type
+[ ] BaseTerm
+[ ] Value
+[ ] DefaultValue
+[ ] AppliesTo
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the default value for the IsURL term?
+
+###Match
+@stored-in-ims
+[ ] true
+[ ] false
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+If you follow the link to the HTML representation of the Org.OData.Core.V1 vocabulary and select the "Description" term, you'll be taken to the XML representation, specifically for that term, which is itself annotated with two "Core" terms - "Description", and which other?
+
+###Match
+@stored-in-ims
+[ ] LongDescription
+[ ] IsLanguageDependent
+[ ] Revisions
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+For each of these DeleteRestrictions, InsertRestrictions and UpdateRestrictions terms in the "Capabilites" vocabulary, how many records can exist for a single term instance? 
+
+###Match
+@stored-in-ims
+[ ] 0
+[ ] 1
+[ ] 2
+[ ] more than 2
+[VALIDATE_5]

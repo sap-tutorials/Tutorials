@@ -1,0 +1,14 @@
+[VALIDATE_15]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] SQL on Files supports CSV, Parquet, and Delta table formats
+[ ] Virtual tables for SQL on Files are read only
+[ ] Virtual tables can be joined with non virtual tables
+[ ] Queries on virtual tables are as fast as queries on non virtual tables
+[VALIDATE_15]

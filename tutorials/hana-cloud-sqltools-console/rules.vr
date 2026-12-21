@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SQL Console can be used to quickly execute SQL statements without leaving SAP HANA Cloud Central
+[ ] The SQL Console can be used with both an SAP HANA Cloud, SAP HANA database or a data lake Relational Engine
+[ ] The statement library provides three types of statements which are USER, ADMINISTRATOR, and SYSTEM
+[ ] The SQL Console provides GenAI assistance to help write or describe SQL statements
+[VALIDATE_5]

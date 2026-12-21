@@ -1,0 +1,16 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of these security capabilities are already built in your SAP HANA Cloud, SAP HANA database?
+
+###Match
+@stored-in-ims
+[ ] Data Encryption
+[ ] Data Masking
+[ ] Data Anonymization
+[ ] Access Security
+[ ] Auditing
+[VALIDATE_6]

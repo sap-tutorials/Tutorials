@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+The cpu_entitlement metric provides a more accurate view of an applications cpu usage?
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_3]
+

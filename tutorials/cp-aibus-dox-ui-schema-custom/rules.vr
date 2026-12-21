@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Choose the document type that is NOT considered custom by SAP Document AI.
+
+###Match
+@stored-in-ims
+[ ] Article
+[ ] Invoice
+[ ] Power of Attorney
+[ ] Résumé
+[VALIDATE_2]

@@ -1,0 +1,101 @@
+---
+parser: v2
+auto_validation: true
+time: 15
+tags: [tutorial>beginner, topic>machine-learning, topic>artificial-intelligence, topic>cloud, software-product>sap-business-technology-platform, software-product>sap-ai-services, software-product>sap-document-ai]
+primary_tag: topic>machine-learning
+author_name: Juliana Morais
+author_profile: https://github.com/Juliana-Morais
+---
+
+# Use Trial to Create a Service Instance for SAP Document AI
+<!-- description --> Create a service instance and the associated service key for SAP Document AI, one of the SAP AI Business Services, using SAP Business Technology Platform (SAP BTP) Trial.
+
+## Prerequisites
+- You have created a trial account on SAP BTP: [Get a Free Account on SAP BTP Trial](hcp-create-trial-account)
+- You have a subaccount and dev space with **US East (VA)** as region: [Manage Entitlements on SAP BTP Trial](cp-trial-entitlements). See also [Create a Subaccount](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/261ba9ca868f469baf64c22257324a75.html).
+
+## You will learn
+  - How to create a service instance of SAP Document AI
+  - How to create a service key for your service instance
+---
+
+### Go To Your Trial Account
+
+
+1. In your web browser, open the [SAP BTP Trial cockpit](https://cockpit.hanatrial.ondemand.com/).
+
+2. Navigate to the trial global account by clicking **Go To Your Trial Account**.
+
+    ![Trial global account](01_Foundation20Onboarding_Home.png)
+
+    >If this is your first time accessing your trial account, you'll have to configure your account by choosing a region. **Please select US East (VA)**. Your user profile will be set up for you automatically.
+
+    >Wait till your account is set up and ready to go. Your global account, your subaccount, your organization, and your space are launched. This may take a couple of minutes.
+
+    >Choose **Continue**.
+
+    >![Account setup](02_Foundation20Onboarding_Processing.png)
+
+3. From your global account page, choose the `trial` tile to access your subaccount.
+
+    ![Subaccounts](enter-trial-account.png)
+
+
+
+### Access SAP Document AI Trial via Service Marketplace
+
+
+The **Service Marketplace** is where you find all the services available on SAP BTP.
+
+1. To access it, click **Service Marketplace** on the navigation side bar.
+
+    ![Service Marketplace](access-service-marketplace.png)
+
+2. Next, search for **SAP Document AI Trial** and click the tile to access it.
+
+    ![SAP Document AI in Service Marketplace](access-dox.png)
+
+>For more details on how to configure entitlements, quotas, subaccounts and service plans on SAP BTP Trial, see [Manage Entitlements on SAP BTP Trial](cp-trial-entitlements).
+
+
+
+### Create service instance
+
+
+You will now create a service instance.
+
+Click **Create Instance** to start the creation dialog.
+
+![Service Instance](create-instance.png)
+
+In the dialog, choose the **`blocks_of_100`** service plan. Enter a name for your new instance, for example, `doc-ai-instance` and click **Create**.
+
+![Create Instance](create-instance-dialog.png)
+
+In the following dialog, click on **View Instance** to be navigated to the list of your service instances.
+
+![View Instances](view-instance.png)
+
+You've successfully created a service instance for SAP Document AI.
+
+
+
+### Create service key
+
+
+You are now able to create a service key for your new service instance. Service keys are used to generate credentials to enable apps to access and communicate with the service instance.
+
+  1. Click the dots to open the menu and select **Create Service Key**.
+
+      ![Service Key](create-service-keys.png)
+
+  2. In the dialog, enter a name for your service key, for example, `doc-ai-key`. Click **Create** to create the service key.
+
+      ![Create Service Key](create-service-key-name.png)
+
+You've successfully created a service key for your service instance. You can now view the service key in the browser or download it.
+
+![View Service Key](view-service-key.png)
+
+You will need the service key values to create your `access_token` in the next tutorial: [Get OAuth Access Token for SAP Document AI Using Any Web Browser](cp-aibus-dox-web-oauth-token).

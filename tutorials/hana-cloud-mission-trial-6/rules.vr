@@ -1,0 +1,16 @@
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Select the SQL command that allows you to assign privileges or roles to users.
+
+###Match
+@stored-in-ims
+[ ] ASSIGN
+[ ] ALLOW
+[ ] GRAND
+[ ] PERMIT
+[ ] GRANT
+[VALIDATE_3]

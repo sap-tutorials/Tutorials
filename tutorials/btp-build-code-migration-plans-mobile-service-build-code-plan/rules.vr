@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What needs to be enabled to see Mobile Services under entitlements?
+
+###Match
+@stored-in-ims
+[ ] Security
+[ ] Cloud Foundry Environment
+[ ] Entitlements
+[ ] Cloud Connectors
+[VALIDATE_2]

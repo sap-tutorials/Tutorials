@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which of the following is true?
+
+###Match
+@stored-in-ims
+[ ] In Semantics, a column type denoted by a blue diamond means "measure".
+[ ] In Semantics, a column type denoted by an orange bar means "measure".
+[VALIDATE_1]

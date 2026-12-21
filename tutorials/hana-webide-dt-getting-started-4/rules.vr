@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+An extended table can ALWAYS be converted to an in-memory table:
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_3]

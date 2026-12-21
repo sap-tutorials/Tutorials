@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Applications can be deployed to the SAP Business Technology Platform and to SAP HANA, express edition running on XS advanced
+[ ] CLI stands for Client Interface
+[ ] CLI stands for Command Line Interface
+[ ] cf push or xs push are examples of the CLI and are used to deploy an application
+[VALIDATE_6]

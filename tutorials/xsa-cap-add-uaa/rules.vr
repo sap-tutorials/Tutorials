@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What happens when you access the URL for the web module from another browser?
+
+###Match
+@stored-in-ims
+[ ] I can see `My First Table`
+[ ] I get an Unauthorized error
+[ ] I get a log-in screen
+[VALIDATE_1]

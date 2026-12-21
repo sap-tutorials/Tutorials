@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How can you maintain multiple backup versions?
+
+###Match
+@stored-in-ims
+[ ] Make sure that the next time you create the backup, the backup prefix is different than the previous one.
+[ ] You can't.
+[VALIDATE_1]

@@ -1,0 +1,45 @@
+[VALIDATE_12]
+###Rule
+single-choice
+
+###Question
+Which definition most closely describes the term "Execution"?
+
+###Match
+@stored-in-ims
+[ ] A run of your executable (workflow) in SAP AI Core
+[ ] A binding setting for your configuration.
+[VALIDATE_12]
+
+
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+A Docker Image will bundle the following:
+
+###Match
+@stored-in-ims
+[ ] Code scripts along with directory structure
+[ ] The workflow of SAP AI Core
+[ ] An OS (like Linux) and applications (like python)
+[ ] Directory permissions
+[VALIDATE_4]
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+A Docker registry secret in SAP AI Core stores the following:
+
+###Match
+@stored-in-ims
+[ ] Credentials of your GitHub and Docker Repository
+[ ] Credentials of your Docker image
+[ ] Information of the Docker Image to be used
+[ ] Credentials of your Docker account (limited by permission of access token used)
+[VALIDATE_7]

@@ -1,0 +1,11 @@
+[VALIDATE_7]
+###Rule
+single-choice
+###Question
+What object is required to enable create and update operations for your custom inbound API
+###Match
+@stored-in-ims
+[ ] Service Definition
+[ ] Service Binding
+[ ] Behavior Definition
+[VALIDATE_7]

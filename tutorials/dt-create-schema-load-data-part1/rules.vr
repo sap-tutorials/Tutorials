@@ -1,0 +1,12 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In the Overview tab, under General Information, if SAP HANA Dynamic Tiering shows status "errors" with a red circle, it means:
+
+###Match
+@stored-in-ims
+[ ] Dynamic Tiering is not running.
+[ ] Dynamic Tiering is running but Backup failed.
+[VALIDATE_2]

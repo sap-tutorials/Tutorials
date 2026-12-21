@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+Which parameter defines how system aliases should be handled in the exposure to SAP Cloud Platform Launchpad:
+
+###Match
+@stored-in-ims
+[ ] /sap/bc/ui2/cdm3
+[ ] SYSTEM_ALIASES_EXPOSURE_MODE
+[ ] UCONCOCKPIT
+[ ] EXPOSURE_SYSTEM_ALIASES_MODE
+[VALIDATE_7]

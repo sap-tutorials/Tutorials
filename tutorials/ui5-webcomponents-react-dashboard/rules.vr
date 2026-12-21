@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What do you have to be aware of if you want to use icons?
+
+###Match
+@stored-in-ims
+[ ] Icons are very large, you have to apply height and width to restrict the size.
+[ ] You have to import a 'Button' or 'ShellBarItem' component to use them.
+[ ] You don't need to do anything.
+[ ] You have to import the icon from "@ui5/webcomponents-icons/dist/[ICON_NAME]";
+[VALIDATE_5]

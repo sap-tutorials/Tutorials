@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are pre-requisites for creating a live connection between SAP HANA Cloud and SAP Analytics Cloud?
+
+###Match
+@stored-in-ims
+[ ] A running SAP HANA database in SAP HANA Cloud
+[ ] A calculation view deployed to Cloud Foundry in the SAP HANA database in SAP HANA Cloud
+[ ] A Node.js application deployed to SAP HANA Cloud
+[ ] A trial or production account of SAP HANA Cloud and SAP Analytics Cloud
+[VALIDATE_4]

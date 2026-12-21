@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the official package name of the UI5 Web Components for React? (You can find it in the package.json file of the generated project.)
+
+###Match
+@stored-in-ims
+[ ] @ui5/webcomponents-react
+[ ] ui5-webcomponent-react
+[ ] ui5-react/webcomponents
+[ ] @React/ui5-webcomponents
+[VALIDATE_4]

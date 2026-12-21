@@ -1,0 +1,30 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What is the error message saying?
+
+###Match
+@stored-in-ims
+[ ] sap not found
+[ ] Missing library
+[ ] Component.js has not been found
+[ ] That sap.ui.table.Table is not a constructor
+[VALIDATE_2]
+
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What is the third label under Technical Information?
+
+###Match
+@stored-in-ims
+[ ] SAPUI5 Distribution
+[ ] Loaded jQuery Version
+[ ] Application
+[ ] User Agent
+[VALIDATE_6]

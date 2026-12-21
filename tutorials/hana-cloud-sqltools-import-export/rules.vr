@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true about exporting and importing data with SAP HANA Cloud?
+
+###Match
+@stored-in-ims
+[ ] The import data wizard accepts CSV or Parquet formats
+[ ] SQL statements or the Import and Export app can be used for importing and exporting
+[ ] Data lake Files can be used as a storage target for both the SAP HANA database and the data lake Relational Engine
+[ ] Dropbox is one of the supported cloud storage options for importing and exporting
+[VALIDATE_5]

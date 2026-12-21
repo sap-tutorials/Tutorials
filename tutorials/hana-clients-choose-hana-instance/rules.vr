@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud releases new features each quarter and includes a free tier service plan
+[ ] With an on-premise SAP HANA software updates are automatically applied by SAP
+[ ] With an SAP HANA Cloud instance, software updates are automatically applied by SAP
+[ ] The initial user to connect to an SAP HANA on-premise system is SYSTEM while for SAP HANA Cloud it is DBADMIN
+[VALIDATE_5]

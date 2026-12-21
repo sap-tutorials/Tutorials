@@ -1,0 +1,15 @@
+
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+How do you match key field values to recipients?
+
+###Match
+@stored-in-ims
+[ ] By maintaining the single index table
+[ ] By maintaining the recipient assignment table
+[ ] In the customizing option Assign Recipients Without Key Fields
+[ ] In the customizing option Define-Interface Specific Features
+[VALIDATE_10]

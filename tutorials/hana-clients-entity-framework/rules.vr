@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] EF Core provides object-database mapping and can reduce data access code
+[ ] The SAP HANA provider for Microsoft .NET Entity Framework (EF) Core enables EF Core apps to connect to SAP HANA
+[ ] Microsoft Visual Studio Code can be used to debug a .NET app
+[ ] The SAP HANA interface for .NET supports Microsoft Windows, Linux and macOS
+[VALIDATE_5]

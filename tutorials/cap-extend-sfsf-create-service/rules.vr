@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+When you want an entity to serve as a "value help" in a Fiori Elements UI, how should you annotate it?
+
+###Match
+@stored-in-ims
+[ ] @cds.autoexpose
+[ ] @cds.draf.enabled
+[ ] @cds.odata.valuelist
+[ ] @cds.persistence.skip
+[VALIDATE_5]

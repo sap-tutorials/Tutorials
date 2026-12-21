@@ -1,0 +1,13 @@
+
+[VALIDATE_9]
+###Rule
+exact-match
+
+###Question
+The execution pattern for graph algorithms in hana-ml is given below. (Fill in the blank)
+```
+result = hana_ml.graph.algorithms.<algorithm_name>(graph=<graph_instance>).________(<parameters>)
+```
+###Match
+@stored-in-ims
+[VALIDATE_9]

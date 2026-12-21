@@ -1,0 +1,14 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which transaction is used for exposing federation content in SAP S/4HANA?
+###Match
+@stored-in-ims
+[ ] /ui2/exp_roles
+[ ] /ui2/cdm3_exp_scope
+[ ] cdm3_role_expose
+[ ] exp_fed_scope
+[VALIDATE_4]

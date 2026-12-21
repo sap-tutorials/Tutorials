@@ -1,0 +1,61 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Which business rule entity can be deployed?
+
+###Match
+@stored-in-ims
+[ ] Project
+[ ] Rule
+[ ] Rule Service
+[ ] Ruleset
+[VALIDATE_4]
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+What are the different tasks used in sample workflow?
+
+###Match
+@stored-in-ims
+[ ] User Task
+[ ] Script Task
+[ ] Mail Task
+[ ] Service Task
+[VALIDATE_6]
+
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which task is used to integrate business rules in workflow?
+
+###Match
+@stored-in-ims
+[ ] User Task
+[ ] Script Task
+[ ] Service Task
+[ ] Intermediate Message
+[VALIDATE_2]
+
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+What among the following can be configured in business scenario?
+
+###Match
+@stored-in-ims
+[ ] Scenario Name
+[ ] Phases
+[ ] Performance Indicators
+[ ] Status
+[VALIDATE_10]

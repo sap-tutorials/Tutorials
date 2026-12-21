@@ -1,0 +1,42 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+What happens when a readiness health check fails for an app instance?
+
+###Match
+@stored-in-ims
+[ ] the app instance is removed from the route pool
+[ ] the app instance is restarted
+[ ] the app instance stops receiving traffic
+[ ] the app instance is deleted and rescheduled
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+When does Cloud Foundry activate the readiness health checks?
+
+###Match
+@stored-in-ims
+[ ] at startup, before the liveness health check succeeds
+[ ] after the startup health check succeeds
+[ ] when the application receives the first request
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How are readiness health checks configured in Cloud Foundry?
+
+###Match
+@stored-in-ims
+[ ] using the cf set-health-check command
+[ ] using the app manifest (manifest.yml)
+[ ] using cf push command-line flags only
+[VALIDATE_3]

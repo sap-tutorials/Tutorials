@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which file should be edited in order to implement schema discovery?
+
+###Match
+@stored-in-ims
+[ ] .cnxml
+[ ] .jar
+[ ] .yaml
+[ ] .java
+[VALIDATE_2]

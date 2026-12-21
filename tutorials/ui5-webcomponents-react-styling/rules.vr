@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Where can you access all standardized CSS Variables of the UI5 Web Components for React?
+
+###Match
+@stored-in-ims
+[ ] Theming
+[ ] ThemingParameters
+[ ] UI5Parameters
+[ ] WebComponentsReactParameters
+[VALIDATE_2]

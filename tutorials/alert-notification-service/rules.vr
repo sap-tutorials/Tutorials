@@ -1,0 +1,59 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Before creating an Instance you need to:
+
+###Match
+@stored-in-ims
+[ ] Create an Environment
+[ ] Create a Cloud
+[ ] Create a Space
+[ ] There are no prerequisites to creating an Instance
+[VALIDATE_2]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+You can confirm your subscription by:
+
+###Match
+@stored-in-ims
+[ ] Entering a token.
+[ ] Following a link provided in the confirmation email.
+[ ] Your subscription is confirmed automatically.
+[ ] You do not need to confirm your subscription.
+[VALIDATE_4]
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the fields are optional when creating a Condition:
+
+###Match
+@stored-in-ims
+[ ] Name
+[ ] Description
+[ ] Labels
+[ ] Condition value
+[VALIDATE_6]
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+In order to create a subscription, you first need to have created:
+
+###Match
+@stored-in-ims
+[ ] An action
+[ ] A condition
+[ ] An action and a condition
+[ ] None of the above
+[VALIDATE_7]

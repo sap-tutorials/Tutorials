@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] An hdbgrants file requires a container service (ex. User-provided service) to grant the privileges defined in the file.
+[ ] A synonym only allows users of the template project to access the data present in a table from their own HDI container.
+[ ] An hdbgrants file can be used to grant global roles to object owners and application users.
+[ ] A synonym allows users of the template project to access the data present in a table from another HDI container.
+[VALIDATE_5]

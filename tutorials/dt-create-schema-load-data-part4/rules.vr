@@ -1,0 +1,12 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which command checks if a table in a specified schema is part of a foreign key constraint?
+
+###Match
+@stored-in-ims
+[ ] SELECT * FROM "SYS"."REFERENTIAL_CONSTRAINTS" ...
+[ ] SELECT * FROM "SYS"."FOREIGN_KEYS" ...
+[VALIDATE_5]

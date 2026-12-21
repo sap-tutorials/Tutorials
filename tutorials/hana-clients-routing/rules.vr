@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] A synchronous replica is used to increase the availability and resilience of a database instance
+[ ] A synchronous replica can be used for read only queries which can help take load off of a source instance
+[ ] Queries can be directed to a replica by either directly connecting to it or by providing a HINT in the SQL statement
+[ ] The parameter and value for directly connecting to a replica is replicationRole=REPLICA
+[VALIDATE_7]

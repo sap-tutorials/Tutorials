@@ -1,0 +1,15 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP BTP Automation Pilot provides a visual tool for creating commands
+[ ] The SAP BTP Automation Pilot provides catalogs of pre-built commands
+[ ] One of the examples in this tutorial covers changing the backup setting retentionDays
+[ ] One of the examples in this tutorial covers performing an upgrade of an SAP HANA Cloud instance
+[ ] The catalog provided in this tutorial contains both Cloud Foundry and Service Manager based commands
+[VALIDATE_5]

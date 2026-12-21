@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is the name of the tool where you can configure apps, roles, groups, and catalogs?:
+
+###Match
+@stored-in-ims
+[ ] Site Directory
+[ ] Content Explorer
+[ ] Settings
+[ ] Content Manager
+[VALIDATE_5]

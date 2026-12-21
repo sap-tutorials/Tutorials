@@ -1,0 +1,15 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+In SAP Business Application Studio, you have the File Explorer and the SAP HANA Projects panel. One of the icons is a rocket. What purpose does this icon have?
+
+###Match
+@stored-in-ims
+[ ] Deploy the whole project
+[ ] Deploy an object or folder of a project
+[ ] Create a database connection
+[ ] Open the HDI container
+[ ] Bind your project to a database
+[VALIDATE_8]

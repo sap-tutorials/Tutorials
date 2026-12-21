@@ -1,0 +1,12 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Where do you insert your service key details?
+
+###Match
+@stored-in-ims
+[ ] Collection
+[ ] Environment
+[VALIDATE_5]

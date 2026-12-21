@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What output do you see?
+
+###Match
+@stored-in-ims
+[ ] Tutorial completed
+[ ] configmaps "tutorial-config-map" is forbidden
+[ ] You must be logged in to the server
+[ ] Congrats, you completed the tutorial successfully!
+[VALIDATE_5]

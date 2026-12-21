@@ -1,0 +1,15 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cloud, SAP HANA database provides built in alerts
+[ ] The SAP Automation Pilot provides an executor with a Python environment that includes the SAP HANA Client Python driver
+[ ] The SAP Automation Pilot provided command, named ExecuteScript, is used in this tutorial to send notifications to SAP Alert Notification Service
+[ ] The SAP Automation Pilot provided command, named SendAlertNotificationServiceEvent, is used in this tutorial to send notifications to SAP Alert Notification Service
+[ ] The SAP Alert Notification Service can be used to send email notifications
+[VALIDATE_7]

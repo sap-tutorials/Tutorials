@@ -1,0 +1,40 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How many backup files are created?
+
+###Match
+@stored-in-ims
+[ ] Zero
+[ ] One
+[ ] Two
+[ ] Three
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What do you click to start your first backup?
+
+###Match
+@stored-in-ims
+[ ] begin back up
+[ ] open backup wizard
+[ ] start backup wizard
+[ ] back up now
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+What is the code to use for creating a backup?
+
+###Match
+@stored-in-ims
+[VALIDATE_3]

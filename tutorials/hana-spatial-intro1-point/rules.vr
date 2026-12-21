@@ -1,0 +1,27 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is the industry standard for spatial data in SQL?
+
+###Match
+@stored-in-ims
+[ ] SQL 2018
+[ ] ST_SQL
+[ ] SQL/MM
+[VALIDATE_1]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the dimension value for a point returned by ST_Dimension() method?
+
+###Match
+@stored-in-ims
+[ ] 1
+[ ] 2
+[ ] 0
+[VALIDATE_4]

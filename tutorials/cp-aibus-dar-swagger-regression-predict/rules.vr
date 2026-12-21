@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+The regression model template ONLY supports:
+
+###Match
+@stored-in-ims
+[ ] single-label dataset schemas
+[ ] multi-label dataset schemas
+[ ] multi-class classification tasks
+[ ] generic multiclass prediction use cases
+[VALIDATE_2]

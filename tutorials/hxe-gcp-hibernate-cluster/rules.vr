@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Select the correct geospatial function that is used to compute the cluster shape:
+
+###Match
+@stored-in-ims
+[ ] ST_ClusterID
+[ ] ST_ConvexHullAggr
+[ ] ST_WithinDistance
+[ ] ST_Transform
+[VALIDATE_3]

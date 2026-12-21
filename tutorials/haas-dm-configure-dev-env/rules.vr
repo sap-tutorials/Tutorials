@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following extensions are you required to enable?
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Database Development Tools
+[ ] Workflow Editor
+[ ] SAP HANA Database Explorer
+[ ] SAP EIM Smart Data Integration Editors
+[ ] Vizpacker
+[VALIDATE_4]

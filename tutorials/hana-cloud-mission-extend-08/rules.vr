@@ -1,0 +1,15 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+What is needed to use the Cloud Connector?
+
+###Match
+@stored-in-ims
+[ ] A DP-Agent connection.
+[ ] An SAP HANA on-premise database.
+[ ] A production environment of SAP HANA Cloud, SAP HANA database.
+[ ] An already established remote source connection to an SAP HANA on-premise database.
+[ ] A production or trial environment of SAP HANA Cloud, SAP HANA database.
+[VALIDATE_6]

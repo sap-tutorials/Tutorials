@@ -1,0 +1,13 @@
+[VALIDATE_4]
+
+###Rule
+multiple-choice
+
+###Question
+This tutorial shows you how to create SAP BTP resources in a multi-environment subaccount.
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_4]

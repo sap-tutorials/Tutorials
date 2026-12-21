@@ -1,0 +1,10 @@
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Using Filter option you can choose POIs in the base map to show only fountains by selecting the Filter expression "______"= "fountain".
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

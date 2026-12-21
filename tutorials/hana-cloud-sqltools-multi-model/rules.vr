@@ -1,0 +1,14 @@
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which of the following are true?
+
+###Match
+@stored-in-ims
+[ ] One use case enabled by the vector engine is similarity searches
+[ ] A graph is made up of edges and vertexes
+[ ] A JSON Collection has a fixed schema
+[ ] ESRI Shapefile is a common format for spatial data
+[VALIDATE_10]

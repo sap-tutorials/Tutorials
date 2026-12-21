@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the aspects about the SAP HANA Cloud free tier service are correct?
+
+###Match
+@stored-in-ims
+[ ] You can upgrade your SAP HANA Cloud free tier instance to a paid version when running in an SAP BTP trial account.
+[ ] You can upgrade your SAP HANA Cloud free tier instance to a paid version when running in an SAP BTP productive account.
+[ ] SAP HANA Cloud free tier instances are stopped on a nightly basis.
+[ ] If you do not restart your SAP HANA Cloud free tier instance within 30 days, it will be deleted, however, you can easily provision a new instance.
+[ ] The configuration of an SAP HANA Cloud free tier instance of SAP HANA Cloud, SAP HANA database is 16 GB of memory, 1 vCPU, and 80 GB of storage.
+[VALIDATE_4]

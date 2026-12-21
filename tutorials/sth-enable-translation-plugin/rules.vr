@@ -1,0 +1,13 @@
+[VALIDATE_13]
+###Rule
+single-choice
+
+###Question
+Where do you enable the translation plugin?
+
+###Match
+@stored-in-ims
+[ ] Extension area
+[ ] Development area
+[ ] SAP BTP service catalog
+[VALIDATE_13]

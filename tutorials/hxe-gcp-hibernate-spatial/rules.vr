@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the main reason for using the spatial reference system with SRID 7131 instead of the one with SRID 4326?
+
+###Match
+@stored-in-ims
+[ ] It is defined only for a small area
+[ ] It uses meters as its unit of measure
+[ ] It is planar
+[ ] It is the HANA default SRS
+[VALIDATE_4]
+

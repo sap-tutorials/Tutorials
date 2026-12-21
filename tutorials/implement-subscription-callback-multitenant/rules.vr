@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+A dedicated URL for a tenant must be returned by the callback of subscription (PUT).
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_4]

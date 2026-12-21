@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What syntax should be used when handling events of a React component (in JSX)?
+
+###Match
+@stored-in-ims
+[ ] Passing a string as event handler and camelCase naming: onClick="handleHeaderClick()"
+[ ] Passing a function as event handler and lowercase naming: onclick={handleHeaderClick}
+[ ] Passing a function as event handler and camelCase naming: onClick={handleHeaderClick}
+[ ] Passing a string as event handler and lowercase naming: onclick="handleHeaderClick()"
+[VALIDATE_4]

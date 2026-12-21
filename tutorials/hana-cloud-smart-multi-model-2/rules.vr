@@ -1,0 +1,11 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Enter the spatial reference system corresponding to latitude and longitude values based on a round-earth model (id 4326).
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

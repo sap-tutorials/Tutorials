@@ -1,0 +1,13 @@
+[VALIDATE_5]
+
+###Rule
+single-choice
+
+###Question
+I have successfully accessed QR codes and shared with the mobile user.
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_5]

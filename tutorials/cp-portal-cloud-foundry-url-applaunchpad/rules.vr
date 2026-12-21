@@ -1,0 +1,17 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+You now set up an UI5 app and a URL app in the site. What was the one difference in how you set it up?
+
+###Match
+@stored-in-ims
+[ ] The URL app was given a subtitle
+[ ] The URL app was added to Everyone role
+[ ] The URL app we set it to open in a new tab
+[ ] The URL app's navigation included both a semantic object and an action
+[ ] The URL app's visualization included an icon
+[ ] The URL app was added to the Content Manager
+[VALIDATE_4]

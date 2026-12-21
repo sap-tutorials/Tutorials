@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following spatial types can not be used to define column tables in SAP HANA?
+
+###Match
+@stored-in-ims
+[ ] ST_Point
+[ ] ST_Polygon
+[ ] ST_Geometry
+[ ] ST_GeometryCollection
+[VALIDATE_5]

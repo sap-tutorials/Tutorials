@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which tier level has the highest average evaluation rate?
+
+###Match
+@stored-in-ims
+[ ] T2
+[ ] T4
+[ ] T5
+[VALIDATE_5]

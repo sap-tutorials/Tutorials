@@ -1,0 +1,15 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Terraform can be used to provision, update, or delete infrastructure resources
+[ ] Terraform provides a set of providers to work with different infrastructures
+[ ] The Terraform Provider for SAP BTP enables Terraform to work with the SAP Business Technology Platform
+[ ] This tutorial provisioned an SAP HANA Cloud database instance to Cloud Foundry
+[ ] This tutorial provisioned an SAP HANA Cloud database instance to a SAP Business Technology Platform subaccount
+[VALIDATE_7]

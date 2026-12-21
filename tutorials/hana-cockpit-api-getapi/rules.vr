@@ -1,0 +1,21 @@
+[VALIDATE_1]
+###Rule
+regex-begins-with
+
+###Question
+In the area below, copy the Python output of your cockpit resources, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+regex-begins-with
+
+###Question
+In the area below, copy the Python output of your cockpit groups, and then click Validate.
+
+###Match
+@stored-in-ims
+[VALIDATE_2]

@@ -1,0 +1,633 @@
+# .github/workflows/tutorial-pr.yml.template — installed into single-repo
+# public tutorial repositories (#1729).
+#
+# Replaces the legacy `<repo>-Contribution` dual-repo workflow with a single
+# PR-driven workflow on the public repo:
+#   1. Detects changed tutorial slug(s) under `tutorials/<slug>/`.
+#   2. If any `tutorials/<slug>/rules.vr` file contains a newly authored
+#      `[x]` choice marker, cleartext `###Match` answer, or `[CODECHECK_N]`
+#      `###ReferenceSolution`:
+#      - Stages the secret answer(s) in CAP HANA `StagedRulesVrAnswers`
+#        (`POST /content/publish-validation-rules`, `POST /content/validate-answer-specs`,
+#        and `POST /content/code-check-specs` with `stageOnly: true, stageIfMissing: true`)
+#        so live Production grading tables are NEVER modified until Squash & Merge (#3483).
+#      - ONLY if every stage call succeeded (never on 404/4xx/5xx), rewrites
+#        `[x]` -> `[ ]` + `@stored-in-ims`, `###Match` -> `@stored-in-ims`, and
+#        `###ReferenceSolution` -> `@stored-in-ims`, then commits the sanitized
+#        `rules.vr` back to the PR branch so cleartext answers never land on `main`.
+#   3. Dispatches `tutorial-qa-updated` to `sap-tutorials/tutorials-ims` with
+#      `source_repo` and `source_ref` so `/tutorials-qa/<slug>` builds straight
+#      from the PR branch.
+#   4. Posts/updates a sticky PR comment with the direct `/tutorials-qa/<slug>`
+#      preview link(s).
+#   5. When a same-repo PR is closed WITHOUT merging (`cleanup-staged-rules`),
+#      discards any pending `StagedRulesVrAnswers` rows for changed `rules.vr`
+#      slugs (`DELETE /content/staged-rules-vr/:slug`) so abandoned drafts do
+#      not linger (#3483).
+#   6. On fork PRs (`head.repo.full_name != github.repository`), runs a no-secret
+#      guard (`fork-rules-guard`) that fails the PR if any changed `rules.vr`
+#      contains cleartext `[x]`, `###Match`, or `###ReferenceSolution` answers
+#      so unstripped answers can never leak onto `main` (#3449).
+
+name: Tutorial PR (QA Preview & Quiz Answer Sync)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - 'tutorials/**'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pr-qa-and-rules:
+    # Only run on open/updated same-repo branches (forks do not have access to secrets)
+    if: ${{ github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Detect changed tutorial slug(s) and rules.vr files
+        id: detect
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=d "$BASE_SHA" "$HEAD_SHA" \
+            | awk -F/ '/^tutorials\//{print $2}' | sort -u)
+          count=$(echo "$changed" | grep -c . || true)
+          SLUG_CAP=20
+          slug=""
+          slugs=""
+          valid=1
+          for s in $changed; do
+            case "$s" in *[!a-z0-9-]* | -* ) valid=0 ;; esac
+          done
+          if [ "$valid" = "1" ] && [ "$count" -ge 1 ] && [ "$count" -le "$SLUG_CAP" ]; then
+            if [ "$count" = "1" ]; then
+              slug="$changed"
+            else
+              slugs=$(echo "$changed" | paste -sd, -)
+            fi
+          fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "all_slugs=$(echo "$changed" | paste -sd, -)" >> "$GITHUB_OUTPUT"
+
+      - name: Sync & strip cleartext rules.vr answers to HANA
+        id: sanitize
+        if: ${{ steps.detect.outputs.all_slugs != '' }}
+        env:
+          ALL_SLUGS: ${{ steps.detect.outputs.all_slugs }}
+          CAP_BASE_URL: ${{ secrets.CAP_BASE_URL }}
+          CONTENT_API_KEY: ${{ secrets.CONTENT_API_KEY }}
+        run: |
+          if [ -z "${CAP_BASE_URL:-}" ] || [ -z "${CONTENT_API_KEY:-}" ]; then
+            echo "CAP_BASE_URL or CONTENT_API_KEY unset — skipping HANA answer sync."
+            echo "modified=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node - <<'EOF'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const SENTINEL = '@stored-in-ims';
+          const STAGE_REV_STRIP_RE = /^#\s*@ims-stage:\s*[a-f0-9]{8,64}[ \t]*\r?\n?/gim;
+          const REGEX_TYPES = new Set(['regex', 'regex-begins-with']);
+          const slugs = (process.env.ALL_SLUGS || '').split(',').map(s => s.trim()).filter(Boolean);
+          const baseUrl = (process.env.CAP_BASE_URL || '').replace(/\/$/, '');
+          const apiKey = process.env.CONTENT_API_KEY || '';
+
+          function replaceMatch(rawBlock, newBody) {
+            return rawBlock.replace(/(###Match\s*\n)([\s\S]*?)(?=\n###|$)/, `$1${newBody}`);
+          }
+
+          function replaceReferenceSolution(rawBlock, newBody) {
+            return rawBlock.replace(
+              /(###ReferenceSolution[^\n]*\n)([\s\S]*?)(?=\n###|$)/,
+              (_, header, existingBody) => `${header}${newBody}${existingBody.endsWith('\n') ? '\n' : ''}`,
+            );
+          }
+
+          function extractSection(raw, name) {
+            const m = raw.match(new RegExp(`###${name}[^\\n]*\\n([\\s\\S]*?)(?=\\n###|$)`));
+            return m ? m[1].trim() : '';
+          }
+
+          function parseCodeCheckFiles(rawFiles) {
+            if (!rawFiles) return undefined;
+            const seen = new Set();
+            const out = [];
+            for (const line of rawFiles.split('\n')) {
+              const cleaned = line.replace(/^[-*]\s*/, '').trim();
+              if (!cleaned) continue;
+              let isOptional = false;
+              let pathPart = cleaned;
+              const optMatch = cleaned.match(/^(.*?)\s*\(\s*(optional|required)\s*\)\s*$/i);
+              if (optMatch) {
+                pathPart = optMatch[1].trim();
+                isOptional = optMatch[2].toLowerCase() === 'optional';
+              } else if (cleaned.endsWith('?')) {
+                pathPart = cleaned.slice(0, -1).trim();
+                isOptional = true;
+              }
+              const norm = pathPart.trim().replace(/\\/g, '/').replace(/^\.\//, '');
+              if (!norm || norm.startsWith('/') || norm.includes('..') || norm.includes('\0')) continue;
+              const lk = norm.toLowerCase();
+              if (seen.has(lk)) continue;
+              seen.add(lk);
+              out.push({ path: norm, required: !isOptional });
+              if (out.length >= 5) break;
+            }
+            return out.length > 0 ? out : undefined;
+          }
+
+          async function run() {
+            let modifiedFiles = 0;
+            for (const slug of slugs) {
+              const rulesPath = path.join('tutorials', slug, 'rules.vr');
+              if (!fs.existsSync(rulesPath)) continue;
+              const raw = fs.readFileSync(rulesPath, 'utf8').replace(/\r\n?/g, '\n');
+              const lines = raw.split('\n');
+              const outLines = [];
+              const validationRules = [];
+              const validateAnswerSpecs = [];
+              const codeCheckSpecs = [];
+              const ordByStep = new Map();
+              let curStep = null;
+              let curCcStep = null;
+              let block = [];
+              let hadCleartext = false;
+
+              const flushValidate = () => {
+                if (curStep === null) return;
+                const ord = ordByStep.get(curStep) || 0;
+                ordByStep.set(curStep, ord + 1);
+                const bRaw = block.join('\n');
+                const ruleM = bRaw.match(/###Rule\s*\n([\s\S]*?)(?=\n\s*###|$)/);
+                const qM = bRaw.match(/###Question\s*\n([\s\S]*?)(?=\n\s*###|$)/);
+                const mM = bRaw.match(/###Match\s*\n([\s\S]*?)(?=\n\s*###|$)/);
+                const gM = bRaw.match(/###Grading\s*\n([\s\S]*?)(?=\n\s*###|$)/);
+                if (!qM || !mM) {
+                  outLines.push(...block);
+                  curStep = null; block = [];
+                  return;
+                }
+                const qid = ord === 0 ? `validate-${curStep}` : `validate-${curStep}-${ord}`;
+                const ruleType = (ruleM?.[1] || '').trim().toLowerCase();
+                const questionText = qM[1].trim();
+                const matchContent = mM[1].trim();
+                const aiGrading = (gM?.[1] || '').trim().toLowerCase() === 'ai-judged' || REGEX_TYPES.has(ruleType);
+                const isMcq = ruleType === 'single-choice' || ruleType === 'multiple-choice';
+                const choiceMode = isMcq ? (ruleType === 'multiple-choice' ? 'multiple' : 'single') : null;
+
+                if (isMcq) {
+                  const opts = [];
+                  const correct = [];
+                  const sanLines = [SENTINEL];
+                  for (const l of matchContent.split('\n')) {
+                    const t = l.trim();
+                    if (!t || t === SENTINEL) continue;
+                    const cm = t.match(/^\[\s*x\s*\]\s*(.+)$/i);
+                    if (cm) { opts.push(cm[1].trim()); correct.push(cm[1].trim()); sanLines.push(`[ ] ${cm[1].trim()}`); continue; }
+                    const im = t.match(/^\[\s*\]\s*(.+)$/);
+                    if (im) { opts.push(im[1].trim()); sanLines.push(`[ ] ${im[1].trim()}`); }
+                  }
+                  if (correct.length > 0) hadCleartext = true;
+                  const ans = correct.length > 0 ? correct.join('\n') : SENTINEL;
+                  outLines.push(...replaceMatch(bRaw, sanLines.join('\n')).split('\n'));
+                  validationRules.push({ stepNumber: curStep, questionId: qid, questionText, ruleType, questionType: 'MCQ', choiceMode, options: JSON.stringify(opts), correctAnswer: aiGrading ? null : ans, aiGrading });
+                } else {
+                  const hasNew = matchContent.length > 0 && matchContent !== SENTINEL;
+                  if (hasNew) hadCleartext = true;
+                  const ans = hasNew ? matchContent : SENTINEL;
+                  outLines.push(...replaceMatch(bRaw, SENTINEL).split('\n'));
+                  validationRules.push({ stepNumber: curStep, questionId: qid, questionText, ruleType, questionType: 'TEXT', choiceMode: null, options: null, correctAnswer: aiGrading ? null : ans, aiGrading });
+                  if (aiGrading) validateAnswerSpecs.push({ stepNumber: curStep, questionId: qid, questionText, correctAnswer: ans, ruleType, aiGrading: true });
+                }
+                curStep = null; block = [];
+              };
+
+              const flushCodeCheck = () => {
+                if (curCcStep === null) return;
+                const bRaw = block.join('\n');
+                const goal = extractSection(bRaw, 'Goal');
+                if (!goal) {
+                  outLines.push(...block);
+                  curCcStep = null; block = [];
+                  return;
+                }
+                const language = extractSection(bRaw, 'Language') || null;
+                const hintsRaw = extractSection(bRaw, 'Hints');
+                const hints = hintsRaw
+                  ? hintsRaw.split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean)
+                  : null;
+                const files = parseCodeCheckFiles(extractSection(bRaw, 'Files')) || null;
+                const allowRaw = (extractSection(bRaw, 'AllowFileUpload') || extractSection(bRaw, 'FileUpload')).toLowerCase();
+                const allowFileUpload = Boolean((files && files.length > 0) || ['true', 'yes', '1', 'enabled'].includes(allowRaw));
+                const hasRefSec = /###ReferenceSolution[^\n]*\n/.test(bRaw);
+                const refContent = hasRefSec ? extractSection(bRaw, 'ReferenceSolution') : '';
+
+                if (hasRefSec && refContent) {
+                  const hasNewRef = refContent !== SENTINEL;
+                  if (hasNewRef) hadCleartext = true;
+                  outLines.push(...replaceReferenceSolution(bRaw, SENTINEL).split('\n'));
+                  codeCheckSpecs.push({
+                    slug: slug.toLowerCase(),
+                    stepNumber: curCcStep,
+                    goal,
+                    language,
+                    hints: hints && hints.length > 0 ? hints : null,
+                    allowFileUpload,
+                    files,
+                    referenceSolution: hasNewRef ? refContent : SENTINEL,
+                  });
+                } else {
+                  outLines.push(...block);
+                  codeCheckSpecs.push({
+                    slug: slug.toLowerCase(),
+                    stepNumber: curCcStep,
+                    goal,
+                    language,
+                    hints: hints && hints.length > 0 ? hints : null,
+                    allowFileUpload,
+                    files,
+                    referenceSolution: null,
+                  });
+                }
+                curCcStep = null; block = [];
+              };
+
+              for (const line of lines) {
+                const vm = line.match(/^\[VALIDATE_(\d+)\]\s*$/);
+                if (vm) {
+                  const n = parseInt(vm[1], 10);
+                  flushCodeCheck();
+                  if (curStep === null) { curStep = n; block = []; outLines.push(line); }
+                  else if (curStep === n && block.some(l => l.trim().startsWith('###'))) { flushValidate(); outLines.push(line); }
+                  else { flushValidate(); curStep = n; block = []; outLines.push(line); }
+                  continue;
+                }
+                const cm = line.match(/^\[CODECHECK_(\d+)\]\s*$/);
+                if (cm) {
+                  const n = parseInt(cm[1], 10);
+                  flushValidate();
+                  if (curCcStep === null) { curCcStep = n; block = []; outLines.push(line); }
+                  else if (curCcStep === n && block.some(l => l.trim().startsWith('###'))) { flushCodeCheck(); outLines.push(line); }
+                  else { flushCodeCheck(); curCcStep = n; block = []; outLines.push(line); }
+                  continue;
+                }
+                if (/^\[(VALIDATE_END_\d+|CODECHECK_END_\d+|AUTOAUTHOR_[^\]]+|GRADING_CONTEXT|ASSERT_\d+|CHALLENGE_[^\]]+)\]\s*$/.test(line)) {
+                  flushValidate(); flushCodeCheck(); outLines.push(line); continue;
+                }
+                if (curStep !== null || curCcStep !== null) block.push(line);
+                else outLines.push(line);
+              }
+              flushValidate();
+              flushCodeCheck();
+
+              const lcSlug = slug.toLowerCase();
+              const headers = { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+
+              async function postAndCheck(endpoint, payload, label) {
+                const r = await fetch(`${baseUrl}${endpoint}`, {
+                  method: 'POST',
+                  headers,
+                  body: JSON.stringify(payload),
+                });
+                const bodyText = await r.text().catch(() => '');
+                let parsed = {};
+                try { parsed = JSON.parse(bodyText); } catch {}
+                if (parsed.orderChanged) {
+                  console.warn(`::warning file=${rulesPath}::[VALIDATE_N] step numbers or question order changed for '${slug}': ${parsed.orderChangeSummary || 'verify all moved questions carry updated answers'}.`);
+                }
+                if (!r.ok) {
+                  const detail = parsed.detail || bodyText.slice(0, 300);
+                  console.error(`::error file=${rulesPath}::Failed ${label} for '${slug}' (HTTP ${r.status}): ${detail}${hadCleartext ? ' Cleartext answers were NOT stripped.' : ''}`);
+                  throw new Error(`${endpoint} HTTP ${r.status} for ${slug}`);
+                }
+                return parsed;
+              }
+
+              if (hadCleartext) {
+                const stageRev = crypto.randomBytes(8).toString('hex');
+                if (validationRules.length > 0) {
+                  await postAndCheck(
+                    '/content/publish-validation-rules',
+                    { slug: lcSlug, rules: validationRules, stageIfMissing: true, stageOnly: true, stageRev },
+                    'to stage validation rules',
+                  );
+                }
+                if (validateAnswerSpecs.length > 0) {
+                  await postAndCheck(
+                    '/content/validate-answer-specs',
+                    { slug: lcSlug, specs: validateAnswerSpecs, stageIfMissing: true, stageOnly: true, stageRev },
+                    'to stage AI answer specs',
+                  );
+                }
+                if (codeCheckSpecs.length > 0) {
+                  const cJson = await postAndCheck(
+                    '/content/code-check-specs',
+                    { specs: codeCheckSpecs, stageIfMissing: true, stageOnly: true, stageRev },
+                    'to stage CodeCheck reference solutions',
+                  );
+                  if (Array.isArray(cJson.skipped) && cJson.skipped.includes(lcSlug)) {
+                    console.error(`::error file=${rulesPath}::Server skipped CodeCheck specs for '${slug}' (tutorial not yet published and staging unsupported). Cleartext answers were NOT stripped.`);
+                    throw new Error(`code-check-specs skipped ${slug}`);
+                  }
+                }
+                const cleanOut = outLines.join('\n').replace(STAGE_REV_STRIP_RE, '');
+                fs.writeFileSync(rulesPath, `# @ims-stage: ${stageRev}\n${cleanOut}`, 'utf8');
+                modifiedFiles++;
+                console.log(`Staged (rev=${stageRev}) & stripped cleartext answers for ${slug}`);
+              } else if (validationRules.length > 0 || validateAnswerSpecs.length > 0) {
+                // [#3422] Sentinel-only PR edit: run dryRun fingerprint & step-order verification
+                // so renumbered steps, reordered questions, or reworded questions/options that
+                // forgot to re-supply `[x]` / `###Match` fail the PR check before merge.
+                if (validationRules.length > 0) {
+                  await postAndCheck(
+                    '/content/publish-validation-rules',
+                    { slug: lcSlug, rules: validationRules, stageIfMissing: true, stageOnly: true, dryRun: true },
+                    'validation-rule fingerprint/order check',
+                  );
+                }
+                if (validateAnswerSpecs.length > 0) {
+                  await postAndCheck(
+                    '/content/validate-answer-specs',
+                    { slug: lcSlug, specs: validateAnswerSpecs, stageIfMissing: true, stageOnly: true, dryRun: true },
+                    'AI-spec fingerprint/order check',
+                  );
+                }
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `modified=${modifiedFiles}\n`);
+          }
+          run().catch(e => { console.error(e); process.exit(1); });
+          EOF
+
+      - name: Commit sanitized rules.vr back to PR branch
+        if: ${{ steps.sanitize.outputs.modified != '' && steps.sanitize.outputs.modified != '0' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'tutorials/*/rules.vr'
+          git commit -m "chore(rules): sync quiz answers to HANA and strip cleartext (#1729)"
+          git push origin HEAD:${{ github.event.pull_request.head.ref }}
+
+      - name: Mint GitHub App token (when configured)
+        id: app-token
+        if: ${{ vars.USE_GITHUB_APP == 'true' }}
+        continue-on-error: true
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.TUTORIALS_APP_ID || vars.TUTORIALS_DISPATCH_APP_ID || '3443326' }}
+          private-key: ${{ secrets.TUTORIALS_APP_PRIVATE_KEY || secrets.TUTORIALS_DISPATCH_APP_PRIVATE_KEY }}
+          owner: sap-tutorials
+          repositories: tutorials-ims
+
+      - name: Trigger QA Preview Build
+        if: ${{ steps.detect.outputs.slug != '' || steps.detect.outputs.slugs != '' }}
+        env:
+          DISPATCH_TOKEN: ${{ steps.app-token.outputs.token || secrets.TUTORIALS_POC_DISPATCH_TOKEN || secrets.TUTORIALS_DISPATCH_TOKEN }}
+          REPO_NAME: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SLUG: ${{ steps.detect.outputs.slug }}
+          SLUGS: ${{ steps.detect.outputs.slugs }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_ACTOR: ${{ github.actor }}
+        run: |
+          HEAD_CURRENT=$(git rev-parse HEAD)
+          jq -n \
+            --arg repo "$REPO_NAME" \
+            --arg sha "$HEAD_CURRENT" \
+            --arg slug "$SLUG" \
+            --arg slugs "$SLUGS" \
+            --arg pr_number "$PR_NUMBER" \
+            --arg pr_url "$PR_URL" \
+            --arg actor "$PR_ACTOR" \
+            '{
+              event_type: "tutorial-qa-updated",
+              client_payload: {
+                repo: $repo,
+                source_repo: $repo,
+                sha: $sha,
+                source_ref: $sha,
+                slug: $slug,
+                slugs: $slugs,
+                pr_number: $pr_number,
+                pr_url: $pr_url,
+                actor: $actor
+              }
+            }' > payload.json
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            https://api.github.com/repos/sap-tutorials/tutorials-ims/dispatches \
+            -d @payload.json
+
+      - name: Post QA Preview link on PR
+        if: ${{ steps.detect.outputs.all_slugs != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          ALL_SLUGS: ${{ steps.detect.outputs.all_slugs }}
+        run: |
+          links=""
+          IFS=',' read -ra ARR <<< "$ALL_SLUGS"
+          for s in "${ARR[@]}"; do
+            [ -z "$s" ] && continue
+            links="${links}- **${s}**: https://developers.sap.com/tutorials-qa/${s}\n"
+          done
+          body=$(printf "<!-- tutorial-qa-preview -->\n### 🔍 QA Preview Triggered\nYour tutorial changes are building for QA preview (~90 seconds):\n%b\nTrack live build progress in the [Content Publish Monitor](https://developers.sap.com/admin-ui/#publishMonitor) (or inside SAGE).\n\nOnce verified on QA, click **Squash and Merge** to publish to Production." "$links")
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --jq '.[] | select(.body | contains("<!-- tutorial-qa-preview -->")) | .id' | head -n1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -f body="$body" >/dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -f body="$body" >/dev/null
+          fi
+
+  cleanup-staged-rules:
+    name: Discard Staged rules.vr Answers (Unmerged PR)
+    # [#3483] When a same-repo PR is closed without merging, clear any staged
+    # quiz answers in HANA so abandoned drafts do not linger.
+    if: ${{ github.event.action == 'closed' && github.event.pull_request.merged == false && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Discard staged rules.vr answers for closed PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CAP_BASE_URL: ${{ secrets.CAP_BASE_URL || vars.CAP_BASE_URL || 'https://tutorial-system-prod-tutorials-srv.cfapps.eu10-005.hana.ondemand.com' }}
+          CONTENT_API_KEY: ${{ secrets.CONTENT_API_KEY }}
+        run: |
+          if [ -z "$CONTENT_API_KEY" ]; then
+            echo "::notice::CONTENT_API_KEY secret not configured; skipping staged rules.vr cleanup."
+            exit 0
+          fi
+          slugs=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" \
+            | awk -F/ '/^tutorials\/[^/]+\/rules\.vr$/{print $2}' | sort -u)
+          for s in $slugs; do
+            case "$s" in *[!a-z0-9-]* | -* | "" ) continue ;; esac
+            echo "Discarding staged rules.vr answers for unmerged PR slug: $s"
+            curl -fsS -X DELETE \
+              -H "Authorization: Bearer ${CONTENT_API_KEY}" \
+              "${CAP_BASE_URL%/}/content/staged-rules-vr/${s}"
+          done
+
+  fork-rules-guard:
+    name: Fork PR Guard (Block Cleartext rules.vr)
+    # Runs without secrets on fork PRs so cleartext quiz/code-check answers
+    # are flagged and fail the PR check when `pr-qa-and-rules` is skipped (#3449).
+    if: ${{ github.event.action != 'closed' && github.event.pull_request.head.repo != null && github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check fork PR for cleartext rules.vr answers
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          CHANGED_RULES_FILES=$(git diff --name-only --diff-filter=d "$BASE_SHA...$HEAD_SHA" \
+            | grep -E '^tutorials/[^/]+/rules\.vr$' || true)
+          export CHANGED_RULES_FILES
+          node - <<'FORK_GUARD_EOF'
+          const fs = require('node:fs');
+
+          const SENTINEL = '@stored-in-ims';
+          const targetRepo = process.env.TARGET_REPO || 'this repository';
+          const files = (process.env.CHANGED_RULES_FILES || '')
+            .split(/\r?\n/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          console.log(
+            `::notice title=Fork pull request::QA preview and automatic rules.vr answer sync only run on same-repo branches. ` +
+            `Authors with write access should use a branch or Git worktree in ${targetRepo} instead of a fork. ` +
+            `External contributors can submit Markdown-only fork PRs without modifying quiz answers.`
+          );
+
+          function stripInlineHeaderValue(rawHeaderRest) {
+            return (rawHeaderRest || '').replace(/^[:\s]+/, '').trim();
+          }
+
+          let failed = false;
+
+          for (const rulesPath of files) {
+            if (!fs.existsSync(rulesPath)) continue;
+            const raw = fs.readFileSync(rulesPath, 'utf8').replace(/\r\n?/g, '\n');
+            const lines = raw.split('\n');
+            const violations = [];
+            let curStep = null;
+            let curCcStep = null;
+            let block = [];
+
+            const flushValidate = () => {
+              if (curStep === null) return;
+              const bRaw = block.join('\n');
+              const ruleM = bRaw.match(/###Rule\s*\n([\s\S]*?)(?=\n\s*###|$)/);
+              const mM = bRaw.match(/###Match([^\n]*)(?:\n([\s\S]*?))?(?=\n\s*###|$)/);
+              if (mM) {
+                const ruleType = (ruleM?.[1] || '').trim().toLowerCase();
+                const inlineMatch = stripInlineHeaderValue(mM[1]);
+                const matchContent = (mM[2] || '').trim();
+                const isMcq = ruleType === 'single-choice' || ruleType === 'multiple-choice';
+                if (inlineMatch && inlineMatch !== SENTINEL) {
+                  violations.push(`cleartext inline ###Match answer in [VALIDATE_${curStep}]`);
+                }
+                if (isMcq) {
+                  const hasChecked = matchContent
+                    .split('\n')
+                    .some(l => /^\[\s*x\s*\]\s*.+$/i.test(l.trim()));
+                  if (hasChecked) {
+                    violations.push(`cleartext [x] choice answer in [VALIDATE_${curStep}]`);
+                  }
+                } else if (matchContent.length > 0 && matchContent !== SENTINEL) {
+                  violations.push(`cleartext ###Match answer in [VALIDATE_${curStep}]`);
+                }
+              }
+              curStep = null;
+              block = [];
+            };
+
+            const flushCodeCheck = () => {
+              if (curCcStep === null) return;
+              const bRaw = block.join('\n');
+              const refM = bRaw.match(/###ReferenceSolution([^\n]*)(?:\n([\s\S]*?))?(?=\n\s*###|$)/);
+              if (refM) {
+                const inlineRef = stripInlineHeaderValue(refM[1]);
+                const refContent = (refM[2] || '').trim();
+                if (inlineRef && inlineRef !== SENTINEL) {
+                  violations.push(`cleartext inline ###ReferenceSolution in [CODECHECK_${curCcStep}]`);
+                }
+                if (refContent && refContent !== SENTINEL) {
+                  violations.push(`cleartext ###ReferenceSolution in [CODECHECK_${curCcStep}]`);
+                }
+              }
+              curCcStep = null;
+              block = [];
+            };
+
+            for (const line of lines) {
+              const vm = line.match(/^\[VALIDATE_(\d+)\]\s*$/);
+              if (vm) {
+                const n = parseInt(vm[1], 10);
+                flushCodeCheck();
+                if (curStep === null) { curStep = n; block = []; }
+                else if (curStep === n && block.some(l => l.trim().startsWith('###'))) { flushValidate(); }
+                else { flushValidate(); curStep = n; block = []; }
+                continue;
+              }
+              const cm = line.match(/^\[CODECHECK_(\d+)\]\s*$/);
+              if (cm) {
+                const n = parseInt(cm[1], 10);
+                flushValidate();
+                if (curCcStep === null) { curCcStep = n; block = []; }
+                else if (curCcStep === n && block.some(l => l.trim().startsWith('###'))) { flushCodeCheck(); }
+                else { flushCodeCheck(); curCcStep = n; block = []; }
+                continue;
+              }
+              if (/^\[(VALIDATE_END_\d+|CODECHECK_END_\d+|AUTOAUTHOR_[^\]]+|GRADING_CONTEXT|ASSERT_\d+|CHALLENGE_[^\]]+)\]\s*$/.test(line)) {
+                flushValidate();
+                flushCodeCheck();
+                continue;
+              }
+              if (curStep !== null || curCcStep !== null) block.push(line);
+            }
+            flushValidate();
+            flushCodeCheck();
+
+            if (violations.length > 0) {
+              failed = true;
+              console.error(
+                `::error file=${rulesPath}::Cleartext quiz/code-check answer(s) detected on a fork PR (${violations.join('; ')}). ` +
+                `Fork PRs cannot sync answers to HANA or strip cleartext before merge, so merging would leak answers onto main. ` +
+                `Authors with write access: push a branch (or use a Git worktree) in ${targetRepo} instead of a fork. ` +
+                `External contributors: leave rules.vr answers as ${SENTINEL} / [ ] and submit Markdown-only changes.`
+              );
+            }
+          }
+
+          if (failed) process.exit(1);
+          FORK_GUARD_EOF

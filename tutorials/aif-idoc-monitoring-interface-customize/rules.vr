@@ -1,0 +1,15 @@
+
+[VALIDATE_19]
+###Rule
+multiple-choice
+
+###Question
+Where can you define a a table lookup?
+
+###Match
+@stored-in-ims
+[ ] Define Interfaces
+[ ] Specify Interface Engines
+[ ] Define Structure Mappings
+[ ] Interface Monitor
+[VALIDATE_19]

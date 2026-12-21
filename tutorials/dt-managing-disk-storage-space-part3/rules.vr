@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+You can drop Dbspace files from:
+
+###Match
+@stored-in-ims
+[ ] SAP HANA Cockpit only
+[ ] SAP HANA Cockpit and HANA Studio
+[ ] HANA Studio only
+[VALIDATE_1]

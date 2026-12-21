@@ -1,0 +1,11 @@
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+You want to draw a circle around the center point of the line created between two POIs. What is the required function that takes the radius as an input?
+
+###Match
+@stored-in-ims
+[VALIDATE_3]

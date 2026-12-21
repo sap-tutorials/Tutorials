@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+At the very beginning of this tutorial, in step 1, you were logged in as which user?
+
+###Match
+@stored-in-ims
+[ ] The TPCH user.
+[ ] The SYSTEM user.
+[VALIDATE_3]

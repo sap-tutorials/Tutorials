@@ -1,0 +1,25 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Would it be possible to switch between more than two charts by adding some more code?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+If a prop of a component changes, will the component be updated?
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_4]

@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Where can you create a tenant database?
+
+###Match
+@stored-in-ims
+[ ] An SQL command line
+[ ] A Java command line
+[ ] A Python command line
+[ ] SAP HANA Cockpit
+[VALIDATE_2]

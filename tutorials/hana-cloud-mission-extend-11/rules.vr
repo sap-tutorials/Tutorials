@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What SAP HANA Cloud tool can be used to virtualize data from Google BigQuery to SAP HANA Cloud, SAP HANA database?
+
+###Match
+@stored-in-ims
+[ ] SAP BTP cockpit
+[ ] SAP HANA cockpit
+[ ] SAP HANA Database Explorer
+[ ] SAP HANA Cloud Central
+[VALIDATE_5]

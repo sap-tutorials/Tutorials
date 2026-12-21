@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+How do you view the contents of a table?
+
+###Match
+@stored-in-ims
+[ ] Double-click it.
+[ ] Right-click it and select Open Definition.
+[ ] Right-click it and select Open Content.
+[ ] Right-click it and select Data Preview.
+[VALIDATE_2]

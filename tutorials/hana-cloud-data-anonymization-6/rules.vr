@@ -1,0 +1,13 @@
+
+[VALIDATE_7]
+###Rule
+exact-match
+
+###Question
+Fill in the blank in the code given below to access the anonymization reports directly in the SAP HANA Database Explorer: <div>&nbsp;</div>
+ ________________________('[action]', '[parameters]', '[schema_name]', '[view_name]')
+
+
+###Match
+@stored-in-ims
+[VALIDATE_7]

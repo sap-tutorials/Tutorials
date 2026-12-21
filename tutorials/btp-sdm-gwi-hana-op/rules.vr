@@ -1,0 +1,11 @@
+
+[VALIDATE_2]
+###Rule
+regex-begins-with
+
+###Question
+Copy Location URL that you can find in the downloaded SAML Metadata from SAP BTP Cockpit and paste it into the text box.
+
+###Match
+@stored-in-ims
+[VALIDATE_2]

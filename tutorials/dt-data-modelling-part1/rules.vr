@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which definition is correct?
+
+###Match
+@stored-in-ims
+[ ] Analytic views define relationships between attributes and measures, and also perform aggregations on measures.
+[ ] Calculation views are created using attributes as dimensions.
+[ ] Attribute views can be a combination of analytical views, calculation views, and tables.
+[VALIDATE_2]

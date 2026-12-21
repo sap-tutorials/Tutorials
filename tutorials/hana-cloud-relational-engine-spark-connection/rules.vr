@@ -1,0 +1,14 @@
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of the following is the JDBC Driver for Relational Engine?
+
+###Match
+@stored-in-ims
+[ ] com.syabase.re.jdbc.Driver
+[ ] sap.jdbc4.sqlanywhere.IDriver
+[ ] com.sap.db.jdbc.Driver
+[VALIDATE_3]

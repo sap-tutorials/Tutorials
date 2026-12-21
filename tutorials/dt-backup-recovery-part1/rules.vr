@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which section of global.ini do you need to check?
+
+###Match
+@stored-in-ims
+[ ] backup
+[ ] persistence
+[ ] connection
+[VALIDATE_2]

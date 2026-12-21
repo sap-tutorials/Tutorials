@@ -1,0 +1,41 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+UI annotations are usually stored within the...
+
+###Match
+@stored-in-ims
+[ ] projection view
+[ ] metadata extensions file
+[ ] behavior definitions file
+[VALIDATE_1]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Projection views contain the fields that can be shown on the UI. How can content be accessed from an entity that is defined externally?
+
+###Match
+@stored-in-ims
+[ ] By using an association
+[ ] By defining a back-end request within the projection view
+[ ] This is not possible. All fields used on the UI have to be defined within the projection view.
+[VALIDATE_4]
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+What is the consequence if an additional field is defined within the CDS view of a draft-enabled application?
+
+###Match
+@stored-in-ims
+[ ] All existing drafts become invalid and will be deleted.
+[ ] The OData service has to be unpublished and then again published using the Service Binding within the ABAP Development Tools.
+[ ] The related draft table has to be recreated using the quick-fix option in the behavior definitions file.
+[VALIDATE_7]

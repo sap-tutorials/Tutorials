@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA client provides a .NET driver to enable .NET applications to query SAP HANA databases
+[ ] Microsoft Visual Studio Code can be used to debug a .NET app
+[ ] The SAP HANA client interface for .NET supports Microsoft Windows, Linux and macOS
+[VALIDATE_4]

@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+By which http-status can you tell that the deletion operation was successful?
+
+###Match
+@stored-in-ims
+[ ] 500 Internal Server Error
+[ ] 204 No Content
+[ ] 401 Not Authorized
+[ ] 404 Not Found
+[VALIDATE_7]

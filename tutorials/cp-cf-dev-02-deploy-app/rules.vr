@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which of these can be determined or specified in the manifest.yaml file?
+
+###Match
+@stored-in-ims
+[ ] Number of app instances
+[ ] Disk space limit
+[ ] Memory limit
+[ ] Maximum number of users
+[VALIDATE_3]

@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+True or false: the secondary system must have the same SAP system ID, <SID> and instance number as the primary system?
+
+###Match
+
+@stored-in-ims
+[ ] False
+[ ] True
+[VALIDATE_2]

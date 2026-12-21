@@ -1,0 +1,16 @@
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What is a multi-layered federation?
+
+###Match
+@stored-in-ims
+[ ] An instance connected to a second instance.
+[ ] A virtual table pointing to a local table.
+[ ] A virtual table that is pointing to a virtual table in a remote source, which points to a source table.
+[ ] A PSE.
+[ ] A managed data lake instance connected to a second data lake.
+[VALIDATE_5]

@@ -1,0 +1,15 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+What schema is the sample data you imported located in?
+
+###Match
+@stored-in-ims
+[ ] BESTRUNTRAVEL
+[ ] SFLIGHT
+[ ] SYS
+[ ] DBADMIN
+[ ] SYSRDL#CG
+[VALIDATE_4]

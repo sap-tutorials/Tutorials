@@ -1,0 +1,43 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which one of these vocabulary aliases is one that represents a vocabulary which is from SAP?
+
+###Match
+@stored-in-ims
+[ ] Capabilities
+[ ] Common
+[ ] Core
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+In the XML representation of the "Capabilities" vocabulary, there are also references to vocabularies. Which ones?
+
+###Match
+@stored-in-ims
+[ ] com.sap.vocabularies.UI.v1
+[ ] Org.OData.Aggregation.V1
+[ ] Org.OData.Authorization.V1
+[ ] Org.OData.Core.V1
+[ ] Org.OData.Validation.V1
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+What is the (short name of the) namespace that qualifies the XML elements such as <Collection>, <Record> and <PropertyValue> in the examples here?
+
+###Match
+@stored-in-ims
+[ ] edm
+[ ] edmx
+[ ] Main
+[VALIDATE_3]

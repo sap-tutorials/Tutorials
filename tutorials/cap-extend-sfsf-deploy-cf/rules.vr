@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What's the command line to build the CAP service?
+
+###Match
+@stored-in-ims
+[ ] cds add mta
+[ ] cds compile db/ --to sql
+[ ] cds build --production
+[ ] cds deploy --to hana
+[VALIDATE_5]

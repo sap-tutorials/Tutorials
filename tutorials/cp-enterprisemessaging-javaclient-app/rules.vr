@@ -1,0 +1,29 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Which files do you have to create for your java client application?
+
+###Match
+@stored-in-ims
+[ ] manifest.yml
+[ ] test data file
+[ ] package.json
+[ ] application file
+[VALIDATE_2]
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+What communication options does Event Mesh offer to connect applications, services and systems?
+
+###Match
+@stored-in-ims
+[ ] Messages
+[ ] RFC Calls
+[ ] Events
+[ ] API Calls
+[VALIDATE_6]

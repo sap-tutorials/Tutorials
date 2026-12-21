@@ -1,0 +1,38 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which kind of promotional rule is covered in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Simple promotion
+[ ] Mix-and-match promotion
+[ ] A promotion with a transactional discount on the shopping cart value
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+Copy and paste the code line that indicates for which store (also called business unit ID (BU_ID)) the transactional promotion is valid:
+
+###Match
+@stored-in-ims
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What is the effective sales price for the whole transaction if the customer has added two coffee machines to the shopping cart?
+
+###Match
+@stored-in-ims
+[ ] 0 Euro
+[ ] 750 Euro
+[ ] 1000 Euro
+[VALIDATE_5]

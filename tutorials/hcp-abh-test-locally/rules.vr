@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+If you were to specify application/xml in the Content-Type header of the request, asking for an XML representation of the entity set resource, you'd get XML returned. In that XML, after the initial XML declaration (<?xml version="1.0" encoding="utf-8"?>) there's the root element. What is the name of that element?
+
+###Match
+@stored-in-ims
+[ ] entities
+[ ] entityset
+[ ] feed
+[ ] data
+[VALIDATE_5]

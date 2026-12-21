@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What are virtual environments in Python used for?
+
+###Match
+@stored-in-ims
+[ ] To use more computing power when training machine learning models.
+[ ] To install Python packages isolated into a single directory without influencing other projects.
+[VALIDATE_4]

@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true about accessing instances in SAP HANA Cloud Central?
+
+###Match
+@stored-in-ims
+[ ] A SQL console can be opened directly from the Database Objects app
+[ ] Structured files stored in a data lake Files instance can be queried using SQL on Files
+[ ] A data lake Files instance is available in the SAP HANA Cloud free tier service plan
+[ ] The SQL endpoint is needed when connecting external clients such as JDBC or ODBC
+[VALIDATE_5]

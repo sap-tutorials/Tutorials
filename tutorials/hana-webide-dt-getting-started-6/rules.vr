@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Why do we use the UNION ALL clause in our example view?:
+
+###Match
+@stored-in-ims
+[ ] It is faster
+[ ] The UNION ALL clause returns unique records
+[ ] Both tables are managed by us, so the UNION ALL clause will end up returning unique records
+[ ] SQL Script only supports UNION ALL
+[VALIDATE_2]

@@ -1,0 +1,12 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which menu path did you select in this step?
+
+###Match
+@stored-in-ims
+[ ] Visualize Plan > Prepare
+[ ] Visualize Plan > Execute
+[VALIDATE_3]

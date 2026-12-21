@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Choose the correct status your deployment must have for the model to be able to predict financial objects.
+
+###Match
+@stored-in-ims
+[ ] PENDING
+[ ] SUCCEEDED
+[ ] FAILED
+[ ] STOPPED
+[VALIDATE_5]

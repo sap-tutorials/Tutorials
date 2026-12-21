@@ -1,0 +1,15 @@
+
+[VALIDATE_12]
+###Rule
+multiple-choice
+
+###Question
+Which section is not part of the IDoc Structure Generator?
+
+###Match
+@stored-in-ims
+[ ] Structure Details
+[ ] Namespace Generation
+[ ] Interface Definition
+[ ] General Details
+[VALIDATE_12]

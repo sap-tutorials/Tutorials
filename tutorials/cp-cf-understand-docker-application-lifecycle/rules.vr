@@ -1,0 +1,29 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Cloud foundry requires access to the repository where your Docker image is stored?
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which command is used to upload your image to Dockerhub?
+
+###Match
+@stored-in-ims
+[ ] cf push
+[ ] docker push
+[ ] cf docker push
+[ ] docker cf push
+[ ] docker build
+[ ] cf build
+[VALIDATE_2]

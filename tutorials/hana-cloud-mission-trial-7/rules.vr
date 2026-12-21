@@ -1,0 +1,11 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Which travel agency has the second most bookings?
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

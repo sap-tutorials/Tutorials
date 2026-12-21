@@ -1,0 +1,13 @@
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Why do you need a unique identifier?
+
+###Match
+@stored-in-ims
+[ ] It's not needed
+[ ] The training SAP BTP subaccount is shared and it's needed to identify your entities.
+[VALIDATE_1]

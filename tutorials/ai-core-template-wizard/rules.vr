@@ -1,0 +1,11 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How does template generator Helps Us ?
+
+###Match
+@stored-in-ims
+[ ] Creates sample Templates for AI core.
+[ ] helps us Connect to AI core.

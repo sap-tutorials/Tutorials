@@ -1,0 +1,52 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What do you get with your SAP BTP trial account?
+
+###Match
+@stored-in-ims
+[ ] A global account with a trial subaccount containing an organization and a space, with the possibility to create more subaccounts & spaces.
+[ ] A global account with a trial subaccount containing an organization and a space, without the possibility to create more subaccounts & spaces.
+[ ] A global account with a trial subaccount where you have to create an organization and spaces yourself.
+[VALIDATE_4]
+
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+Enter the name of the space which was automatically created in your Cloud Foundry trial account:
+
+###Match
+@stored-in-ims
+[VALIDATE_3]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+Where do you create service instances in the Cloud Foundry environment?
+
+###Match
+@stored-in-ims
+[ ] At subaccount level
+[ ] At organization level
+[ ] At global account level
+[ ] At space level
+[VALIDATE_6]
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Enter the first item in the left hand-side navigation of your trial Cloud Foundry global account:
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

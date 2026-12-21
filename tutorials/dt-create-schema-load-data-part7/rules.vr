@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+The name of the view is 
+
+###Match
+@stored-in-ims
+[ ] "TPCH"."ORDERS_VIEW"
+[ ] "TPCH"."ORDERS_ALL"
+[ ] "TPCH"."ORDERS_ALL_VIEW"
+[VALIDATE_2]

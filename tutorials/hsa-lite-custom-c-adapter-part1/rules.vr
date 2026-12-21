@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What is the purpose of the Makefile?
+
+###Match
+@stored-in-ims
+[ ] To install HANA Streaming Analytics on Raspberry Pi
+[ ] To define configuration parameters
+[ ] To build our code using paths to all required dependencies
+[ ] To download C/C++ standard libraries on Raspberry Pi
+[VALIDATE_2]

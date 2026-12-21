@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Under Dynamic Tiering Links, which link do you select?
+
+###Match
+@stored-in-ims
+[ ] Configure Dynamic Tiering
+[ ] Manage Dynamic Tiering Dbspaces
+[ ] None of the above
+[VALIDATE_1]

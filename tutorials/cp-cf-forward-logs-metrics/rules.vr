@@ -1,0 +1,29 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following is recommended for collecting logs and metrics?
+
+###Match
+@stored-in-ims
+[ ] Firehose nozzle
+[ ] Drains
+[ ] Log Cache
+[ ] cf logs
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What does the sap Application Logging service use to get application logs and metrics?
+
+###Match
+@stored-in-ims
+[ ] A Drain
+[ ] The Log Cache
+[ ] A Firehose nozzle
+[ ] Cf logs
+[VALIDATE_5]

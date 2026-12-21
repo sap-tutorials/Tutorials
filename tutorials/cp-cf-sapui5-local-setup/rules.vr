@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which commands are supported by the Multi-target Application Archive Builder?
+
+###Match
+@stored-in-ims
+[ ] init
+[ ] assemble
+[ ] build
+[ ] deploy
+[VALIDATE_4]

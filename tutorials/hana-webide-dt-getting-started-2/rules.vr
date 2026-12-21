@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What does the `esserver` service represent:
+
+###Match
+@stored-in-ims
+[ ] Enhanced Streaming
+[ ] Dynamic Tiering
+[ ] Streaming Analytics
+[ ] Extended Application Services Advanced
+[VALIDATE_2]

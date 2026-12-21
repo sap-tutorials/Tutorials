@@ -1,0 +1,16 @@
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of these statements are true about remote table replication in SAP HANA Cloud, SAP HANA database?
+
+###Match
+@stored-in-ims
+[ ] You can only use it when a connection with the DP Agent is established.
+[ ] It can be used to replicate data between multiple instances of SAP HANA Cloud, SAP HANA database.
+[ ] Using remote table replication, data definitions cannot be changed in the source table as querying the remote table would result in an error.
+[ ] Remote table replication is used through a virtual table with a remote subscription.
+[ ] Refreshing a remote subscription will replicate changes in data definitions to the remote table.
+[VALIDATE_6]

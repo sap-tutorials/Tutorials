@@ -1,0 +1,15 @@
+
+[VALIDATE_9]
+###Rule
+multiple-choice
+
+###Question
+Which of the following is NOT true about SAP HANA, data lake in free tier/trial accounts? (Multiple answers may be correct)
+
+###Match
+@stored-in-ims
+[ ] You can provision a data lake instance as a managed data lake or as a standalone data lake.
+[ ] The Data Lake Files component of data lake is available.
+[ ] A data lake instance in free tier or trial accounts includes 4 vCPUs for computation and 256 GB for storage.
+[ ] The size of the data lake is configurable.
+[VALIDATE_9]    

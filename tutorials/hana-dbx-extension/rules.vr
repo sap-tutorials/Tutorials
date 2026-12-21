@@ -1,0 +1,14 @@
+[VALIDATE_8]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] No authentication to BTP or Cloud Foundry is required to use the SAP HANA database explorer for Visual Studio Code extension.
+[ ] You can debug SQLScript, see graph views, and view diagnostic files within the Catalog Browser with the SAP HANA database explorer for Visual Studio Code extension.
+[ ] Connections to SAP HANA Cloud database, SAP HANA database and SAP HANA User store can be made with the extension.
+[ ] Visual Studio Code allows you to customize and organize your workspace by changing appearance preferences, splitting editors and changing the layout.
+[VALIDATE_8]

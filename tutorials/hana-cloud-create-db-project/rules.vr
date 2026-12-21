@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+What is the average satisfaction index given by employees for this company?
+
+###Match
+@stored-in-ims
+[ ] 4.9
+[ ] 3.4
+[ ] 4.1
+[ ] 2.6
+[VALIDATE_6]

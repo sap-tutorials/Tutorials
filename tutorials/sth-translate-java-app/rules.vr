@@ -1,0 +1,14 @@
+[VALIDATE_15]
+###Rule
+multiple-choice
+
+###Question
+Which project types are available to create a translation project in SAP Translation Hub?
+
+###Match
+@stored-in-ims
+[ ] Git Project
+[ ] ABAP Project
+[ ] File Upload
+[ ] Speech to text Project
+[VALIDATE_15]

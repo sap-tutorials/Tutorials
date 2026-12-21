@@ -1,0 +1,45 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Where in the Page Editor can you click + to define filter fields?
+
+###Match
+@stored-in-ims
+[ ] Header
+[ ] Filter Bar
+[ ] Filter Fields
+[ ] Table
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which property can be used to create or enhance a value help for a filter field?
+
+###Match
+@stored-in-ims
+[ ] Label
+[ ] Text
+[ ] Text Arrangement
+[ ] Display Type
+[VALIDATE_2]
+
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which table property lets you configure the application to load data automatically when started?
+
+###Match
+@stored-in-ims
+[ ] Presentation Variant: Annotation
+[ ] Selection Vartiant: Annotation
+[ ] Condensed Table Layout
+[ ] Initial Load
+[VALIDATE_3]

@@ -1,0 +1,41 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How can you add an additional field to the field group in SAP Fiori Tools - Page Editor?
+
+###Match
+@stored-in-ims
+[ ] Click + in the "Sections node", choose field to add and press "Add".
+[ ] Click + in the "Form" node, select "Basic Fields", choose field to add and press "OK".
+[ ] Click + in the "Fields" node, select "Basic Fields", choose field to add and press "Add".
+[VALIDATE_1]
+
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which changes are possible with SAP Fiori Tools - Page Editor?
+
+###Match
+@stored-in-ims
+[ ] Adding and modifying UI elements based on annotations, such as fields or field groups.
+[ ] Adding custom elements based on the flexible programming model, for example custom section.
+[ ] Creating and configuring the adaptation project.
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Where can you set the flexible column layout?
+
+###Match
+@stored-in-ims
+[ ] In SAP Fiori Tools - Page Editor.
+[ ] In SAP Fiori Tools - Page Map.
+[VALIDATE_5]

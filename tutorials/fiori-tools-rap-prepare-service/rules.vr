@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Why does the generated service and all its related objects need a unique suffix?
+
+###Match
+@stored-in-ims
+[ ] Since the number of OData services within a single back-end system is limited, the generated services have to be counted to avoid a service overflow.
+[ ] In the ABAP RAP cloud environment several users are connected to a single back-end server and could interfere with each other when working on the same objects.
+[ ] Everyone should be able to work on their own OData service and change objects at will.
+[VALIDATE_2]

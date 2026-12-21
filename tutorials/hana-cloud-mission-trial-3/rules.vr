@@ -1,0 +1,10 @@
+[VALIDATE_9]
+###Rule
+exact-match
+
+###Question
+Enter the name of the administrative user whose password you define to provision an instance in SAP HANA Cloud, SAP HANA database?
+
+###Match
+@stored-in-ims
+[VALIDATE_9]

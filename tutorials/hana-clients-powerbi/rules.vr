@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] Power BI Desktop has a built-in SAP HANA connector that supports username/password, Microsoft Entra JWT, and SAML authentication
+[ ] When connecting Power BI Desktop to SAP HANA Cloud, the "Validate server certificate" option should not be checked as the SAP HANA ODBC driver handles TLS automatically
+[ ] The SAP Shared Entra Resource Application must be registered manually in each user's personal Entra account
+[ ] If the username and password prompt does not appear in Power BI Desktop, cached credentials can be cleared via "Data source settings"
+[VALIDATE_6]

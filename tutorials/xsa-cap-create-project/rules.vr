@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What does the last message say?
+
+###Match
+@stored-in-ims
+[ ] Sources successfully committed to Git
+[ ] Local Git updated
+[ ] Commit request completed successfully
+[ ] I scream, you scream, we all scream for ice cream
+[VALIDATE_4]

@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+True or false: You may have to create an additional adaptive flavor if you would like to accommodate users working in both Portrait and Landscape orientation.
+
+###Match
+@stored-in-ims
+[ ] True
+[ ] False
+[VALIDATE_4]

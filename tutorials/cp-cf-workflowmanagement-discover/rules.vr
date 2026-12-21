@@ -1,0 +1,14 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Where does the sample capital expenditure approval process appear upon successful package import?
+
+###Match
+@stored-in-ims
+[ ] Details View
+[ ] My Inbox
+[ ] My Live Processes
+[VALIDATE_4]

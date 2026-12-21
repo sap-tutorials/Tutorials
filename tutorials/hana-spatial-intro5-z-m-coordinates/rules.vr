@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following coordinates can be used in SAP HANA?
+
+###Match
+@stored-in-ims
+[ ] M
+[ ] N
+[ ] Z
+[ ] Y
+[VALIDATE_4]

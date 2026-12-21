@@ -1,0 +1,15 @@
+
+[VALIDATE_10]
+###Rule
+multiple-choice
+
+###Question
+Which objects do you need to map in the recipient assignment table?
+
+###Match
+@stored-in-ims
+[ ] Single log messages
+[ ] Message categories
+[ ] Users
+[ ] Recipients
+[VALIDATE_10]

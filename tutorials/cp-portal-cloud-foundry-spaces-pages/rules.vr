@@ -1,0 +1,17 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+When configuring the Everyone role, what are the 4 tabs where you can find artifacts you created?
+
+###Match
+@stored-in-ims
+[ ] Apps
+[ ] Pages
+[ ] Spaces
+[ ] Translation
+[ ] Additional Info
+[ ] More
+[VALIDATE_4]

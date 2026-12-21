@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The SAP HANA database exploration tools enable the use of natural language to answer questions about your data with the use of the Vector engine and Knowledge Graph.
+[ ] The SAP HANA database exploration tools provide a chat bot interface
+[ ] The SAP HANA database exploration tools provide two stored procedures that can be used for object discovery and retrieval
+[ ] The SAP HANA database exploration tools require access to an SAP AI Core instance
+[VALIDATE_6]

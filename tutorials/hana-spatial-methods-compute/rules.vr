@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which methods do not exist in SAP HANA syntax?
+
+###Match
+@stored-in-ims
+[ ] ST_Width
+[ ] ST_Height
+[ ] ST_Length
+[VALIDATE_5]

@@ -1,0 +1,14 @@
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+How do you add an app to your workspace workpage?
+
+###Match
+@stored-in-ims
+[ ] From the widget gallery, select the app from the Tiles category
+[ ] Configure the app in the workspace
+[ ] Drag and drop the app from the Applications page
+[VALIDATE_4]

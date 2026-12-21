@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which file is used to setup XSUAA to recognize the application scopes (roles)?
+
+###Match
+@stored-in-ims
+[ ] default-env.json
+[ ] xs-security.json
+[ ] xs-app.json
+[ ] manifest.json
+[VALIDATE_5]

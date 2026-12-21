@@ -1,0 +1,32 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+What is the purpose of the ContentAssemblyService destination?
+
+###Match
+@stored-in-ims
+[ ] It defines the SAP Cloud Integration endpoint for deployment.
+[ ] It defines which Content Agent Service the SAP Integration Suite communicates with for export operations.
+[ ] It specifies the URL and authentication details for the SAP Content Agent Service instance in the source subaccount.
+[ ] It monitors the health and status of the SAP Integration Suite.
+[VALIDATE_5]
+
+
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which roles does the SAP Process Integration instance plan need for the transport scenario?
+
+###Match
+@stored-in-ims
+[ ] WorkspacePackagesTransport
+[ ] WorkspacePackagesRead
+[ ] WorkspaceArtifactsDeploy
+[ ] QueuesRetry
+[ ] WorkspacePackagesEdit
+[VALIDATE_6]
+

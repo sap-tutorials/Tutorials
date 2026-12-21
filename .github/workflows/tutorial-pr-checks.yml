@@ -1,0 +1,12 @@
+name: Tutorial PR Checks
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened ]
+jobs:
+  checks:
+    uses: sap-tutorials/tutorial-ci/.github/workflows/tutorial-pr-checks.yml@6ab06504326824fe2c7a809737281a7b884747d4 # reviewed release
+    permissions:
+      contents: read
+    secrets: inherit
+    with:
+      ci_ref: 6ab06504326824fe2c7a809737281a7b884747d4

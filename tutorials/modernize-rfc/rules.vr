@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Select the alternatives that are correct
+
+###Match
+@stored-in-ims
+[ ] Service Consumer is used for S/4HANA Outbound communications
+[ ] If I need to update the structures of my web service, I need to re-create everything from scratch
+[ ] I can have multiple logical ports, but only one as default. In this way, I don't need to inform any destination in my ABAP code
+[ ] None of the previous alternatives are correct
+[VALIDATE_7]

@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+How do you create a dynamic tiering (extended) table?:
+
+###Match
+@stored-in-ims
+[ ] Add a "_DT" suffix to the table name
+[ ] Add a "_EXTENDED" suffix to the table name
+[ ] Add "USING DT STORAGE" at the end of the table declaration
+[ ] Add "USING EXTENDED STORAGE" at the end of the table declaration
+[VALIDATE_1]

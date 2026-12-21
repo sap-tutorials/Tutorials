@@ -1,0 +1,15 @@
+
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+What kind of type do you need to choose for the selection screen program?
+
+###Match
+@stored-in-ims
+[ ] Executable program
+[ ] INCLUDE program
+[ ] Module pool
+[ ] Function group
+[VALIDATE_7]

@@ -1,0 +1,15 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which statements are true regarding the configuration of the transport scenario: Transport Integration Content Using SAP Cloud Transport Management Service and SAP Content Agent Service? 
+
+###Match
+@stored-in-ims
+[ ] To configure the transport scenario, you need to create service instances and service keys for SAP Content Agent service and SAP Process Integration Runtime in both the source and target subaccounts.
+[ ] The transport scenario requires subscriptions to SAP Content Agent Service and SAP Cloud Integration in the source and target subaccounts.
+[ ] It's essential to create different destinations to enable communication between the different entities involved in the process.
+[ ] It's good practice to subscribe to SAP Cloud Transport Management on a central administrative subaccount.
+[ ] To enable the transport using SAP Cloud Transport Management in SAP Integration Suite, choose the 'Transport Management Service' option on the 'Transport' tab.
+[VALIDATE_5]

@@ -1,0 +1,15 @@
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+On the products page, select the "Chai" product. What's the unit price displayed on the object page (just below the product name)?
+
+###Match
+@stored-in-ims
+[ ] 15.0000
+[ ] 16.0000
+[ ] 17.0000
+[ ] 18.0000
+[VALIDATE_6]

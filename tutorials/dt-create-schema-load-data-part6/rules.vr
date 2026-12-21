@@ -1,0 +1,13 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which table can't be truncated due to foreign key constraints?
+
+###Match
+@stored-in-ims
+[ ] LINEITEM_DT
+[ ] ORDERS_CS
+[ ] ORDERS_DT
+[VALIDATE_1]

@@ -1,0 +1,46 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+How does a cache work?
+
+###Match
+@stored-in-ims
+[ ] Generally by storing data on the hard disk.
+[ ] By managing data as stored key-value pairs.
+[ ] Information can be read from a cache with the help of keys.
+[ ] A cache can only be used for external resources.
+[VALIDATE_7]
+
+[VALIDATE_8]
+
+###Rule
+multiple-choice
+
+###Question
+
+What kind of data can be cached conveniently?
+
+###Match
+@stored-in-ims
+[ ] Highly dynamic, time critical information from external resources.
+[ ] Rarely out-dated, static information from external resources.
+[ ] When reading often and updating rarely.
+[ ] When updating often and reading rarely.
+[VALIDATE_8]
+
+[VALIDATE_9]
+
+###Rule
+multiple-choice
+
+###Question
+In which cases is caching applicable?
+
+###Match
+@stored-in-ims
+[ ] To spend some memory to improve speed
+[ ] When keys will get queried more than once
+[ ] The cache will not need to store more data than what would fit in RAM
+[VALIDATE_9]

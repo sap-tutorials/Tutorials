@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] jdbc:sap//host_name:port/?encrypt=true&validateCertificate=false is a valid connection string for Data Lake Client JDBC driver
+[ ] JDBC stands for Java Database Connectivity
+[ ] jdbc:sqlanywhere:uid=user;pwd=password;Host=host:443;ENC='TLS{tls_type=rsa;direct=yes}' is a valid connection string for data lake IQ
+[ ] Java applications can be debugged using an extension in Visual Studio Code
+[VALIDATE_5]

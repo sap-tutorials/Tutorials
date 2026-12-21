@@ -1,0 +1,13 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Upon starting a workflow instance, where should the approval task appear?
+
+###Match
+@stored-in-ims
+[ ] Manage Rule Projects
+[ ] Monitor Workflows
+[ ] My Inbox
+[VALIDATE_2]

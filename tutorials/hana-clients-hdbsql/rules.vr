@@ -1,0 +1,14 @@
+[VALIDATE_6]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] The schema name used to create the tables is HOTEL
+[ ] The user name used to create tables in this tutorial is DBADMIN
+[ ] hdbsql can be run in interactive mode or can read commands from a file
+[ ] hdbuserstore securely stores the host, port and credentials of a SAP HANA database
+[VALIDATE_6]

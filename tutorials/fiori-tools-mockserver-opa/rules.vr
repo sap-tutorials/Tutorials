@@ -1,0 +1,15 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In which files of your project do you find the setup for your mockserver?
+
+###Match
+@stored-in-ims
+[ ] ui5-local.yaml file
+[ ] manifest.json file
+[ ] package.json file
+[ ] ui5-mock.yaml file
+[ ] ui5.yaml file
+[VALIDATE_2]

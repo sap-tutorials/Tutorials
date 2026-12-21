@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What privilege are required for a user to create an event?
+
+###Match
+@stored-in-ims
+[ ] MANAGE ANY REMOTE SERVER
+[ ] MANAGE ANY USER
+[ ] MANAGE ANY EVENT
+[ ] MANAGE ALL EVENTS
+[VALIDATE_4]

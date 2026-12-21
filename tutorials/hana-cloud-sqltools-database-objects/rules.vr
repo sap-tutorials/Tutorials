@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] The Database Objects app lets you find and browse database objects right from SAP HANA Cloud Central.
+[ ] The Database Objects app can generate SQL statements for existing database objects such as SELECT, CALL, and CREATE.
+[ ] The Database Objects app can examine the metadata of a table such as its columns and its runtime data such as the number of records stored.
+[ ] The Database Objects app is only available for SAP HANA database instances and data lake Relational Engine instances.
+[VALIDATE_5]

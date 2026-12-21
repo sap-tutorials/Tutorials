@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the next step after the recommendation model has been trained?
+
+###Match
+@stored-in-ims
+[ ] Upload training data
+[ ] Trigger model training
+[ ] Activate model
+[ ] Send inference request
+[VALIDATE_4]

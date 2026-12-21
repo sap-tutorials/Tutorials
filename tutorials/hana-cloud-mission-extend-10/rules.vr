@@ -1,0 +1,11 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Please enter the SQL command used to import a schema:
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

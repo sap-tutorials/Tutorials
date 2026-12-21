@@ -1,0 +1,79 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Fill in the missing "type" and "runtime" parameters:
+
+modules:
+  - name: example-java-app
+    type:
+    requires:
+      - name: db-binding
+    parameters:
+       name: example
+       jvm-arguments: -server
+       java-version: JRE 7
+       runtime:
+       runtime-version: 1
+
+###Match
+@stored-in-ims
+[ ] type: com.sap.java / runtime: neo-java-web
+[ ] type: java8 / runtime: spring.runtime
+[ ] type: java / runtime: tomcat
+[ ] type: com.sap.tomcat / runtime: java-runtime
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Which of the following lines is incorrect?
+
+_schema-version: '3.1'
+
+parameters:
+  hcp-deployer-version: '1.0'
+
+ID: Example
+version: 0.1.0
+
+modules:
+  - name: java-module
+    type: java.tomcat
+    parameters:
+      name:
+      destinations:
+      java-version: JRE 8
+      runtime-version: 3
+    provides:
+      - name: javabackend
+    requires:
+     - name: database
+
+resources:
+  - name: MyDB
+    type: com.sap.hcp.persistence
+    parameters:
+      id:
+      user-id:
+      password: !sensitive
+    parameters-metadata:
+      user-id:
+        optional: true
+        consumer-optional: true
+        description: Database User
+      password:
+        optional: true
+        consumer-optional: true
+        description: Password for Database User
+
+###Match
+@stored-in-ims
+[ ] type: java.tomcat
+[ ] - name: database
+[ ] type: com.sap.hcp.persistence
+[ ] password: !sensitive
+[VALIDATE_2]

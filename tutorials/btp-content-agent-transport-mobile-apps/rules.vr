@@ -1,0 +1,89 @@
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+What role collections provide the access to export content using SAP Content Agent service
+
+###Match
+@stored-in-ims
+[ ] Content Agent Admin
+[ ] Content Agent Import Operator
+[ ] Content Agent Viewer
+[ ] Content Agent Export Operator
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+In which account the service instance for Cloud Transport Management service should be created?
+
+###Match
+@stored-in-ims
+[ ] Dev Source Account
+[ ] Central Services Account
+[ ] Target Account
+[ ] None of the above
+[VALIDATE_5]
+
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+How to check the destination configuration is correct?
+
+###Match
+@stored-in-ims
+[ ] Using "Check Connection" in SAP BTP Cockpit Destination view.
+[ ] Using "Connection Status" in SAP Content Agent UI
+[VALIDATE_6]
+
+
+[VALIDATE_7]
+###Rule
+single-choice
+
+###Question
+To import the transport request, what should be the destination endpoint of target node?
+
+###Match
+@stored-in-ims
+[ ] SAP Content Agent service
+[ ] Deploy service
+[ ] Transport Management service
+[ ] None of the above
+[VALIDATE_7]
+
+[VALIDATE_10]
+###Rule
+single-choice
+
+###Question
+Where is the source node for transport request defined?
+
+###Match
+@stored-in-ims
+[ ] As additional property (sourceSystemId) in destination
+[ ] Select source node in export screen of SAP Content Agent UI
+[ ] Add tag in Cloud Transport Management service
+[ ] None of the above
+[VALIDATE_10]
+
+[VALIDATE_13]
+###Rule
+multiple-choice
+
+###Question
+What are the various options to import the transport request?
+
+###Match
+@stored-in-ims
+[ ] Import Selected
+[ ] Import All
+[ ] Enable Automatic Import
+[ ] Import Scheduler
+[VALIDATE_13]

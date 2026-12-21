@@ -1,0 +1,14 @@
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+How long is the default reservation time for a coupon code?
+
+###Match
+@stored-in-ims
+[ ] 10 minutes
+[ ] One hour
+[ ] Two days
+[ ] 30 minutes
+[VALIDATE_2]

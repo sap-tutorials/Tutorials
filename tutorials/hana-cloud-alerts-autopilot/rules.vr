@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which of the following statements are true?  You can select more than one answer.
+
+###Match
+@stored-in-ims
+[ ] A command can be scheduled
+[ ] A command can be triggered by an incoming alert from the SAP Alert Notification Service
+[ ] Executors can be written in BASH, Python, or C++
+[ ] Executors can be written in BASH, Python, or Node.js
+[VALIDATE_5]

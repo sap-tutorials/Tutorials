@@ -1,0 +1,13 @@
+[VALIDATE_9]
+###Rule
+single-choice
+
+###Question
+Where do you enter the credentials for Document Translation?
+
+###Match
+@stored-in-ims
+[ ] SAP Store
+[ ] SAP API Business Hub
+[ ] SAP Fiori Launchpad
+[VALIDATE_9]

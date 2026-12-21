@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Where can you update service plans?
+
+###Match
+@stored-in-ims
+[ ] Instances
+[ ] Entitlements
+[ ] Instances and Subscriptions
+[ ] Environments
+[VALIDATE_4]

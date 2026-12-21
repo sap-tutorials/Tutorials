@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How is the Navigate component react-router-dom used in this project (hint: see MyApp.tsx)?
+
+###Match
+@stored-in-ims
+[ ] It will redirect the user to the previously visited site.
+[ ] It will redirect the user to the home page if no matching path is passed.
+[ ] It will close the page if the user didn't move the cursor for more than five minutes.
+[ ] It will redirect the page to a different port.
+[VALIDATE_5]

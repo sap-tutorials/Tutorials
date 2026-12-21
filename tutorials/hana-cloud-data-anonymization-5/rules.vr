@@ -1,0 +1,13 @@
+
+[VALIDATE_5]
+###Rule
+exact-match
+
+###Question
+Fill in the blank in the code snippet below to define differential privacy for a column having sensitive data:<div>&nbsp;</div>
+COLUMN "salary" PARAMETERS '{"is_sensitive":true, "______" : 0.5, "sensitivity": 100000}');
+
+
+###Match
+@stored-in-ims
+[VALIDATE_5]

@@ -1,0 +1,12 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Every multi-store table contains:
+
+###Match
+@stored-in-ims
+[ ] At least two partitions
+[ ] At least one partition
+[VALIDATE_1]

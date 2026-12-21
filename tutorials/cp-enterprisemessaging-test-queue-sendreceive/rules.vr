@@ -1,0 +1,13 @@
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which options are true while using postman
+###Match
+@stored-in-ims
+[ ] You can execute both send and receive for a queue
+[ ] The instance should support REST protocol
+[ ] You can execute both send and receive for a Topic
+[ ] Need to use POST to send message and GET to receive message
+[VALIDATE_3]

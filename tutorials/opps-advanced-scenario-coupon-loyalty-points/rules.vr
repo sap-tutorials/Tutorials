@@ -1,0 +1,38 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which kind of promotional rule will be covered in this tutorial?
+
+###Match
+@stored-in-ims
+[ ] Mix-and-match promotional rule
+[ ] Transactional promotional rule
+[ ] A promotion with incentives
+[VALIDATE_1]
+
+[VALIDATE_3]
+###Rule
+exact-match
+
+###Question
+Copy and paste the code line that indicates the coupon number:
+
+###Match
+@stored-in-ims
+[VALIDATE_3]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How many loyalty points do you get as a result?
+
+###Match
+@stored-in-ims
+[ ] 1
+[ ] 100
+[ ] 1000
+[VALIDATE_5]

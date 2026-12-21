@@ -1,0 +1,15 @@
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which of the following holds true for a Graph Workspace?
+
+###Match
+@stored-in-ims
+[ ] Graph Workspace exposes your data to the SAP HANA graph engine
+[ ] You cannot define more than one Graph Workspace in a system
+[ ] You can only use remote tables as data source for a Graph Workspace
+[ ] Graph Workspace can be defined directly on the table
+[VALIDATE_4]

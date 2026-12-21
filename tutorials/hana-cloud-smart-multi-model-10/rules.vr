@@ -1,0 +1,15 @@
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which among the following statements are true?
+
+###Match
+@stored-in-ims
+[ ] SPOA can be used to calculate isochrones, representing those areas which identify the importance of a vertex in a network.
+[ ] SPOA shows a result of a Graph which contains edges of shortest paths only.
+[ ] The closeness centrality measure for a single vertex in a network is very useful.
+[ ] BFS is a fundamental building block for many custom graph algorithms.
+[VALIDATE_3]

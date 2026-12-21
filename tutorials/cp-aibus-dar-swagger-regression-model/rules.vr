@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Choose the correct status of your training job to continue with the deployment of the machine learning model.
+
+###Match
+@stored-in-ims
+[ ] PENDING
+[ ] SUCCEEDED
+[ ] FAILED
+[ ] STOPPED
+[VALIDATE_3]

@@ -1,0 +1,13 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What is the geometry type of a buffer calculated around a single point?
+
+###Match
+@stored-in-ims
+[ ] CircleString
+[ ] Polygon
+[ ] LineString Collection
+[VALIDATE_4]

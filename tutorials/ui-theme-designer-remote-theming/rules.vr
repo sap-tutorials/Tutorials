@@ -1,0 +1,87 @@
+[VALIDATE_1]
+###Rule
+multiple-choice
+
+###Question
+Checklist for creating a service key for the UI Theme Designer service in SAP BTP Cloud Foundry
+
+###Match
+@stored-in-ims
+[ ] Subaccount with UI theme designer service set up (Prerequisite)
+[ ] User with permission to create a service key (Prerequisite)
+[ ] User with Workzone_Admin/Workzone_Advanced_Theming or Launchpad_Admin/Launchpad_Advanced_Theming role collections (Prerequisite)
+[ ] Service key for the UI theme designer service (plan standard) created with machine-friendly name and default binding parameters (in BTP Cockpit > CF Space > Services > Instances > UI Theme Designer/standard > Service Keys)
+[ ] uaa.clientid copied from the service key (in BTP Cockpit > CF Space > Services > Instances > UI Theme Designer/standard > Service Keys)
+[ ] uaa.clientsecret copied from the service key (in BTP Cockpit > CF Space > Services > Instances > UI Theme Designer/standard > Service Keys)
+[ ] uaa.url copied from the service key (in BTP Cockpit > CF Space > Services > Instances > UI Theme Designer/standard > Service Keys)
+[ ] uri copied from the service key (in BTP Cockpit > CF Space > Services > Instances > UI Theme Designer/standard > Service Keys)
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+multiple-choice
+
+###Question
+Checklist for creating an OAuth2 client with the SOAUTH2_CLIENT transaction
+
+###Match
+@stored-in-ims
+[ ] OAuth2 configuration created (in SOAUTH2_CLIENT)
+[ ] OAuth 2.0 Client Profile set to /UI5/THEMING_REMOTE, this also set Configuration to /UI5/THEMING_REMOTE (in SOAUTH2_CLIENT > Create)
+[ ] OAuth 2.0 Client ID set to ${uaa.clientid} (in SOAUTH2_CLIENT > Create)
+[ ] Token endpoint set to ${uaa.url} (without https://, with /oauth/token) (in SOAUTH2_CLIENT > General Settings)
+[ ] Authentication Method is Form Fields (in SOAUTH2_CLIENT > Client Authentication > Authentication Methods)
+[ ] New Client Secret is ${uaa.clientsecret} (in SOAUTH2_CLIENT > Client Authentication > Authentication Methods > Client Secret)
+[ ] SSL Client PSE is DFAULT (in SOAUTH2_CLIENT > Client Authentication > PSE for Https/TLS Communication)
+[ ] Grant Types is set to Client Credentials (in SOAUTH2_CLIENT > Grant Types)
+[ ] OAuth2 configuration is saved (in SOAUTH2_CLIENT)
+[ ] SOAUTH2_CLIENT is back into display mode (in SOAUTH2_CLIENT)
+[ ] Token status shows Profiles=/UI5/THEMING_REMOTE, Configuration=/UI5/THEMING_REMOTE, Client ID=${uaa.clientid}, Granttype=Client Credentials (in SOAUTH2_CLIENT > Token)
+[ ] Access Token is "Valid, expires in 29 minutes" (in SOAUTH2_CLIENT > Token, after choosing Request Token)
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Checklist for creating a destination with the SM59 transaction
+
+###Match
+@stored-in-ims
+[ ] Destination with Connection Type "G HTTP connection to external server" is created (in SM59)
+[ ] Host is the hostname of ${uri} (in SM59 > Technical Settings > Target System Settings)
+[ ] Path Prefix is /themeroot/v1 (in SM59 > Technical Settings > Target System Settings)
+[ ] Profl. is /UI5/THEMING_REMOTE (in SM59 > Logon & Security > Logon Procedure > Logon with User > OAuth Settings)
+[ ] Configuration is /UI5/THEMING_REMOTE (in SM59 > Logon & Security > Logon Procedure > Logon with User > OAuth Settings)
+[ ] SSL is Active (in Logon & Security > Security Options > Status of Secure Protocol)
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Checklist for creating a customizing with the SPRO transaction
+
+###Match
+@stored-in-ims
+[ ] Remote theming scenario is selected (in SPRO > SAP Reference IMG > ABAP Platform > UI Technologies > UI Theme Designer > Select the Theming Scenario)
+[ ] RFC Destination (Type G) is the name of the destination you created in step 3 (in SPRO > SAP Reference IMG > ABAP Platform > UI Technologies > UI Theme Designer > Select the Theming Scenario)
+[ ] The /UI5/THEM_CUSTOMIZE customizing is saved (in SPRO > SAP Reference IMG > ABAP Platform > UI Technologies > UI Theme Designer > Select the Theming Scenario)
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Checklist for verifying the integration of SAP BTP, Cloud Foundry Themes with SAP S/4HANA
+
+###Match
+@stored-in-ims
+[ ] /UI5/THEME_DESIGNER shows the error "The system is connected to a remote theming infrastructure" (in /UI5/THEME_DESIGNER)
+[ ] Your theme designer web app of the CF theming service has at least one published theme
+[ ] The Appearance dialog shows, in addition to SAP-provided themes, exactly the themes published in your CF theming service (in FLP > User Menu > Settings > Appearance)
+[ ] When you select a custom theme and reload the FLP, it appears with the custom theme (in FLP > User Menu > Settings > Appearance)
+[VALIDATE_5]

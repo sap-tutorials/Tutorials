@@ -1,0 +1,14 @@
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Which App UI Technology do you have to choose to create a tile with a SAP GUI for Windows transaction?
+
+###Match
+@stored-in-ims
+[ ] Dynamic URL.
+[ ] Native iOS or Native Android
+[ ] SAP GUI for HTML.
+[ ] Web Dynpro ABAP.
+[VALIDATE_3]

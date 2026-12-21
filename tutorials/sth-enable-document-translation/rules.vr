@@ -1,0 +1,14 @@
+[VALIDATE_7]
+###Rule
+multiple-choice
+
+###Question
+Where do you create the service binding?
+
+###Match
+@stored-in-ims
+[ ] Security Groups
+[ ] Service Marketplace
+[ ] Service Instance
+[ ] Routes
+[VALIDATE_7]

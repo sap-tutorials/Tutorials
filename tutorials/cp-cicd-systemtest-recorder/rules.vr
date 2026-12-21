@@ -1,0 +1,14 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+In which file do you define actions and assertions for the detail view of a specific product in your app?
+
+###Match
+@stored-in-ims
+[ ] conf.js
+[ ] pages/product.js
+[ ] teched.spec.js
+[ ] pages/home.js
+[VALIDATE_5]

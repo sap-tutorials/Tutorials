@@ -1,0 +1,14 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+What is the purpose of editing the `modulesdefine.xml` file:
+
+###Match
+@stored-in-ims
+[ ] to define our custom modules so HANA Streaming Analytics knows what they do and where they reside
+[ ] To specify whether this is an input or output adapter
+[ ] To control how the custom adapter's records are communicated to and from Streaming Analytics
+[ ] To provide lower level support for building custom adapters using `C` or `.NET`
+[VALIDATE_1]

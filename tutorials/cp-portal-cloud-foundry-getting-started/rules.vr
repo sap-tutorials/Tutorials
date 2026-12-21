@@ -1,0 +1,15 @@
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which role do you need in order to carry out admin tasks in your site?
+
+###Match
+@stored-in-ims
+[ ] Administrator
+[ ] Developer
+[ ] Tenant_Admin
+[ ] Launchpad_Admin
+[VALIDATE_5]

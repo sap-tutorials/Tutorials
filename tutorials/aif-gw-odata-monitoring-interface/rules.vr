@@ -1,0 +1,14 @@
+[VALIDATE_17]
+###Rule
+multiple-choice
+
+###Question
+Why do you need to change the log level of the OData service configuration?
+
+###Match
+@stored-in-ims
+[ ] To monitor successful messages
+[ ] To monitor technical errors
+[ ] To monitor business-related errors
+[ ] To monitor the messages in the SAP Fiori app
+[VALIDATE_17]

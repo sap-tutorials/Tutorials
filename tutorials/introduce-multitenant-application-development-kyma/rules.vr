@@ -1,0 +1,12 @@
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Customers can consume multitenant services without administrator privileges to the dedicated subaccount for them in the application provider's global account.
+
+###Match
+@stored-in-ims
+[ ] Yes
+[ ] No
+[VALIDATE_4]

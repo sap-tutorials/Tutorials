@@ -1,0 +1,14 @@
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which fields are MANDATORY to define the SQL Statement in SAP Cloud Integration?
+
+###Match
+@stored-in-ims
+[ ] Access Parameters
+[ ] Table Name
+[ ] SP Parameters
+[ ] SQL Action
+[VALIDATE_4]
