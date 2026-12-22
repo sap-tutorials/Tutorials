@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+What happens when VCAP_SERVICES contains the nonempty JSON string {} and default-env.json contains a HANA binding?
+
+###Match
+[x] The environment variable takes precedence, so no service bindings are loaded.
+[ ] Both sources are automatically merged.
+[ ] The file takes precedence because the environment object is empty.
+[ ] The loader automatically reads default-env-admin.json instead.
+[VALIDATE_5]

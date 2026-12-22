@@ -1,0 +1,13 @@
+[VALIDATE_6]
+###Rule
+single-choice
+
+###Question
+The canary returns 200 from /health/ready with bound_services equal to zero. What does this establish?
+
+###Match
+[x] The canary HTTP application is ready, but live service connectivity has not been established.
+[ ] SAP HANA and Credential Store are reachable.
+[ ] JWT authentication has succeeded.
+[ ] All required services have been provisioned automatically.
+[VALIDATE_6]

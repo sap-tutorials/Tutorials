@@ -1,0 +1,13 @@
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Does configuring max_limit in the SQL guard require every accepted query to contain a LIMIT clause?
+
+###Match
+[x] No. It caps a limit when present; the application must separately require has_limit if needed.
+[ ] Yes. The validator inserts a LIMIT clause automatically.
+[ ] Yes. All queries without LIMIT are rejected.
+[ ] No. The validator executes the query to count its rows first.
+[VALIDATE_5]
