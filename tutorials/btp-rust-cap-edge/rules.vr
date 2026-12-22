@@ -1,3 +1,4 @@
+# @ims-stage: e829db1089bf66e5
 [VALIDATE_6]
 ###Rule
 single-choice
@@ -6,7 +7,8 @@ single-choice
 Which statement is true after enabling CAP_EDGE_RS_BYPASS=true with the npm launcher?
 
 ###Match
-[x] CAP runs directly and the Rust edge rate limiter is no longer applied.
+@stored-in-ims
+[ ] CAP runs directly and the Rust edge rate limiter is no longer applied.
 [ ] The edge still applies its rate limits but skips CAP handlers.
 [ ] All CAP service authorization is automatically disabled.
 [ ] HANA BLOB acceleration is enabled automatically.

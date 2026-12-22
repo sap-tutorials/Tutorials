@@ -1,3 +1,4 @@
+# @ims-stage: ceef36822b6bc6ea
 [VALIDATE_6]
 ###Rule
 single-choice
@@ -6,7 +7,8 @@ single-choice
 What does APPROUTER_RS_BYPASS=true do when using the npm launcher?
 
 ###Match
-[x] It launches the child command directly, without the Rust proxy or its image handler.
+@stored-in-ims
+[ ] It launches the child command directly, without the Rust proxy or its image handler.
 [ ] It keeps the Rust image handler but disables authentication.
 [ ] It requires rebuilding the Rust executable.
 [ ] It changes protected routes to anonymous routes.
