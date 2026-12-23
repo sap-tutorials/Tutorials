@@ -4,13 +4,19 @@
 # sap-tutorials tutorial *source* repo that should trigger a content rebuild.
 #
 # Auth (#1154): prefers a GitHub App installation token, falls back to a PAT.
-#   - App path (recommended): set repo variable USE_GITHUB_APP=true and add
-#     Actions secrets TUTORIALS_APP_ID + TUTORIALS_APP_PRIVATE_KEY. The App
-#     (sap-tutorials-builder) must be installed on this repo and hold
-#     Contents: write on sap-tutorials/tutorials-ims (repository_dispatch).
-#     See docs/developers/operations/github-app-setup.md.
+#   - App OIDC path (recommended): set repo variable USE_GITHUB_APP=true (and
+#     optionally TUTORIALS_APP_CLIENT_ID; defaults to sap-tutorials-builder's
+#     Client ID) and configure a Workload Federation policy on
+#     sap-tutorials-builder for this repo + workflow + default branch (main or
+#     master). Omit TUTORIALS_APP_PRIVATE_KEY for keyless OIDC.
+#   - App private-key path (transitional): keep secret TUTORIALS_APP_PRIVATE_KEY
+#     while migrating off stored keys; v3.5.0 uses private-key auth whenever
+#     `private-key` is non-empty.
 #   - PAT fallback (legacy): TUTORIALS_DISPATCH_TOKEN — GitHub PAT with `repo`
 #     scope on tutorials-ims. Used while USE_GITHUB_APP is unset/false.
+#   The App (sap-tutorials-builder) must be installed on this repo and hold
+#   Contents: write on sap-tutorials/tutorials-ims (repository_dispatch).
+#   See docs/developers/operations/github-app-setup.md.
 #
 # NOTE: the || fallback only engages if App-token GENERATION fails — NOT if
 # the dispatch itself is unauthorized. Grant the App Contents:write on
@@ -44,6 +50,9 @@ on:
 jobs:
   notify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       # Determine the changed tutorial slug(s), so the rebuild can run in fast
       # slug-targeted mode (~2 min) instead of a full rebuild (~10 min). Mirrors
@@ -114,17 +123,20 @@ jobs:
           echo "slug=$slug" >> "$GITHUB_OUTPUT"
           echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
       # GitHub App token (preferred). Activates when this repo has
-      # USE_GITHUB_APP=true and the TUTORIALS_APP_* secrets populated. Falls
-      # back to the classic TUTORIALS_DISPATCH_TOKEN PAT while unset.
+      # USE_GITHUB_APP=true. Uses keyless GitHub Actions OIDC when
+      # TUTORIALS_APP_PRIVATE_KEY is omitted, or private-key auth while the
+      # secret is still populated. Falls back to TUTORIALS_DISPATCH_TOKEN PAT.
       - name: Generate GitHub App token
         id: app-token
         if: ${{ vars.USE_GITHUB_APP == 'true' }}
-        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app-id: ${{ secrets.TUTORIALS_APP_ID }}
+          client-id: ${{ vars.TUTORIALS_APP_CLIENT_ID || 'Iv23liDSGThl5z20wQbt' }}
           private-key: ${{ secrets.TUTORIALS_APP_PRIVATE_KEY }}
           owner: sap-tutorials
           repositories: tutorials-ims
+          permission-contents: write
+          permission-metadata: read
       - name: Trigger content rebuild
         env:
           DISPATCH_TOKEN: ${{ steps.app-token.outputs.token || secrets.TUTORIALS_DISPATCH_TOKEN }}
