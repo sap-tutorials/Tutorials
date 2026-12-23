@@ -38,14 +38,17 @@ on:
       - 'tutorials/**'
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   pr-qa-and-rules:
     # Only run on open/updated same-repo branches (forks do not have access to secrets)
     if: ${{ github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -384,12 +387,14 @@ jobs:
         id: app-token
         if: ${{ vars.USE_GITHUB_APP == 'true' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          app-id: ${{ secrets.TUTORIALS_APP_ID || vars.TUTORIALS_DISPATCH_APP_ID || '3443326' }}
+          client-id: ${{ vars.TUTORIALS_APP_CLIENT_ID || 'Iv23liDSGThl5z20wQbt' }}
           private-key: ${{ secrets.TUTORIALS_APP_PRIVATE_KEY || secrets.TUTORIALS_DISPATCH_APP_PRIVATE_KEY }}
           owner: sap-tutorials
           repositories: tutorials-ims
+          permission-contents: write
+          permission-metadata: read
 
       - name: Trigger QA Preview Build
         if: ${{ steps.detect.outputs.slug != '' || steps.detect.outputs.slugs != '' }}
