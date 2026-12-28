@@ -5,10 +5,10 @@ on:
     types: [ completed ]
 jobs:
   comment:
-    uses: sap-tutorials/tutorial-ci/.github/workflows/post-results.yml@e103a3fc051ebc1eea8df5492199fe1136e6f871 # reviewed release
+    uses: sap-tutorials/tutorial-ci/.github/workflows/post-results.yml@a00885fb87c0c41723100782ae864c316166d09a # reviewed release
     permissions:
       actions: read
       contents: read
     secrets: inherit
     with:
-      ci_ref: e103a3fc051ebc1eea8df5492199fe1136e6f871
+      ci_ref: a00885fb87c0c41723100782ae864c316166d09a
