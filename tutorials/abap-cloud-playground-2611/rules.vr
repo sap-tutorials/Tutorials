@@ -1,0 +1,125 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which ABAP 2611 / 2702 feature lets you assign a logical comparison like `lv_active AND lv_base_fare >= p`500.00`` directly to `FINAL(lv_is_longhaul)` without wrapping it in `xsdbool( )`?
+
+###Match
+[ ] Untyped text symbols
+[x] First-class Boolean Value Expressions
+[ ] Classic `MOVE` conversion rules
+[ ] Macro expansion
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In the analytical ABAP SQL query in Step 2, what does `ROW_NUMBER( ) OVER( PARTITION BY carrier_id ORDER BY price_eur DESCENDING )` compute?
+
+###Match
+[ ] A single sequential row number across the entire `/dmo/flight` table
+[x] A 1-based fare rank that restarts for each distinct `carrier_id`
+[ ] The total count of airlines in `/dmo/carrier`
+[ ] The average fare in `USD`
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+When a query selects `_Customer.last_name` from `ZI_Accepted_Travel`, how is the CDS association `_Customer` evaluated?
+
+###Match
+[x] It is automatically lowered into an on-demand `LEFT OUTER JOIN` using the association's `ON` condition
+[ ] It raises a syntax error unless an explicit `INNER JOIN` is written in the consumer query
+[ ] It deletes unmatched rows from `/dmo/travel`
+[ ] It requires a separate `LOOP AT` over `/dmo/customer`
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which two statements accurately describe `TYPES ty_taxable TYPE ANY STRUCTURE CONTAINING net_amount TYPE i tax_amount TYPE i.`?
+
+###Match
+[x] A concrete structure passed to a `ty_taxable` parameter can declare `tax_amount` before `net_amount` and include additional components
+[x] Extra components on the passed structure remain intact across `IMPORTING` and `CHANGING` calls
+[ ] Concrete data variables can be declared directly with `DATA ls TYPE ty_taxable.` without a concrete structure type
+[ ] Component order in the concrete structure must strictly match `ty_taxable`
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+How does `READ ENTITIES ... IN LOCAL MODE ... WITH CHANGES` handle an instance that was deleted earlier in the same RAP transaction?
+
+###Match
+[ ] It omits the instance from `RESULT` and places it in `FAILED`
+[x] It returns the instance in `RESULT` with `%tky` and `%chg = if_abap_behv=>cop-delete` (`'D'`) populated
+[ ] It automatically rolls back the RAP transaction
+[ ] It sets `%chg` to `'C'`
+
+[CODECHECK_6]
+###Goal
+Implement `lcl_fare_calc` with `TYPES ty_money TYPE p LENGTH 8 DECIMALS 2.`, polymorphic structure `ty_fare_input` (`ANY STRUCTURE CONTAINING base_fare TYPE ty_money surcharge TYPE ty_money`), and static method `total_with_tax` returning `( is_fare-base_fare + is_fare-surcharge ) * 1.19` rounded commercially to 2 decimal places.
+###Language
+abap
+###Hints
+- Declare `TYPES ty_money TYPE p LENGTH 8 DECIMALS 2.` and `TYPES ty_fare_input TYPE ANY STRUCTURE CONTAINING base_fare TYPE ty_money surcharge TYPE ty_money.`
+- Compute `rv_total = ( is_fare-base_fare + is_fare-surcharge ) * p`1.19`.` inside `METHOD total_with_tax.`
+###ReferenceSolution
+```abap
+CLASS lcl_fare_calc DEFINITION.
+  PUBLIC SECTION.
+    TYPES ty_money TYPE p LENGTH 8 DECIMALS 2.
+    TYPES ty_fare_input TYPE ANY STRUCTURE CONTAINING
+      base_fare TYPE ty_money
+      surcharge TYPE ty_money.
+
+    CLASS-METHODS total_with_tax
+      IMPORTING is_fare TYPE ty_fare_input
+      RETURNING VALUE(rv_total) TYPE ty_money.
+ENDCLASS.
+
+CLASS lcl_fare_calc IMPLEMENTATION.
+  METHOD total_with_tax.
+    rv_total = ( is_fare-base_fare + is_fare-surcharge ) * p`1.19`.
+  ENDMETHOD.
+ENDCLASS.
+
+CLASS ltcl_fare_grader DEFINITION FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
+  PRIVATE SECTION.
+    METHODS test_standard_order FOR TESTING.
+    METHODS test_reversed_polymorphic_struct FOR TESTING.
+ENDCLASS.
+
+CLASS ltcl_fare_grader IMPLEMENTATION.
+  METHOD test_standard_order.
+    TYPES: BEGIN OF ty_a,
+             base_fare TYPE p LENGTH 8 DECIMALS 2,
+             surcharge TYPE p LENGTH 8 DECIMALS 2,
+           END OF ty_a.
+    FINAL(ls_a) = VALUE ty_a( base_fare = p`100.00` surcharge = p`20.00` ).
+    cl_abap_unit_assert=>assert_equals(
+      act = lcl_fare_calc=>total_with_tax( ls_a )
+      exp = '142.80' ).
+  ENDMETHOD.
+
+  METHOD test_reversed_polymorphic_struct.
+    TYPES: BEGIN OF ty_b,
+             carrier   TYPE c LENGTH 3,
+             surcharge TYPE p LENGTH 8 DECIMALS 2,
+             note      TYPE string,
+             base_fare TYPE p LENGTH 8 DECIMALS 2,
+           END OF ty_b.
+    FINAL(ls_b) = VALUE ty_b( carrier = 'SQ' surcharge = p`5.00` note = `Elastic` base_fare = p`14.95` ).
+    cl_abap_unit_assert=>assert_equals(
+      act = lcl_fare_calc=>total_with_tax( ls_b )
+      exp = '23.74' ).
+  ENDMETHOD.
+ENDCLASS.
+```
