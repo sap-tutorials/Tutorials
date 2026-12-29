@@ -41,21 +41,21 @@ In **SAP Business AI Platform, ABAP environment 2611 / 2702**, standard untyped 
 :::playground{title="Step 1 — Typed Literals & Native Boolean Expressions"}
 ```abap [step1_literals.abap]
 " ABAP 2611 Typed Literals carry exact static ABAP types
-FINAL(lv_banner)    = string`Welcome to ABAP Cloud 2611 / 2702!`.
-FINAL(lv_departure) = d`20271231`.
-FINAL(lv_boarding)  = t`1253`.
-FINAL(lv_base_fare) = p`849.50`.
+FINAL(banner)    = string`Welcome to ABAP Cloud 2611 / 2702!`.
+FINAL(departure) = d`20271231`.
+FINAL(boarding)  = t`1253`.
+FINAL(base_fare) = p`849.50`.
 
 " ABAP 2702 Native Boolean `TYPE b` + Boolean Value Expressions without xsdbool( )
-DATA  lv_active       TYPE b VALUE true.
-FINAL(lv_is_longhaul) = lv_active AND lv_base_fare >= p`500.00`.
+DATA  is_active    TYPE b VALUE true.
+FINAL(is_longhaul) = is_active AND base_fare >= p`500.00`.
 
-out->write( |{ lv_banner }| ).
-out->write( |Date={ lv_departure } Time={ lv_boarding } LongHaul={ lv_is_longhaul }| ).
+out->write( |{ banner }| ).
+out->write( |Date={ departure } Time={ boarding } LongHaul={ is_longhaul }| ).
 ```
 :::
 
-2. Try changing `lv_base_fare` to ``p`320.00` ``, press :kbd[Shift+F1] (:ui[Pretty Printer]{type=button}), and press :kbd[F9] again to watch `LongHaul` update immediately.
+2. Try changing `base_fare` to ``p`320.00` ``, press :kbd[Shift+F1] (:ui[Pretty Printer]{type=button}), and press :kbd[F9] again to watch `LongHaul` update immediately.
 
 > [!RESULT]
 > The inline ADT Console prints `Welcome to ABAP Cloud 2611 / 2702!` followed by `Date=20271231 Time=125300 LongHaul=X`.
@@ -70,8 +70,8 @@ The WebAssembly runtime includes a pre-seeded `/DMO/` Flight Reference database 
 
 :::playground{title="Step 2 — CTE + Window Functions + Currency Conversion" entity="/DMO/FLIGHT"}
 ```abap [zcl_sql_analytics.abap]
-DATA lr_carriers TYPE RANGE OF /dmo/carrier_id.
-lr_carriers = VALUE #(
+DATA carrier_filter TYPE RANGE OF /dmo/carrier_id.
+carrier_filter = VALUE #(
   ( sign = 'I' option = 'EQ' low = 'LH' )
   ( sign = 'I' option = 'EQ' low = 'SQ' )
   ( sign = 'I' option = 'EQ' low = 'UA' )
@@ -87,7 +87,7 @@ WITH +eur_flights AS (
              source_currency    = currency_code,
              target_currency    = 'EUR',
              exchange_rate_date = flight_date ) AS price_eur
-    WHERE carrier_id IN @lr_carriers
+    WHERE carrier_id IN @carrier_filter
 )
 SELECT FROM +eur_flights
   FIELDS carrier_id,
@@ -96,9 +96,9 @@ SELECT FROM +eur_flights
          ROW_NUMBER( ) OVER( PARTITION BY carrier_id ORDER BY price_eur DESCENDING ) AS rank_in_carrier,
          SUM( price_eur ) OVER( PARTITION BY carrier_id ) AS carrier_total_eur
   ORDER BY carrier_id ASCENDING, rank_in_carrier ASCENDING
-  INTO TABLE @FINAL(lt_ranked).
+  INTO TABLE @FINAL(ranked_flights).
 
-out->write( data = lt_ranked name = 'Ranked Airline Fares in EUR' ).
+out->write( data = ranked_flights name = 'Ranked Airline Fares in EUR' ).
 ```
 :::
 
@@ -135,9 +135,9 @@ SELECT FROM ZI_Accepted_Travel
   FIELDS TravelId, CustomerLastName, TotalPrice, CurrencyCode
   WHERE CurrencyCode = c`EUR`
   ORDER BY TotalPrice DESCENDING
-  INTO TABLE @FINAL(lt_accepted).
+  INTO TABLE @FINAL(accepted_travels).
 
-out->write( data = lt_accepted name = 'Accepted EUR Travels' ).
+out->write( data = accepted_travels name = 'Accepted EUR Travels' ).
 ```
 :::
 
@@ -150,7 +150,7 @@ out->write( data = lt_accepted name = 'Accepted EUR Travels' ).
 
 Next-generation ABAP Cloud introduces four major productivity upgrades for clean-core framework and integration code:
 - **Polymorphic Structures (`TYPE ANY STRUCTURE CONTAINING`)**: Pass any structure containing the required components (regardless of component order!) while keeping all extra fields intact.
-- **Recursive & Circular Structure References**: Build type-safe linked lists and graphs (`next TYPE REF TO ty_node`) without untyped `REF TO data`.
+- **Recursive & Circular Structure References**: Build type-safe linked lists and graphs (`next TYPE REF TO list_node`) without untyped `REF TO data`.
 - **`DELETE DUPLICATES FROM itab`**: Deduplicate an internal table in a single pass without sorting first.
 - **`CL_CSV_WRITER` & `CALL TRANSFORMATION id OPTIONS name_handling = 'lower_camel_case'`**: Fast kernel RFC 4180 CSV generation and built-in CamelCase JSON serialization.
 
@@ -162,70 +162,70 @@ CLASS zcl_2611_features DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
     INTERFACES if_oo_adt_classrun.
 
-    TYPES ty_taxable TYPE ANY STRUCTURE CONTAINING
+    TYPES taxable_document TYPE ANY STRUCTURE CONTAINING
       net_amount TYPE i
       tax_amount TYPE i.
 
     CLASS-METHODS calc_gross
-      IMPORTING is_doc TYPE ty_taxable
-      RETURNING VALUE(rv_gross) TYPE i.
+      IMPORTING document      TYPE taxable_document
+      RETURNING VALUE(result) TYPE i.
 ENDCLASS.
 
 CLASS zcl_2611_features IMPLEMENTATION.
   METHOD calc_gross.
-    rv_gross = is_doc-net_amount + is_doc-tax_amount.
+    result = document-net_amount + document-tax_amount.
   ENDMETHOD.
 
   METHOD if_oo_adt_classrun~main.
     " 1. Polymorphic structure (components in reversed order + extra fields!)
-    TYPES: BEGIN OF ty_invoice,
+    TYPES: BEGIN OF invoice_record,
              invoice_no TYPE string,
              tax_amount TYPE i,
              currency   TYPE c LENGTH 3,
              net_amount TYPE i,
-           END OF ty_invoice.
+           END OF invoice_record.
 
-    FINAL(ls_inv) = VALUE ty_invoice(
+    FINAL(invoice) = VALUE invoice_record(
       invoice_no = string`INV-2027-001`
       net_amount = 1000
       tax_amount = 190
       currency   = c`EUR` ).
 
-    out->write( |Gross={ calc_gross( ls_inv ) } Compatible={ ls_inv IS COMPATIBLE WITH ty_taxable }| ).
+    out->write( |Gross={ calc_gross( invoice ) } Compatible={ invoice IS COMPATIBLE WITH taxable_document }| ).
 
     " 2. Self-recursive structure reference (linked list)
-    TYPES: BEGIN OF ty_node,
+    TYPES: BEGIN OF list_node,
              step TYPE i,
-             next TYPE REF TO ty_node,
-           END OF ty_node.
+             next TYPE REF TO list_node,
+           END OF list_node.
 
-    FINAL(lr_head) = NEW ty_node( step = 1 next = NEW ty_node( step = 2 next = NEW ty_node( step = 3 ) ) ).
-    out->write( |Chain: { lr_head->step } -> { lr_head->next->step } -> { lr_head->next->next->step }| ).
+    FINAL(head_node) = NEW list_node( step = 1 next = NEW list_node( step = 2 next = NEW list_node( step = 3 ) ) ).
+    out->write( |Chain: { head_node->step } -> { head_node->next->step } -> { head_node->next->next->step }| ).
 
     " 3. Unsorted DELETE DUPLICATES + CL_CSV_WRITER
-    TYPES: BEGIN OF ty_hub,
+    TYPES: BEGIN OF airline_hub,
              carrid TYPE c LENGTH 3,
              hub    TYPE string,
-           END OF ty_hub.
-    DATA lt_hubs TYPE STANDARD TABLE OF ty_hub WITH KEY carrid.
-    lt_hubs = VALUE #(
+           END OF airline_hub.
+    DATA hubs TYPE STANDARD TABLE OF airline_hub WITH KEY carrid.
+    hubs = VALUE #(
       ( carrid = 'SQ' hub = `Singapore, Changi` )
       ( carrid = 'LH' hub = `Frankfurt "Main"` )
       ( carrid = 'SQ' hub = `Duplicate Entry` )
     ).
-    DELETE DUPLICATES FROM lt_hubs COMPARING carrid.
+    DELETE DUPLICATES FROM hubs COMPARING carrid.
 
-    FINAL(lo_csv) = cl_csv_writer=>new( separator = ',' header = abap_true ).
-    lo_csv->write_table( lt_hubs ).
-    out->write( data = lo_csv->get_csv( ) name = 'RFC 4180 CSV Output' ).
+    FINAL(csv_writer) = cl_csv_writer=>new( separator = ',' header = abap_true ).
+    csv_writer->write_table( hubs ).
+    out->write( data = csv_writer->get_csv( ) name = 'RFC 4180 CSV Output' ).
 
     " 4. CamelCase CALL TRANSFORMATION id
-    DATA lv_json TYPE string.
+    DATA json_output TYPE string.
     CALL TRANSFORMATION id
       OPTIONS name_handling = `lower_camel_case`
-      SOURCE invoice_payload = ls_inv
-      RESULT JSON lv_json.
-    out->write( data = lv_json name = 'CamelCase JSON' ).
+      SOURCE invoice_payload = invoice
+      RESULT JSON json_output.
+    out->write( data = json_output name = 'CamelCase JSON' ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -240,7 +240,7 @@ In Managed RAP Business Objects, the **`WITH CHANGES`** addition on `READ ENTITI
 - **`%control`**: Flags (`'01'`) indicating which fields were modified.
 - **Deleted instances** appear directly in `RESULT` (with `%tky` and `%chg = 'D'`) rather than `FAILED`.
 
-1. Click :ui[Run (F9)]{type=button} to execute a create, an update, and a delete in one RAP transaction and inspect `lt_changes`:
+1. Click :ui[Run (F9)]{type=button} to execute a create, an update, and a delete in one RAP transaction and inspect `travel_changes`:
 
 :::playground{title="Step 5 — Managed RAP + READ ENTITIES WITH CHANGES" entity="ZI_RAP_Travel"}
 ```cds [zi_rap_travel.ddls.asddls]
@@ -301,7 +301,7 @@ CLASS lhc_travel IMPLEMENTATION.
     MODIFY ENTITIES OF ZI_RAP_Travel IN LOCAL MODE
       ENTITY Travel
       UPDATE FIELDS ( OverallStatus )
-      WITH VALUE #( FOR k IN keys ( %tky = k-%tky OverallStatus = 'O' ) ).
+      WITH VALUE #( FOR key IN keys ( %tky = key-%tky OverallStatus = 'O' ) ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -314,23 +314,23 @@ MODIFY ENTITIES OF ZI_RAP_Travel
   UPDATE FIELDS ( Description )
     WITH VALUE #( ( TravelId = '00000002' Description = `Updated Itinerary` ) )
   DELETE FROM VALUE #( ( TravelId = '00000005' ) )
-  MAPPED FINAL(ls_mapped).
+  MAPPED FINAL(mapped_entities).
 
-FINAL(lv_new_id) = ls_mapped-travel[ 1 ]-TravelId.
-DATA lt_changes TYPE TABLE FOR READ CHANGES ZI_RAP_Travel.
+FINAL(new_travel_id) = mapped_entities-travel[ 1 ]-TravelId.
+DATA travel_changes TYPE TABLE FOR READ CHANGES ZI_RAP_Travel.
 
 READ ENTITIES OF ZI_RAP_Travel IN LOCAL MODE
   ENTITY Travel
   WITH CHANGES
   ALL FIELDS WITH VALUE #(
-    ( TravelId = lv_new_id )
+    ( TravelId = new_travel_id )
     ( TravelId = '00000002' )
     ( TravelId = '00000005' )
   )
-  RESULT lt_changes.
+  RESULT travel_changes.
 
-LOOP AT lt_changes INTO FINAL(ls_chg).
-  out->write( |Travel={ ls_chg-TravelId } %chg={ ls_chg-%chg } DescCtrl={ ls_chg-%control-Description }| ).
+LOOP AT travel_changes INTO FINAL(change).
+  out->write( |Travel={ change-TravelId } %chg={ change-%chg } DescCtrl={ change-%control-Description }| ).
 ENDLOOP.
 ```
 :::
@@ -342,46 +342,46 @@ ENDLOOP.
 Put your ABAP Cloud 2611/2702 skills to the test! Implement a local class `lcl_fare_calc` that uses a **Polymorphic Structure** (`TYPE ANY STRUCTURE CONTAINING`) so any flight or booking structure containing `base_fare` and `surcharge` can be priced cleanly.
 
 1. Use the sandbox below to test your implementation of `lcl_fare_calc=>total_with_tax`:
-   - Define `TYPES ty_money TYPE p LENGTH 8 DECIMALS 2.` and `TYPES ty_fare_input TYPE ANY STRUCTURE CONTAINING base_fare TYPE ty_money surcharge TYPE ty_money.` in the `PUBLIC SECTION` of `lcl_fare_calc`.
-   - Define `CLASS-METHODS total_with_tax IMPORTING is_fare TYPE ty_fare_input RETURNING VALUE(rv_total) TYPE ty_money.`
-   - Compute `( is_fare-base_fare + is_fare-surcharge ) * p`1.19`` so commercial rounding to 2 decimal places applies automatically.
+   - Define `TYPES money TYPE p LENGTH 8 DECIMALS 2.` and `TYPES fare_input TYPE ANY STRUCTURE CONTAINING base_fare TYPE money surcharge TYPE money.` in the `PUBLIC SECTION` of `lcl_fare_calc`.
+   - Define `CLASS-METHODS total_with_tax IMPORTING fare TYPE fare_input RETURNING VALUE(result) TYPE money.`
+   - Compute `( fare-base_fare + fare-surcharge ) * p`1.19`` so commercial rounding to 2 decimal places applies automatically.
 
 :::playground{title="Step 6 — Sandbox for Your Solution"}
 ```abap [zcl_solution.abap]
 CLASS lcl_fare_calc DEFINITION.
   PUBLIC SECTION.
-    TYPES ty_money TYPE p LENGTH 8 DECIMALS 2.
-    TYPES ty_fare_input TYPE ANY STRUCTURE CONTAINING
-      base_fare TYPE ty_money
-      surcharge TYPE ty_money.
+    TYPES money TYPE p LENGTH 8 DECIMALS 2.
+    TYPES fare_input TYPE ANY STRUCTURE CONTAINING
+      base_fare TYPE money
+      surcharge TYPE money.
 
     CLASS-METHODS total_with_tax
-      IMPORTING is_fare TYPE ty_fare_input
-      RETURNING VALUE(rv_total) TYPE ty_money.
+      IMPORTING fare          TYPE fare_input
+      RETURNING VALUE(result) TYPE money.
 ENDCLASS.
 
 CLASS lcl_fare_calc IMPLEMENTATION.
   METHOD total_with_tax.
     " Compute ( base_fare + surcharge ) * 1.19
-    rv_total = ( is_fare-base_fare + is_fare-surcharge ) * p`1.19`.
+    result = ( fare-base_fare + fare-surcharge ) * p`1.19`.
   ENDMETHOD.
 ENDCLASS.
 
-TYPES: BEGIN OF ty_sample_booking,
+TYPES: BEGIN OF booking_record,
          carrid    TYPE c LENGTH 3,
-         surcharge TYPE lcl_fare_calc=>ty_money,
-         base_fare TYPE lcl_fare_calc=>ty_money,
-       END OF ty_sample_booking.
+         surcharge TYPE lcl_fare_calc=>money,
+         base_fare TYPE lcl_fare_calc=>money,
+       END OF booking_record.
 
-FINAL(ls_sample) = VALUE ty_sample_booking( carrid = 'LH' base_fare = p`100.00` surcharge = p`20.00` ).
-out->write( |Total with 19% VAT: { lcl_fare_calc=>total_with_tax( ls_sample ) }| ).
+FINAL(sample_booking) = VALUE booking_record( carrid = 'LH' base_fare = p`100.00` surcharge = p`20.00` ).
+out->write( |Total with 19% VAT: { lcl_fare_calc=>total_with_tax( sample_booking ) }| ).
 ```
 :::
 
 2. Paste your `lcl_fare_calc` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit verification suite!
 
 > [!HINT]
-> Make sure your code uses clean ABAP Cloud syntax (no classic `WRITE` or `MOVE` statements) and multiplies `( is_fare-base_fare + is_fare-surcharge )` by ``p`1.19` `` (or `'1.19'`).
+> Make sure your code uses clean ABAP Cloud syntax (no classic `WRITE` or `MOVE` statements) and multiplies `( fare-base_fare + fare-surcharge )` by ``p`1.19` `` (or `'1.19'`).
 
 > [!TROUBLESHOOT] Classic `WRITE` statement rejected by Gatekeeper
-> In ABAP Cloud (`abap_for_cloud_development`), classic list output (`WRITE lv_x.`) is forbidden. Always use `out->write( ... )` via `if_oo_adt_classrun`, or return the result from your method parameter `rv_total`.
+> In ABAP Cloud (`abap_for_cloud_development`), classic list output (`WRITE amount.`) is forbidden. Always use `out->write( ... )` via `if_oo_adt_classrun`, or return the result from your method parameter `result`.
