@@ -51,14 +51,17 @@ DATA  is_active    TYPE b VALUE true.
 FINAL(is_longhaul) = is_active AND base_fare >= p`500.00`.
 
 out->write( |{ banner }| ).
-out->write( |Date={ departure } Time={ boarding } LongHaul={ is_longhaul }| ).
+" String templates default to locale-independent RAW formats (20271231 / 125300 / X)
+out->write( |Raw:       Date={ departure } Time={ boarding } LongHaul={ is_longhaul }| ).
+" Use explicit formatting options for ISO / user / XSD output
+out->write( |Formatted: Date={ departure DATE = ISO } Time={ boarding TIME = ISO } LongHaul={ is_longhaul XSD = YES }| ).
 ```
 :::
 
 2. Try changing `base_fare` to ``p`320.00` ``, press :kbd[Shift+F1] (:ui[Pretty Printer]{type=button}), and press :kbd[F9] again to watch `LongHaul` update immediately.
 
 > [!RESULT]
-> The inline ADT Console prints `Welcome to ABAP Cloud 2611 / 2702!` followed by `Date=20271231 Time=125300 LongHaul=X`.
+> The inline ADT Console prints `Welcome to ABAP Cloud 2611 / 2702!`, followed by the default raw template output (`Date=20271231 Time=125300 LongHaul=X`) and the formatted output (`Date=2027-12-31 Time=12:53:00 LongHaul=true`).
 
 ---
 
