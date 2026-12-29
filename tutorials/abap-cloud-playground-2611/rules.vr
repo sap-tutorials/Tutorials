@@ -1,3 +1,4 @@
+# @ims-stage: 9c2e116a318550c3
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -6,11 +7,11 @@ single-choice
 Which ABAP 2611 / 2702 feature lets you assign a logical comparison like `is_active AND base_fare >= p`500.00`` directly to `FINAL(is_longhaul)` without wrapping it in `xsdbool( )`?
 
 ###Match
+@stored-in-ims
 [ ] Untyped text symbols
-[x] First-class Boolean Value Expressions
+[ ] First-class Boolean Value Expressions
 [ ] Classic `MOVE` conversion rules
 [ ] Macro expansion
-
 [VALIDATE_2]
 ###Rule
 single-choice
@@ -19,11 +20,11 @@ single-choice
 In the analytical ABAP SQL query in Step 2, what does `ROW_NUMBER( ) OVER( PARTITION BY carrier_id ORDER BY price_eur DESCENDING )` compute?
 
 ###Match
+@stored-in-ims
 [ ] A single sequential row number across the entire `/dmo/flight` table
-[x] A 1-based fare rank that restarts for each distinct `carrier_id`
+[ ] A 1-based fare rank that restarts for each distinct `carrier_id`
 [ ] The total count of airlines in `/dmo/carrier`
 [ ] The average fare in `USD`
-
 [VALIDATE_3]
 ###Rule
 single-choice
@@ -32,11 +33,11 @@ single-choice
 When a query selects `_Customer.last_name` from `ZI_Accepted_Travel`, how is the CDS association `_Customer` evaluated?
 
 ###Match
-[x] It is automatically lowered into an on-demand `LEFT OUTER JOIN` using the association's `ON` condition
+@stored-in-ims
+[ ] It is automatically lowered into an on-demand `LEFT OUTER JOIN` using the association's `ON` condition
 [ ] It raises a syntax error unless an explicit `INNER JOIN` is written in the consumer query
 [ ] It deletes unmatched rows from `/dmo/travel`
 [ ] It requires a separate `LOOP AT` over `/dmo/customer`
-
 [VALIDATE_4]
 ###Rule
 multiple-choice
@@ -45,11 +46,11 @@ multiple-choice
 Which two statements accurately describe `TYPES taxable_document TYPE ANY STRUCTURE CONTAINING net_amount TYPE i tax_amount TYPE i.`?
 
 ###Match
-[x] A concrete structure passed to a `taxable_document` parameter can declare `tax_amount` before `net_amount` and include additional components
-[x] Extra components on the passed structure remain intact across `IMPORTING` and `CHANGING` calls
+@stored-in-ims
+[ ] A concrete structure passed to a `taxable_document` parameter can declare `tax_amount` before `net_amount` and include additional components
+[ ] Extra components on the passed structure remain intact across `IMPORTING` and `CHANGING` calls
 [ ] Concrete data variables can be declared directly with `DATA document TYPE taxable_document.` without a concrete structure type
 [ ] Component order in the concrete structure must strictly match `taxable_document`
-
 [VALIDATE_5]
 ###Rule
 single-choice
@@ -58,11 +59,11 @@ single-choice
 How does `READ ENTITIES ... IN LOCAL MODE ... WITH CHANGES` handle an instance that was deleted earlier in the same RAP transaction?
 
 ###Match
+@stored-in-ims
 [ ] It omits the instance from `RESULT` and places it in `FAILED`
-[x] It returns the instance in `RESULT` with `%tky` and `%chg = if_abap_behv=>cop-delete` (`'D'`) populated
+[ ] It returns the instance in `RESULT` with `%tky` and `%chg = if_abap_behv=>cop-delete` (`'D'`) populated
 [ ] It automatically rolls back the RAP transaction
 [ ] It sets `%chg` to `'C'`
-
 [CODECHECK_6]
 ###Goal
 Implement `lcl_fare_calc` with `TYPES money TYPE p LENGTH 8 DECIMALS 2.`, polymorphic structure `fare_input` (`ANY STRUCTURE CONTAINING base_fare TYPE money surcharge TYPE money`), and static method `total_with_tax` returning `( fare-base_fare + fare-surcharge ) * 1.19` rounded commercially to 2 decimal places.
@@ -72,54 +73,4 @@ abap
 - Declare `TYPES money TYPE p LENGTH 8 DECIMALS 2.` and `TYPES fare_input TYPE ANY STRUCTURE CONTAINING base_fare TYPE money surcharge TYPE money.`
 - Compute `result = ( fare-base_fare + fare-surcharge ) * p`1.19`.` inside `METHOD total_with_tax.`
 ###ReferenceSolution
-```abap
-CLASS lcl_fare_calc DEFINITION.
-  PUBLIC SECTION.
-    TYPES money TYPE p LENGTH 8 DECIMALS 2.
-    TYPES fare_input TYPE ANY STRUCTURE CONTAINING
-      base_fare TYPE money
-      surcharge TYPE money.
-
-    CLASS-METHODS total_with_tax
-      IMPORTING fare          TYPE fare_input
-      RETURNING VALUE(result) TYPE money.
-ENDCLASS.
-
-CLASS lcl_fare_calc IMPLEMENTATION.
-  METHOD total_with_tax.
-    result = ( fare-base_fare + fare-surcharge ) * p`1.19`.
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS ltcl_fare_grader DEFINITION FOR TESTING RISK LEVEL HARMLESS DURATION SHORT.
-  PRIVATE SECTION.
-    METHODS test_standard_order FOR TESTING.
-    METHODS test_reversed_polymorphic_struct FOR TESTING.
-ENDCLASS.
-
-CLASS ltcl_fare_grader IMPLEMENTATION.
-  METHOD test_standard_order.
-    TYPES: BEGIN OF standard_fare,
-             base_fare TYPE p LENGTH 8 DECIMALS 2,
-             surcharge TYPE p LENGTH 8 DECIMALS 2,
-           END OF standard_fare.
-    FINAL(fare) = VALUE standard_fare( base_fare = p`100.00` surcharge = p`20.00` ).
-    cl_abap_unit_assert=>assert_equals(
-      act = lcl_fare_calc=>total_with_tax( fare )
-      exp = '142.80' ).
-  ENDMETHOD.
-
-  METHOD test_reversed_polymorphic_struct.
-    TYPES: BEGIN OF extended_booking,
-             carrier   TYPE c LENGTH 3,
-             surcharge TYPE p LENGTH 8 DECIMALS 2,
-             note      TYPE string,
-             base_fare TYPE p LENGTH 8 DECIMALS 2,
-           END OF extended_booking.
-    FINAL(booking) = VALUE extended_booking( carrier = 'SQ' surcharge = p`5.00` note = `Elastic` base_fare = p`14.95` ).
-    cl_abap_unit_assert=>assert_equals(
-      act = lcl_fare_calc=>total_with_tax( booking )
-      exp = '23.74' ).
-  ENDMETHOD.
-ENDCLASS.
-```
+@stored-in-ims
