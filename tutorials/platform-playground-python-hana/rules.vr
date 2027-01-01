@@ -1,3 +1,4 @@
+# @ims-stage: d8723bcceec0b451
 [GRADING_CONTEXT]
 ###Domain
 This tutorial teaches Python 3 connectivity and analytics against SAP HANA Cloud on SAP Business AI Platform (Cloud Foundry runtime on SAP platform) using cfenv, sap.cf_logging, hdbcli.dbapi, and hana_ml.dataframe over the pre-seeded /DMO/FLIGHT table.
@@ -14,8 +15,9 @@ single-choice
 Which `cfenv` method call locates a bound SAP HANA Cloud service instance from `VCAP_SERVICES` by its service type rather than a hard-coded instance name?
 
 ###Match
+@stored-in-ims
 [ ] `env.get_credentials("hana")`
-[x] `env.get_service(label="hana")`
+[ ] `env.get_service(label="hana")`
 [ ] `env.open_connection(type="hana")`
 [ ] `env.read_binding("VCAP_HANA")`
 [VALIDATE_1]
@@ -28,8 +30,9 @@ multiple-choice
 Which two practices should you follow when executing SQL queries with `hdbcli.dbapi` in Python?
 
 ###Match
-[x] Pass filter values via `?` positional placeholders instead of interpolating variables into the SQL string
-[x] Open connections and cursors inside `with` context managers so database resources close reliably
+@stored-in-ims
+[ ] Pass filter values via `?` positional placeholders instead of interpolating variables into the SQL string
+[ ] Open connections and cursors inside `with` context managers so database resources close reliably
 [ ] Build SQL statements with Python f-strings so SAP HANA Cloud skips parameter binding
 [ ] Log `creds["password"]` at `INFO` level to verify `VCAP_SERVICES` parsing
 [VALIDATE_2]
@@ -42,9 +45,10 @@ single-choice
 After executing `INSERT` and `UPDATE` statements against a table via `hdbcli.dbapi`, which method persists the transaction changes?
 
 ###Match
+@stored-in-ims
 [ ] `cur.fetchall()`
 [ ] `cur.flush()`
-[x] `conn.commit()`
+[ ] `conn.commit()`
 [ ] `conn.description()`
 [VALIDATE_3]
 
@@ -56,10 +60,11 @@ single-choice
 In `hana_ml.dataframe`, which method materializes a lazy DataFrame pipeline from SAP HANA Cloud into a client-side Python DataFrame?
 
 ###Match
+@stored-in-ims
 [ ] `.filter()`
 [ ] `.select()`
 [ ] `.sort()`
-[x] `.collect()`
+[ ] `.collect()`
 [VALIDATE_4]
 
 [VALIDATE_5]
@@ -70,8 +75,9 @@ single-choice
 Why is it recommended to place functions like `summarize_fares`, `export_json`, and `export_csv` in a separate `kpi_utils.py` module instead of mixing them with `hdbcli` query code in `main.py`?
 
 ###Match
+@stored-in-ims
 [ ] Python forbids importing `json` and `statistics` in the same file as `hdbcli`
-[x] Separating pure KPI calculations and serializers from database access makes them reusable and independently unit-testable
+[ ] Separating pure KPI calculations and serializers from database access makes them reusable and independently unit-testable
 [ ] `hdbcli.dbapi` requires every query to live in a separate file from `print()`
 [ ] Cloud Foundry runtime on SAP platform only executes helper functions named in `kpi_utils.py`
 [VALIDATE_5]
@@ -86,29 +92,4 @@ python
 - Aggregate in SAP HANA Cloud with `SELECT CARRIER_ID, SUM(SEATS_OCCUPIED), SUM(SEATS_MAX) FROM /DMO/FLIGHT GROUP BY CARRIER_ID`.
 - Sort the filtered results using `sorted(results, key=lambda r: r["load_factor_pct"], reverse=True)`.
 ###ReferenceSolution
-def calc_load_factor(seats_occupied, seats_max):
-    if seats_max <= 0:
-        return 0.0
-    return round((seats_occupied / seats_max) * 100, 2)
-
-
-def get_high_load_carriers(conn, min_load_pct=80.0):
-    with conn.cursor() as cur:
-        cur.execute(
-            "SELECT CARRIER_ID, SUM(SEATS_OCCUPIED), SUM(SEATS_MAX) "
-            "FROM /DMO/FLIGHT GROUP BY CARRIER_ID"
-        )
-        rows = cur.fetchall()
-
-    results = []
-    for carrier_id, occupied, max_seats in rows:
-        load_pct = calc_load_factor(occupied, max_seats)
-        if load_pct >= min_load_pct:
-            results.append({
-                "carrier_id": carrier_id,
-                "seats_occupied": occupied,
-                "seats_max": max_seats,
-                "load_factor_pct": load_pct,
-            })
-
-    return sorted(results, key=lambda r: r["load_factor_pct"], reverse=True)
+@stored-in-ims

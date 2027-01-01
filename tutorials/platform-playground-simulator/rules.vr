@@ -1,3 +1,4 @@
+# @ims-stage: c58871d71dac5b1f
 [GRADING_CONTEXT]
 ###Domain
 This tutorial teaches simulating SAP Business AI Platform account topology, btp and cf CLI operations, OAuth 2.0 service on SAP platform (xs-security.json) JWT scopes, Application Router (xs-app.json) route debugging, Destination service on SAP platform (Internet vs OnPremise Cloud Connector), and Multi-Target Application (mta.yaml) dependency graphs and deployments.
@@ -14,8 +15,9 @@ single-choice
 Which `cf` CLI command lets you inspect the live `VCAP_SERVICES` JSON credentials generated after binding a service instance to an application on Cloud Foundry runtime on SAP platform?
 
 ###Match
+@stored-in-ims
 [ ] `cf routes`
-[x] `cf env <app>`
+[ ] `cf env <app>`
 [ ] `cf restart <app>`
 [ ] `btp list accounts/subaccount`
 [VALIDATE_1]
@@ -28,9 +30,10 @@ single-choice
 In `xs-security.json` for OAuth 2.0 service on SAP platform, what happens at runtime when you define a scope named `"$XSAPPNAME.Admin"`?
 
 ###Match
+@stored-in-ims
 [ ] AppRouter rejects the descriptor unless the literal string `$XSAPPNAME` is removed
 [ ] The scope is granted automatically to anonymous callers
-[x] `$XSAPPNAME` is resolved to the descriptor's `xsappname` value (for example, `bookshop-security.Admin`) in minted JWTs
+[ ] `$XSAPPNAME` is resolved to the descriptor's `xsappname` value (for example, `bookshop-security.Admin`) in minted JWTs
 [ ] The scope bypasses all `role-templates` and `role-collections`
 [VALIDATE_2]
 
@@ -42,9 +45,10 @@ single-choice
 An AppRouter route in `xs-app.json` has `"authenticationType": "xsuaa"` and `"scope": { "GET": ["$XSAPPNAME.Viewer", "$XSAPPNAME.Admin"], "POST": "$XSAPPNAME.Admin" }`. What HTTP status code does AppRouter return when an authenticated `viewer` (holding only `Viewer` scope) sends `POST /api/catalog/Books`?
 
 ###Match
+@stored-in-ims
 [ ] `200 Forward`
 [ ] `401 Unauthorized`
-[x] `403 Forbidden`
+[ ] `403 Forbidden`
 [ ] `404 No Matching Route`
 [VALIDATE_3]
 
@@ -56,8 +60,9 @@ multiple-choice
 Which two properties on an `OnPremise` entry in Destination service on SAP platform enable Cloud Connector virtual-host tunneling with end-user identity propagation?
 
 ###Match
-[x] `"ProxyType": "OnPremise"`
-[x] `"Authentication": "PrincipalPropagation"`
+@stored-in-ims
+[ ] `"ProxyType": "OnPremise"`
+[ ] `"Authentication": "PrincipalPropagation"`
 [ ] `"ProxyType": "Internet"`
 [ ] `"Authentication": "NoAuthentication"`
 [VALIDATE_4]
@@ -70,8 +75,9 @@ single-choice
 In `mta.yaml`, `bookshop-approuter` requires `bookshop-srv-api` (provided by `bookshop-srv`), and `bookshop-srv` requires `bookshop-hana` and `bookshop-xsuaa`. What deployment order does topological sorting compute?
 
 ###Match
+@stored-in-ims
 [ ] Modules first (`bookshop-approuter`, `bookshop-srv`), then managed service resources
-[x] Managed service resources first (`bookshop-hana`, `bookshop-xsuaa`, `bookshop-destination`), then `bookshop-srv`, then `bookshop-approuter`
+[ ] Managed service resources first (`bookshop-hana`, `bookshop-xsuaa`, `bookshop-destination`), then `bookshop-srv`, then `bookshop-approuter`
 [ ] Alphabetical order across all modules and resources regardless of `requires`
 [ ] `bookshop-approuter` first so routes exist before `bookshop-srv` starts
 [VALIDATE_5]
@@ -85,24 +91,4 @@ json
 - Add `"scope": "$XSAPPNAME.Admin"` to the `^/admin/(.*)$` route object in `xs-app.json`.
 - Keep `"authenticationType": "xsuaa"` and `"csrfProtection": true` on the admin route, and ensure valid JSON commas.
 ###ReferenceSolution
-{
-  "welcomeFile": "/index.html",
-  "authenticationMethod": "route",
-  "routes": [
-    {
-      "source": "^/admin/(.*)$",
-      "target": "/odata/v4/$1",
-      "destination": "cap-bookshop",
-      "authenticationType": "xsuaa",
-      "csrfProtection": true,
-      "scope": "$XSAPPNAME.Admin"
-    },
-    {
-      "source": "^/api/(.*)$",
-      "target": "/odata/v4/catalog/$1",
-      "destination": "cap-bookshop",
-      "authenticationType": "xsuaa",
-      "scope": ["$XSAPPNAME.Viewer", "$XSAPPNAME.Admin"]
-    }
-  ]
-}
+@stored-in-ims

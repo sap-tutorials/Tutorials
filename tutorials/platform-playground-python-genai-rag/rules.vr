@@ -1,3 +1,4 @@
+# @ims-stage: 20a0a86df2308a8d
 [GRADING_CONTEXT]
 ###Domain
 This tutorial teaches building a Python Retrieval-Augmented Generation (RAG) pipeline on SAP Business AI Platform using SAP AI Core (ai_core_sdk), SAP Generative AI Hub (gen_ai_hub.proxy.native.openai and gen_ai_hub.proxy.langchain.openai), and SAP HANA Cloud Vector Engine (hdbcli.dbapi with REAL_VECTOR, TO_REAL_VECTOR, COSINE_SIMILARITY, and L2DISTANCE).
@@ -14,8 +15,9 @@ single-choice
 Which `ai_core_sdk` client class and method list active foundation model deployments filtered by status on **SAP AI Core**?
 
 ###Match
+@stored-in-ims
 [ ] `HanaVectorClient().list_deployments()`
-[x] `AICoreV2Client(...).deployment.query(status="RUNNING")`
+[ ] `AICoreV2Client(...).deployment.query(status="RUNNING")`
 [ ] `GenAIHubClient().scenario.get(status="ACTIVE")`
 [ ] `OpenAIProxy().deployments.list()`
 [VALIDATE_1]
@@ -28,9 +30,10 @@ single-choice
 In **SAP HANA Cloud Vector Engine** SQL, which function converts a serialized JSON float array parameter into a native `REAL_VECTOR` for `COSINE_SIMILARITY` ranking?
 
 ###Match
+@stored-in-ims
 [ ] `CAST_TO_ARRAY(?)`
 [ ] `VECTOR_PARSE(?)`
-[x] `TO_REAL_VECTOR(?)`
+[ ] `TO_REAL_VECTOR(?)`
 [ ] `EMBEDDING_FROM_JSON(?)`
 [VALIDATE_2]
 
@@ -42,8 +45,9 @@ multiple-choice
 Which two `ORDER BY` rules correctly return the closest semantic matches first in **SAP HANA Cloud Vector Engine**?
 
 ###Match
-[x] `ORDER BY COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?)) DESC`
-[x] `ORDER BY L2DISTANCE(EMBEDDING, TO_REAL_VECTOR(?)) ASC`
+@stored-in-ims
+[ ] `ORDER BY COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?)) DESC`
+[ ] `ORDER BY L2DISTANCE(EMBEDDING, TO_REAL_VECTOR(?)) ASC`
 [ ] `ORDER BY COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?)) ASC`
 [ ] `ORDER BY L2DISTANCE(EMBEDDING, TO_REAL_VECTOR(?)) DESC`
 [VALIDATE_3]
@@ -56,9 +60,10 @@ single-choice
 When calling `openai.chat.completions.create(...)` via `gen_ai_hub.proxy.native.openai`, where are the prompt, completion, and total token counts exposed on the returned `completion` object?
 
 ###Match
+@stored-in-ims
 [ ] `completion.choices[0].tokens`
 [ ] `completion.metadata["token_count"]`
-[x] `completion.usage` (`prompt_tokens`, `completion_tokens`, `total_tokens`)
+[ ] `completion.usage` (`prompt_tokens`, `completion_tokens`, `total_tokens`)
 [ ] `completion.headers["x-token-usage"]`
 [VALIDATE_4]
 
@@ -70,8 +75,9 @@ single-choice
 Which keyword argument binds `OpenAIEmbeddings` and `ChatOpenAI` from `gen_ai_hub.proxy.langchain.openai` to a deployed foundation model on **SAP AI Core**?
 
 ###Match
+@stored-in-ims
 [ ] `hana_deployment_id`
-[x] `proxy_model_name`
+[ ] `proxy_model_name`
 [ ] `vendor_api_key`
 [ ] `scenario_endpoint`
 [VALIDATE_5]
@@ -86,44 +92,4 @@ python
 - Execute `"SELECT TITLE, CONTENT, COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?)) AS SCORE FROM SAP_DOCS_VECTORS ORDER BY SCORE DESC LIMIT ?"` with `(json.dumps(query_vec), top_k)`.
 - Format the retrieved rows into a context string, call `openai.chat.completions.create(model_name="gpt-4o", messages=[...], temperature=0.0)`, and return `{"titles": titles, "answer": completion.choices[0].message.content}`.
 ###ReferenceSolution
-import json
-from hdbcli import dbapi
-from gen_ai_hub.proxy.native import openai
-
-
-def ask_sap_docs(question, top_k=2):
-    query_vec = openai.embeddings.create(
-        model_name="text-embedding-3-small",
-        input=question,
-    ).data[0].embedding
-
-    with dbapi.connect(address="sandbox.hana.cloud.sap.internal", port=443) as conn:
-        cur = conn.cursor()
-        cur.execute(
-            "SELECT TITLE, CONTENT, COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?)) AS SCORE "
-            "FROM SAP_DOCS_VECTORS "
-            "ORDER BY SCORE DESC "
-            "LIMIT ?",
-            (json.dumps(query_vec), top_k),
-        )
-        hits = cur.fetchall()
-
-    titles = [title for title, _, _ in hits]
-    context = "\n".join([
-        f"- [{title}] (score={score:.3f}): {content}"
-        for title, content, score in hits
-    ])
-
-    completion = openai.chat.completions.create(
-        model_name="gpt-4o",
-        messages=[
-            {"role": "system", "content": "Answer concisely using only the retrieved context."},
-            {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
-        ],
-        temperature=0.0,
-    )
-
-    return {
-        "titles": titles,
-        "answer": completion.choices[0].message.content,
-    }
+@stored-in-ims
