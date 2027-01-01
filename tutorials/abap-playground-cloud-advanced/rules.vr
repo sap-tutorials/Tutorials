@@ -1,0 +1,76 @@
+# @ims-stage: 680f14e4c34c914f
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In a Managed RAP Behavior Definition, what does `field ( readonly, numbering : managed ) TravelId;` instruct the RAP runtime to do?
+
+###Match
+@stored-in-ims
+[ ] Require callers to supply `TravelId` manually on every `CREATE`
+[ ] Automatically generate key values for `TravelId` during `CREATE` and prevent external callers from modifying it
+[ ] Delete `TravelId` from the database table `/dmo/travel`
+[ ] Expose `TravelId` only inside `DELETE` operations
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+When does `validation validateDates on save { create; update; field BeginDate, EndDate; }` execute in a RAP transaction?
+
+###Match
+@stored-in-ims
+[ ] Before the class constructor runs
+[ ] Only during `SELECT FROM /dmo/travel`
+[ ] During the RAP Save Sequence triggered by `COMMIT ENTITIES`, blocking persistence if `failed-travel` is populated
+[ ] After rows are permanently committed to `/dmo/travel`
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+Why do Behavior Pool handlers call `MODIFY ENTITIES OF ZI_Adv_Travel IN LOCAL MODE` instead of omitting `IN LOCAL MODE`?
+
+###Match
+@stored-in-ims
+[ ] To bypass `COMMIT ENTITIES`
+[ ] To allow internal BO handlers to update read-only fields and skip external authorization checks within the same BO
+[ ] To switch the language version back to classic R/3
+[ ] To disable all determinations permanently
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+In `MODIFY ENTITIES ... CREATE ... CREATE BY \_Booking`, what connects newly created child bookings to an unsaved parent travel whose managed `TravelId` is not known yet?
+
+###Match
+@stored-in-ims
+[ ] A hardcoded SQL foreign key trigger
+[ ] Matching the parent's temporary `%cid` with the child's `%cid_ref`
+[ ] Calling `COMMIT ENTITIES` twice before inserting children
+[ ] Copying `sy-tabix` manually
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two artifacts work together in Step 5 to publish `ZI_Travel_Svc` as an authorized OData V4 entity set?
+
+###Match
+@stored-in-ims
+[ ] The Service Definition (`zui_travel_v4.srvd.assrvd`) containing `expose ZI_Travel_Svc as Travel;`
+[ ] The CDS Access Control (`zi_travel_svc.dcls.asdcls`) enforcing `where OverallStatus <> 'X'`
+[ ] A classic Dynpro screen painter module
+[ ] A `REPORT` program with `WRITE` statements
+[CODECHECK_6]
+###Goal
+Implement `lcl_travel_guard=>validate_transition` to reject inverted dates (`end_date < begin_date`), non-open source statuses (`current_status <> 'O'`), and target statuses other than `'A'` or `'X'`.
+###Language
+abap
+###Hints
+- Return `VALUE #( is_valid = abap_false reason = ... )` and `RETURN.` on each violated rule.
+- Only return `is_valid = abap_true` when `end_date >= begin_date`, `current_status = 'O'`, and `target_status` is `'A'` or `'X'`.
+###ReferenceSolution
+@stored-in-ims

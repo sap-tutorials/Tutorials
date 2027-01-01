@@ -1,0 +1,76 @@
+# @ims-stage: c90c7bf2926e9aaf
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which requirement must an internal table meet to be used as the source of a single-table `FILTER #( itab WHERE ... )` expression?
+
+###Match
+@stored-in-ims
+[ ] It must be an unindexed `STANDARD TABLE` with `EMPTY KEY`
+[ ] It must have a `SORTED` or `HASHED` key matching the `WHERE` condition
+[ ] It must be stored in `/dmo/flight`
+[ ] It must contain only `STRING` columns
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Inside `LOOP AT flights INTO FINAL(row) GROUP BY ( carrier_id = row-carrier_id size = GROUP SIZE ) INTO FINAL(grp)`, what does `grp-size` hold?
+
+###Match
+@stored-in-ims
+[ ] The byte size of the `flights` table
+[ ] The number of rows belonging to the current `carrier_id` group
+[ ] The maximum value of `seats_occupied`
+[ ] The total number of distinct carriers
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How do you reference an in-memory ABAP internal table named `promos` as a join source in Hybrid ABAP SQL?
+
+###Match
+@stored-in-ims
+[ ] `INNER JOIN promos AS promo`
+[ ] `INNER JOIN @promos AS promo`
+[ ] `INNER JOIN :promos AS promo`
+[ ] `INNER JOIN $promos AS promo`
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which two released ABAP Cloud standard classes were used in Step 4 to inspect structure fields at runtime and serialize CamelCase JSON?
+
+###Match
+@stored-in-ims
+[ ] `CL_ABAP_TYPEDESCR` / `CL_ABAP_STRUCTDESCR`
+[ ] `/UI2/CL_JSON`
+[ ] `CL_GUI_FRONTEND_SERVICES`
+[ ] `CL_ABAP_LIST_UTILITIES`
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+Which regular expression parameter should you use with `matches( )` and `match( )` in ABAP Cloud?
+
+###Match
+@stored-in-ims
+[ ] `regex = ...` (classic POSIX)
+[ ] `pcre = ...` (Perl Compatible Regular Expressions)
+[ ] `glob = ...`
+[ ] `like = ...`
+[CODECHECK_6]
+###Goal
+Implement `lcl_revenue_rollup=>summarize_by_carrier` to group `booking_lines` by `carrier_id` and return a sorted table of `(carrier_id, bookings, total)` totals.
+###Language
+abap
+###Hints
+- Use `LOOP AT lines INTO FINAL(line) GROUP BY ( carrier_id = line-carrier_id size = GROUP SIZE ) ASCENDING INTO FINAL(grp).`
+- Sum `member-amount` inside `LOOP AT GROUP grp INTO FINAL(member).` and insert with `INSERT VALUE #( ... ) INTO TABLE result.`
+###ReferenceSolution
+@stored-in-ims

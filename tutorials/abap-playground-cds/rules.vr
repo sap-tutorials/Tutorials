@@ -1,0 +1,76 @@
+# @ims-stage: ceac44ee6972c1cb
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which CDS statement defines a modern ABAP Cloud View Entity without requiring a legacy `@AbapCatalog.sqlViewName` DDIC view?
+
+###Match
+@stored-in-ims
+[ ] `define classic view`
+[ ] `define view entity`
+[ ] `create table view`
+[ ] `define legacy projection`
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Why did Step 2 wrap the `CASE` expression for `OccupancyTier` inside `cast( ... as abap.char( 8 ) )`?
+
+###Match
+@stored-in-ims
+[ ] To convert the text into a numeric integer
+[ ] To ensure the column length accommodates longer branch literals like `'MEDIUM'` without truncating to the length of `'HIGH'`
+[ ] Because `CASE` expressions cannot return string literals in CDS
+[ ] To bypass DCL authorization checks
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How does the CDS relational engine evaluate an association such as `association [0..1] to /dmo/carrier as _Carrier`?
+
+###Match
+@stored-in-ims
+[ ] It materializes a permanent copy of `/dmo/carrier` on disk
+[ ] It lowers path expressions such as `_Carrier.name` into an on-demand `LEFT OUTER JOIN` only when requested
+[ ] It always forces a Cartesian cross join
+[ ] It runs a separate ABAP `LOOP` for each row
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Inside a parameterized CDS View Entity (`with parameters p_currency : abap.cuky( 5 )`), how do you reference the parameter in the `WHERE` clause?
+
+###Match
+@stored-in-ims
+[ ] `@p_currency`
+[ ] `$projection.p_currency`
+[ ] `$parameters.p_currency`
+[ ] `:p_currency`
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two elements are required to enforce row-level security with CDS Access Control (DCL) on `ZI_Travel_Secured`?
+
+###Match
+@stored-in-ims
+[ ] `@AccessControl.authorizationCheck: #CHECK` on the CDS View Entity
+[ ] A `.dcls.asdcls` access control file containing `define role ... { grant select on ZI_Travel_Secured where ...; }`
+[ ] Replacing `define root view entity` with a classic `REPORT`
+[ ] Adding `BYPASSING BUFFER` to every `SELECT`
+[CODECHECK_6]
+###Goal
+Implement `lcl_route_analytics=>summarize_by_currency` to query `/dmo/flight` for `@currency`, aggregate `COUNT( * ) AS flight_count` and `SUM( seats_occupied ) AS seats_occupied` grouped by `carrier_id`, and sort by `seats_occupied DESCENDING`.
+###Language
+abap
+###Hints
+- Keep `IMPORTING currency TYPE currency_code` (`c LENGTH 5`) so `'EUR'` is not truncated.
+- Use `GROUP BY carrier_id` and `ORDER BY seats_occupied DESCENDING INTO TABLE @result.`
+###ReferenceSolution
+@stored-in-ims

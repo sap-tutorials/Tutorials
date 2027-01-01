@@ -1,0 +1,77 @@
+# @ims-stage: b9d17b69c38cb9c4
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Why should `lcl_flight_segment` declare its attributes as `READ-ONLY` and initialize them inside `constructor`?
+
+###Match
+@stored-in-ims
+[ ] Because ABAP Cloud forbids `PRIVATE SECTION` attributes
+[ ] So callers can read the values while only the class itself can set or validate state
+[ ] Because `NEW` cannot pass parameters to `constructor` otherwise
+[ ] So `out->write( )` can modify attributes automatically
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What is the main advantage of storing `STANDARD TABLE OF REF TO lif_pricing_rule` instead of referencing concrete classes directly?
+
+###Match
+@stored-in-ims
+[ ] It skips ABAP Cloud Gatekeeper checks
+[ ] New pricing rules can be added and combined polymorphically without modifying the calculation loop
+[ ] Interfaces automatically persist objects to `/dmo/flight`
+[ ] It removes the need for `METHODS` declarations
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+In `lcl_notification_channel`, what does marking `METHODS send FINAL` enforce?
+
+###Match
+@stored-in-ims
+[ ] `send` cannot be called from outside the class
+[ ] `send` can only be executed once per program run
+[ ] Subclasses cannot redefine `send`, preserving the shared template workflow while still customizing hook methods
+[ ] Subclasses must delete `send` before compiling
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+What happens when a class is declared with `CREATE PRIVATE` and exposes a `CLASS-METHODS create ... RAISING lcx_booking_error` factory?
+
+###Match
+@stored-in-ims
+[ ] External callers can bypass validation by calling `NEW lcl_seat_reservation( )`
+[ ] External callers must instantiate objects through `create`, guaranteeing invariants and forcing callers to handle or propagate `lcx_booking_error`
+[ ] Exceptions inheriting from `cx_static_check` are silently ignored
+[ ] The class can only have static attributes
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two characteristics make `ltcl_fare_service` a clean ABAP Unit test class?
+
+###Match
+@stored-in-ims
+[ ] It declares `FOR TESTING DURATION SHORT RISK LEVEL HARMLESS`
+[ ] It injects an in-memory `lcl_fake_repo` test double through the constructor instead of depending on live database state
+[ ] It modifies production rows in `/dmo/flight` during every run
+[ ] It uses `WRITE` to print pass/fail status
+[CODECHECK_6]
+###Goal
+Implement `lif_discount_policy`, `lcl_flat_discount` (clamping at `0`), `lcl_percent_discount`, and `lcl_price_engine=>apply_all` to chain polymorphic discount rules.
+###Language
+abap
+###Hints
+- Clamp `lcl_flat_discount` with `result = COND #( WHEN amount > off_amount THEN amount - off_amount ELSE 0 ).`
+- Compute `lcl_percent_discount` with `result = amount * ( 100 - percent ) / 100.`
+- Loop over `rules` in `lcl_price_engine=>apply_all` updating `result = rule->discount( result ).`
+###ReferenceSolution
+@stored-in-ims
