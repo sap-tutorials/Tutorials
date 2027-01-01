@@ -1,0 +1,108 @@
+[GRADING_CONTEXT]
+###Domain
+This tutorial teaches simulating SAP Business AI Platform account topology, btp and cf CLI operations, OAuth 2.0 service on SAP platform (xs-security.json) JWT scopes, Application Router (xs-app.json) route debugging, Destination service on SAP platform (Internet vs OnPremise Cloud Connector), and Multi-Target Application (mta.yaml) dependency graphs and deployments.
+###GradingCriteria
+For the Step 6 xs-app.json code check, a passing submission must be valid JSON with authenticationMethod set to "route", keep the admin route ordered ahead of broader routes, preserve xsuaa authentication and CSRF protection, forward to the cap-bookshop destination with the rewritten target path, and guard the admin route exclusively with the Admin scope using the portable $XSAPPNAME prefix (either as a string or method map covering GET/POST/etc.).
+###CommonMistakes
+Learners often forget a comma after csrfProtection, include the Viewer scope alongside Admin on the admin route (leaving privilege escalation open), omit the $XSAPPNAME. prefix, disable authenticationType or csrfProtection, or reorder a broader route above the admin route.
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which `cf` CLI command lets you inspect the live `VCAP_SERVICES` JSON credentials generated after binding a service instance to an application on Cloud Foundry runtime on SAP platform?
+
+###Match
+[ ] `cf routes`
+[x] `cf env <app>`
+[ ] `cf restart <app>`
+[ ] `btp list accounts/subaccount`
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In `xs-security.json` for OAuth 2.0 service on SAP platform, what happens at runtime when you define a scope named `"$XSAPPNAME.Admin"`?
+
+###Match
+[ ] AppRouter rejects the descriptor unless the literal string `$XSAPPNAME` is removed
+[ ] The scope is granted automatically to anonymous callers
+[x] `$XSAPPNAME` is resolved to the descriptor's `xsappname` value (for example, `bookshop-security.Admin`) in minted JWTs
+[ ] The scope bypasses all `role-templates` and `role-collections`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+An AppRouter route in `xs-app.json` has `"authenticationType": "xsuaa"` and `"scope": { "GET": ["$XSAPPNAME.Viewer", "$XSAPPNAME.Admin"], "POST": "$XSAPPNAME.Admin" }`. What HTTP status code does AppRouter return when an authenticated `viewer` (holding only `Viewer` scope) sends `POST /api/catalog/Books`?
+
+###Match
+[ ] `200 Forward`
+[ ] `401 Unauthorized`
+[x] `403 Forbidden`
+[ ] `404 No Matching Route`
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+multiple-choice
+
+###Question
+Which two properties on an `OnPremise` entry in Destination service on SAP platform enable Cloud Connector virtual-host tunneling with end-user identity propagation?
+
+###Match
+[x] `"ProxyType": "OnPremise"`
+[x] `"Authentication": "PrincipalPropagation"`
+[ ] `"ProxyType": "Internet"`
+[ ] `"Authentication": "NoAuthentication"`
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+In `mta.yaml`, `bookshop-approuter` requires `bookshop-srv-api` (provided by `bookshop-srv`), and `bookshop-srv` requires `bookshop-hana` and `bookshop-xsuaa`. What deployment order does topological sorting compute?
+
+###Match
+[ ] Modules first (`bookshop-approuter`, `bookshop-srv`), then managed service resources
+[x] Managed service resources first (`bookshop-hana`, `bookshop-xsuaa`, `bookshop-destination`), then `bookshop-srv`, then `bookshop-approuter`
+[ ] Alphabetical order across all modules and resources regardless of `requires`
+[ ] `bookshop-approuter` first so routes exist before `bookshop-srv` starts
+[VALIDATE_5]
+
+[CODECHECK_6]
+###Goal
+Harden `xs-app.json` so the `^/admin/(.*)$` route requires the `$XSAPPNAME.Admin` scope via OAuth 2.0 service on SAP platform (`"authenticationType": "xsuaa"`, `"csrfProtection": true`), returning `401 Unauthorized` for `anonymous`, `403 Forbidden` for `viewer`, and `200 Forward` for `admin`, while keeping `^/api/(.*)$` accessible to both `Viewer` and `Admin`.
+###Language
+json
+###Hints
+- Add `"scope": "$XSAPPNAME.Admin"` to the `^/admin/(.*)$` route object in `xs-app.json`.
+- Keep `"authenticationType": "xsuaa"` and `"csrfProtection": true` on the admin route, and ensure valid JSON commas.
+###ReferenceSolution
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/admin/(.*)$",
+      "target": "/odata/v4/$1",
+      "destination": "cap-bookshop",
+      "authenticationType": "xsuaa",
+      "csrfProtection": true,
+      "scope": "$XSAPPNAME.Admin"
+    },
+    {
+      "source": "^/api/(.*)$",
+      "target": "/odata/v4/catalog/$1",
+      "destination": "cap-bookshop",
+      "authenticationType": "xsuaa",
+      "scope": ["$XSAPPNAME.Viewer", "$XSAPPNAME.Admin"]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+[GRADING_CONTEXT]
+###Domain
+This advanced tutorial builds a multi-runtime side-by-side extension on SAP Business AI Platform combining OAuth 2.0 service on SAP platform (XSUAA), AppRouter (xs-app.json), Destination service on SAP platform, CAP Node.js (cds.connect.to), ABAP Cloud /DMO/FLIGHT RAP OData V4, and Python microservices backed by SAP HANA Cloud Vector Engine and SAP Generative AI Hub.
+###GradingCriteria
+For the Step 6 CAP Node.js code check, a passing submission implements a `this.on('READ', 'LufthansaFlights', async () => { ... })` handler (in either CommonJS `cds.service.impl` or ESM `cds.ApplicationService` style), connects to the `abap-flight-rap` destination via `await cds.connect.to('abap-flight-rap')`, queries `/DMO/FLIGHT` with an OData V4 `$filter=CARRIER_ID eq 'LH'` clause, unwraps `result.value`, and returns the filtered Lufthansa flight records with the declared entity fields.
+###CommonMistakes
+Learners often forget `await` on `cds.connect.to(...)` or `abap.get(...)`, use SQL `=` instead of OData V4 `eq` in `$filter`, omit single quotes around `'LH'`, misspell the destination name `abap-flight-rap`, or return the outer OData envelope instead of `result.value`.
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In Step 1, what HTTP status code does AppRouter return at Hop 2 when the `viewer` persona sends `GET /api/admin/Books` or `POST /api/catalog/Books` without the `$XSAPPNAME.Admin` scope?
+
+###Match
+[ ] `200 OK`
+[ ] `401 Unauthorized`
+[x] `403 Forbidden`
+[ ] `502 Bad Gateway`
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In Step 2, how does the CAP Node.js handler in `srv/flight-ext.js` connect across the Virtual SAP Business AI Platform Mesh to query ABAP Cloud `/DMO/FLIGHT` RAP OData V4?
+
+###Match
+[ ] By opening a raw TCP socket to port `44300`
+[x] By calling `await cds.connect.to('abap-flight-rap')` and issuing `await abap.get('/odata/v4/dmo/FLIGHT?$top=3')`
+[ ] By running `SELECT FROM /DMO/FLIGHT` against the local SQLite database
+[ ] By reading `/DMO/FLIGHT` from `xs-security.json`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+In Step 3, which two capabilities does `ai_enrich.py` combine inside the `python-ai-svc` microservice to return a grounded recommendation?
+
+###Match
+[x] Semantic similarity search on `SAP_DOCS_VECTORS` using `COSINE_SIMILARITY(EMBEDDING, TO_REAL_VECTOR(?))` in SAP HANA Cloud
+[x] Embedding generation and chat synthesis via `gen_ai_hub.proxy.native.openai` (SAP Generative AI Hub)
+[ ] Direct ABAP `REPORT` execution with classic `WRITE` statements
+[ ] Disabling OAuth 2.0 authentication on all AppRouter routes
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+In Step 4, why does `briefing.py` call `requests.get("http://cap-bookshop/odata/v4/catalog/Books")` over the Virtual Mesh instead of reading CAP's backing database tables directly?
+
+###Match
+[ ] Python cannot parse JSON payloads from SQL queries
+[x] Calling the CAP OData V4 service through Destination service enforces CAP's domain model, business logic, and authorization rules
+[ ] AppRouter forbids any Python service from using `hdbcli`
+[ ] `requests.get` automatically disables OAuth 2.0 token checks
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+single-choice
+
+###Question
+In Step 5, what is the purpose of setting `forwardAuthToken: true` on `mesh-approuter`'s destination bindings in `mta.yaml`?
+
+###Match
+[ ] It exposes database passwords in `xs-app.json`
+[ ] It skips OAuth 2.0 scope verification at AppRouter
+[x] It propagates the caller's OAuth 2.0 JWT downstream to CAP and Python services so they preserve user identity and enforce `@requires` checks
+[ ] It converts OData V4 responses into static HTML files in `localDir`
+[VALIDATE_5]
+
+[CODECHECK_6]
+###Goal
+Implement the CAP Node.js `on('READ', 'LufthansaFlights', ...)` handler in `srv/flight-ext.js` that connects to the `abap-flight-rap` destination via `cds.connect.to`, queries `/odata/v4/dmo/FLIGHT` filtered by `CARRIER_ID eq 'LH'`, and returns the Lufthansa flight rows with `CARRIER_ID`, `CONNECTION_ID`, `FLIGHT_DATE`, `PRICE`, and `CURRENCY_CODE`.
+###Language
+javascript
+###Hints
+- Use `const abap = await cds.connect.to('abap-flight-rap');` inside `this.on('READ', 'LufthansaFlights', async () => { ... })`.
+- Call `const result = await abap.get("/odata/v4/dmo/FLIGHT?$filter=CARRIER_ID eq 'LH'");` and unwrap `result.value || []`.
+- Map each row to `{ CARRIER_ID, CONNECTION_ID, FLIGHT_DATE, PRICE, CURRENCY_CODE }`.
+###ReferenceSolution
+const cds = require('@sap/cds');
+
+module.exports = cds.service.impl(async function () {
+  this.on('READ', 'LufthansaFlights', async () => {
+    const abap = await cds.connect.to('abap-flight-rap');
+    const result = await abap.get("/odata/v4/dmo/FLIGHT?$filter=CARRIER_ID eq 'LH'");
+    const flights = result.value || [];
+    console.log(`Loaded ${flights.length} Lufthansa (LH) flight(s) from ABAP Cloud /DMO/FLIGHT`);
+    return flights.map((row) => ({
+      CARRIER_ID: row.CARRIER_ID,
+      CONNECTION_ID: row.CONNECTION_ID,
+      FLIGHT_DATE: row.FLIGHT_DATE,
+      PRICE: row.PRICE,
+      CURRENCY_CODE: row.CURRENCY_CODE
+    }));
+  });
+});

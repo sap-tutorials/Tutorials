@@ -1,0 +1,116 @@
+[GRADING_CONTEXT]
+###Domain
+This tutorial teaches SAP Cloud Application Programming Model (CAP 10) Node.js service handlers, CQL queries, declarative RBAC (`@requires` and `@restrict`), and CAP 10 clean-core validation rules on SAP Business AI Platform.
+###GradingCriteria
+Valid CAP Node.js handler submissions should use idiomatic CAP service registration (`cds.service.impl` or `class ... extends cds.ApplicationService`), CQL fluent builders (`SELECT.one.from`, `UPDATE(...).set(...)`) rather than raw SQL strings, and `req.reject(status, message)` for validation and not-found guards. Both CommonJS and ESM module styles are acceptable when logic and error statuses match the specification.
+###CommonMistakes
+Learners often forget `await` on CQL queries, omit `return` before `req.reject(...)` (causing execution to continue into `UPDATE`), use raw SQL instead of CQL, or fail to validate both lower (`< 1`) and upper (`> 500`) bounds on the restock amount.
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+In a CAP Node.js service handler, which lifecycle phase should you use to append a discount label to book titles after the generic handler reads rows from the database?
+
+###Match
+[ ] `this.before('READ', ...)`
+[ ] `this.on('READ', ...)`
+[x] `this.after('READ', ...)`
+[ ] `this.on('CREATE', ...)`
+[VALIDATE_1]
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+In the `submitOrder` custom action handler, which CQL expression decrements `Books.stock` atomically without writing raw SQL?
+
+###Match
+[ ] `db.run('UPDATE Books SET stock = stock - ' + quantity)`
+[x] `await UPDATE(Books).set({ stock: { '-=': quantity } }).where({ ID: book })`
+[ ] `await SELECT.from(Books).where({ stock: quantity })`
+[ ] `await DELETE.from(Books).where({ ID: book })`
+[VALIDATE_2]
+
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+When implementing an ESM CAP service via `export default class CatalogService extends cds.ApplicationService`, why must `async init()` finish with `await super.init()`?
+
+###Match
+[ ] To bypass `@requires` and `@restrict` authorization checks
+[ ] To switch the runtime back to CommonJS `require()`
+[x] To let CAP register its built-in generic CRUD handlers alongside your custom handlers
+[ ] To drop and recreate all database tables on every HTTP request
+[VALIDATE_3]
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+With `@requires: 'admin'` on `AdminService` (`/odata/v4/admin`) and `@requires: 'authenticated-user'` plus `@restrict: [{ grant: ['READ'], to: 'viewer' }, { grant: '*', to: 'admin' }]` on `CatalogService.Books` (`/odata/v4/catalog`), what HTTP statuses does the `viewer` persona receive for `GET /odata/v4/admin/Books` and `GET /odata/v4/catalog/Books`?
+
+###Match
+[ ] `200` on admin and `403` on catalog
+[ ] `401` on admin and `401` on catalog
+[x] `403` on admin and `200` on catalog
+[ ] `200` on admin and `200` on catalog
+[VALIDATE_4]
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two statements accurately describe CAP 10 validation and Clean-Core rules on SAP Business AI Platform?
+
+###Match
+[x] Missing or null values on an `@assert.notNull` element return HTTP `400` with error code `ASSERT_NOT_NULL` instead of the legacy `ASSERT_MANDATORY` code
+[x] Legacy compatibility flags such as `compat_save_drafts` and `service_level_restrictions` were removed in CAP 10 and are flagged by the Clean-Core linter
+[ ] `@assert.range: [0, 1000]` is ignored on `POST` requests unless raw SQL triggers are added
+[ ] CAP 10 requires `db.run('SELECT ...')` raw SQL queries inside every `on` handler
+[VALIDATE_5]
+
+[CODECHECK_6]
+###Goal
+Implement the `restockBook` action handler in `srv/cat-service.js` so it validates `amount` is between 1 and 500 (rejecting with 400 otherwise), looks up `book` with CQL `SELECT.one.from(Books).where({ ID: book })` (rejecting with 404 if missing), increments `stock` atomically using CQL `UPDATE(Books).set({ stock: { '+=': amount } }).where({ ID: book })`, and returns `{ ID, title, stock }` from the updated row.
+###Language
+javascript
+###Hints
+- Guard invalid amounts early with `if (!amount || amount < 1 || amount > 500) return req.reject(400, ...);`.
+- Look up the book with `await SELECT.one.from(Books).where({ ID: book })` and return `req.reject(404, ...)` when not found.
+- Increment inventory atomically using `await UPDATE(Books).set({ stock: { '+=': amount } }).where({ ID: book })`, then re-read the updated row and return `{ ID: updated.ID, title: updated.title, stock: updated.stock }`.
+###ReferenceSolution
+const cds = require('@sap/cds');
+
+module.exports = cds.service.impl(async function() {
+  const { Books } = this.entities;
+
+  this.after('READ', 'Books', (each) => {
+    if (each.stock < 15) {
+      each.title += ' [LOW STOCK]';
+    }
+  });
+
+  this.on('restockBook', async (req) => {
+    const { book, amount } = req.data;
+    if (!amount || amount < 1 || amount > 500) {
+      return req.reject(400, 'Restock amount must be between 1 and 500');
+    }
+
+    const found = await SELECT.one.from(Books).where({ ID: book });
+    if (!found) {
+      return req.reject(404, `Book ${book} not found`);
+    }
+
+    await UPDATE(Books).set({ stock: { '+=': amount } }).where({ ID: book });
+    const updated = await SELECT.one.from(Books).where({ ID: book });
+    console.log(`Restocked ${found.title} by +${amount}; new stock=${updated.stock}`);
+    return { ID: updated.ID, title: updated.title, stock: updated.stock };
+  });
+});

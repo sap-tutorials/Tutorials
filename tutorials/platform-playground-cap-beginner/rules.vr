@@ -1,0 +1,120 @@
+[GRADING_CONTEXT]
+###Domain
+This tutorial teaches SAP Cloud Application Programming Model (CAP) Core Data Services (CDS) data modeling, CSV seeding, OData V4 query options, Associations and Compositions, and Fiori UI annotations on SAP Business AI Platform.
+###GradingCriteria
+Valid CDS solutions define clean managed associations between entities with matching target names, apply `@readonly` on read-only service projections, and attach `@UI.LineItem` and `@Common.Label` annotations via `annotate` blocks or inline annotations with valid CAP CDS syntax. Formatting and annotation ordering are flexible as long as the required entities, associations, read-only modifier, and UI annotations are present.
+###CommonMistakes
+Learners often misspell the association name (preventing `$expand` from resolving the foreign key), omit the `on ... = $self` condition on to-many reverse associations, forget `@readonly` on reference entities, or omit the trailing semicolon after an `annotate ... with { ... };` block.
+
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which two reusable aspects from `@sap/cds/common` add a UUID primary key and four standard audit fields (`createdAt`, `createdBy`, `modifiedAt`, `modifiedBy`) to a CAP CDS entity?
+
+###Match
+[ ] `temporal` and `localized`
+[x] `cuid` and `managed`
+[ ] `Currency` and `Country`
+[ ] `readonly` and `assert`
+
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+When an entity defines `currency : Currency;` in `db/schema.cds`, which CSV column header in `db/data/Books.csv` populates the ISO currency code?
+
+###Match
+[ ] `currency_ID`
+[x] `currency_code`
+[ ] `currency_iso`
+[ ] `Currency.key`
+
+[VALIDATE_3]
+###Rule
+multiple-choice
+
+###Question
+Which two OData V4 system query options restrict the returned columns and include the total number of matching rows in `@odata.count`?
+
+###Match
+[x] `$select`
+[x] `$count=true`
+[ ] `$orderby`
+[ ] `$expand`
+
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+In CAP CDS, how does `Composition of many Reviews on reviews.book = $self` differ from a regular `Association to Authors`?
+
+###Match
+[ ] A `Composition` can only reference external OData services
+[ ] A `Composition` disables `$expand` queries at runtime
+[x] A `Composition` models strict parent-child ownership where child records belong to the parent's lifecycle, whereas an `Association` references an independent entity
+[ ] An `Association` does not generate a foreign-key column in SQL DDL
+
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two behaviors are true for `CatalogService` after annotating `Books` with `@UI.LineItem` / `@Common.Label` and marking `Authors` with `@readonly`?
+
+###Match
+[x] Sending `POST /odata/v4/catalog/Authors` is rejected with HTTP `405 Method Not Allowed`
+[x] `@UI.LineItem` and `@Common.Label` appear in the compiled CSN metadata so SAP Fiori elements can render table columns and labels automatically
+[ ] `@Common.Label` prevents `PATCH` requests on `Books`
+[ ] `@readonly` deletes all CSV seed rows from `Authors`
+
+[CODECHECK_6]
+###Goal
+Complete `db/schema.cds` and `srv/store-service.cds` for `my.store` so `Products` has `category : Association to Categories;`, `Categories` has `products : Association to many Products on products.category = $self;`, `StoreService` marks `Categories` as `@readonly`, and `StoreService.Products` is annotated with `@UI.LineItem` and `@Common.Label` on `name` and `price`.
+###Language
+cds
+###Hints
+- Add `category : Association to Categories;` to `Products` so `?$expand=category` resolves `category_ID` from `db/data/Products.csv`.
+- Add `products : Association to many Products on products.category = $self;` to `Categories`.
+- Prefix `entity Categories` in `StoreService` with `@readonly` and add an `annotate StoreService.Products with @( UI.LineItem: [ ... ] ) { name @Common.Label: 'Product Name'; price @Common.Label: 'Unit Price'; };` block.
+###ReferenceSolution
+// db/schema.cds
+namespace my.store;
+using { managed, Currency } from '@sap/cds/common';
+
+entity Categories : managed {
+  key ID   : Integer;
+  name     : String(80) @assert.notNull;
+  products : Association to many Products on products.category = $self;
+}
+
+entity Products : managed {
+  key ID   : Integer;
+  name     : String(100) @assert.notNull;
+  stock    : Integer default 0 @assert.range: [0, 5000];
+  price    : Decimal(9,2);
+  currency : Currency;
+  category : Association to Categories;
+}
+
+// srv/store-service.cds
+using { my.store as store } from '../db/schema';
+
+service StoreService @(path: '/odata/v4/store') {
+  entity Products as projection on store.Products;
+  @readonly entity Categories as projection on store.Categories;
+}
+
+annotate StoreService.Products with @(
+  UI.LineItem: [
+    { Value: name, Label: 'Product' },
+    { Value: stock, Label: 'Stock' },
+    { Value: price, Label: 'Price' }
+  ]
+) {
+  name  @Common.Label: 'Product Name';
+  price @Common.Label: 'Unit Price';
+};
