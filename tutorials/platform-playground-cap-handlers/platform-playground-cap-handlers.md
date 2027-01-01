@@ -30,7 +30,7 @@ testedWith:
 
 ## Prerequisites
 
-- ::requires[platform-playground-cap-beginner]{optional}
+- Optional: complete :tutorial[platform-playground-cap-beginner]{label="Build Your First CAP CDS Data Model and OData V4 Service in Your Browser"} first
 - Any modern desktop or mobile web browser with WebAssembly enabled (no local Node.js setup or cloud account required)
 
 ---

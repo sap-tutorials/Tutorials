@@ -313,7 +313,7 @@ annotate CatalogService.Books with @(
 ```
 1. {3-6} Mount `CatalogService` at `/odata/v4/catalog`, keeping `Books` writable for OData CRUD (`POST`/`PATCH`/`DELETE`) while marking `Authors` as `@readonly` so write attempts return HTTP `405`.
 2. {8-14} Attach `@UI.LineItem` to `CatalogService.Books` to declare the default table columns for an SAP Fiori elements List Report.
-3. {15-18} Assign human-readable `@Common.Label` texts to individual fields; click :ui[Compile CDS (SQL/EDMX)]{type=button} to verify them in the compiled CSN JSON.
+3. {15-18} Assign human-readable `@Common.Label` texts to individual fields; click **Compile CDS (SQL/EDMX)** below to verify them in the compiled CSN JSON.
 :::
 
 Now run the sandbox below:

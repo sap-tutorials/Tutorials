@@ -32,7 +32,7 @@ testedWith:
 
 ## Prerequisites
 
-- ::requires[platform-playground-python-hana]{optional}
+- Optional: complete :tutorial[platform-playground-python-hana]{label="Query SAP HANA Cloud with Python, hdbcli, and hana_ml in Your Browser"} first
 - Any modern desktop or mobile web browser with WebAssembly enabled (no cloud account or local Python installation required)
 
 ---

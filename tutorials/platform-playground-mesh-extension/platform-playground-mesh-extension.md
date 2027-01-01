@@ -34,9 +34,9 @@ testedWith:
 ## Prerequisites
 
 - Any modern desktop or mobile web browser with WebAssembly enabled (no cloud trial account or local SDK installation required)
-- ::requires[platform-playground-cap-handlers]{optional}
-- ::requires[platform-playground-python-genai-rag]{optional}
-- ::requires[platform-playground-simulator]{optional}
+- Optional: complete :tutorial[platform-playground-cap-handlers]{label="Implement CAP Node.js Service Handlers, RBAC, and CAP 10 Clean-Core Rules in Your Browser"}
+- Optional: complete :tutorial[platform-playground-python-genai-rag]{label="Build a Semantic RAG Pipeline with SAP HANA Cloud Vector Engine and SAP Generative AI Hub"}
+- Optional: complete :tutorial[platform-playground-simulator]{label="Simulate SAP Business AI Platform Accounts, AppRouter, OAuth 2.0, and MTA Deploys in Your Browser"}
 
 ---
 
