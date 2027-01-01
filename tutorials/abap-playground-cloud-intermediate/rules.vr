@@ -1,3 +1,4 @@
+# @ims-stage: 5c5953b2166d9cb1
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -6,8 +7,9 @@ single-choice
 Which requirement must an internal table meet to be used as the source of a single-table `FILTER #( itab WHERE ... )` expression?
 
 ###Match
+@stored-in-ims
 [ ] It must be an unindexed `STANDARD TABLE` with `EMPTY KEY`
-[x] It must have a `SORTED` or `HASHED` key matching the `WHERE` condition
+[ ] It must have a `SORTED` or `HASHED` key matching the `WHERE` condition
 [ ] It must be stored in `/dmo/flight`
 [ ] It must contain only `STRING` columns
 [VALIDATE_2]
@@ -18,8 +20,9 @@ single-choice
 Inside `LOOP AT flights INTO FINAL(row) GROUP BY ( carrier_id = row-carrier_id size = GROUP SIZE ) INTO FINAL(grp)`, what does `grp-size` hold?
 
 ###Match
+@stored-in-ims
 [ ] The byte size of the `flights` table
-[x] The number of rows belonging to the current `carrier_id` group
+[ ] The number of rows belonging to the current `carrier_id` group
 [ ] The maximum value of `seats_occupied`
 [ ] The total number of distinct carriers
 [VALIDATE_3]
@@ -30,8 +33,9 @@ single-choice
 How do you reference an in-memory ABAP internal table named `promos` as a join source in Hybrid ABAP SQL?
 
 ###Match
+@stored-in-ims
 [ ] `INNER JOIN promos AS promo`
-[x] `INNER JOIN @promos AS promo`
+[ ] `INNER JOIN @promos AS promo`
 [ ] `INNER JOIN :promos AS promo`
 [ ] `INNER JOIN $promos AS promo`
 [VALIDATE_4]
@@ -42,8 +46,9 @@ multiple-choice
 Which two released ABAP Cloud standard classes were used in Step 4 to inspect structure fields at runtime and serialize CamelCase JSON?
 
 ###Match
-[x] `CL_ABAP_TYPEDESCR` / `CL_ABAP_STRUCTDESCR`
-[x] `/UI2/CL_JSON`
+@stored-in-ims
+[ ] `CL_ABAP_TYPEDESCR` / `CL_ABAP_STRUCTDESCR`
+[ ] `/UI2/CL_JSON`
 [ ] `CL_GUI_FRONTEND_SERVICES`
 [ ] `CL_ABAP_LIST_UTILITIES`
 [VALIDATE_5]
@@ -54,8 +59,9 @@ single-choice
 Which regular expression parameter should you use with `matches( )` and `match( )` in ABAP Cloud?
 
 ###Match
+@stored-in-ims
 [ ] `regex = ...` (classic POSIX)
-[x] `pcre = ...` (Perl Compatible Regular Expressions)
+[ ] `pcre = ...` (Perl Compatible Regular Expressions)
 [ ] `glob = ...`
 [ ] `like = ...`
 [CODECHECK_6]
@@ -67,75 +73,4 @@ abap
 - Use `LOOP AT lines INTO FINAL(line) GROUP BY ( carrier_id = line-carrier_id size = GROUP SIZE ) ASCENDING INTO FINAL(grp).`
 - Sum `member-amount` inside `LOOP AT GROUP grp INTO FINAL(member).` and insert with `INSERT VALUE #( ... ) INTO TABLE result.`
 ###ReferenceSolution
-```abap
-CLASS lcl_revenue_rollup DEFINITION FINAL.
-  PUBLIC SECTION.
-    TYPES money TYPE p LENGTH 8 DECIMALS 2.
-    TYPES: BEGIN OF booking_line,
-             carrier_id TYPE c LENGTH 3,
-             amount     TYPE money,
-           END OF booking_line.
-    TYPES booking_lines TYPE STANDARD TABLE OF booking_line WITH EMPTY KEY.
-
-    TYPES: BEGIN OF carrier_total,
-             carrier_id TYPE c LENGTH 3,
-             bookings   TYPE i,
-             total      TYPE money,
-           END OF carrier_total.
-    TYPES carrier_totals TYPE SORTED TABLE OF carrier_total WITH UNIQUE KEY carrier_id.
-
-    CLASS-METHODS summarize_by_carrier
-      IMPORTING lines         TYPE booking_lines
-      RETURNING VALUE(result) TYPE carrier_totals.
-ENDCLASS.
-
-CLASS lcl_revenue_rollup IMPLEMENTATION.
-  METHOD summarize_by_carrier.
-    LOOP AT lines INTO FINAL(line)
-      GROUP BY ( carrier_id = line-carrier_id size = GROUP SIZE )
-      ASCENDING INTO FINAL(grp).
-
-      DATA sum TYPE money VALUE 0.
-      LOOP AT GROUP grp INTO FINAL(member).
-        sum += member-amount.
-      ENDLOOP.
-
-      INSERT VALUE #(
-        carrier_id = grp-carrier_id
-        bookings   = grp-size
-        total      = sum ) INTO TABLE result.
-    ENDLOOP.
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS ltcl_revenue_rollup_grader DEFINITION FINAL FOR TESTING
-  DURATION SHORT RISK LEVEL HARMLESS.
-  PRIVATE SECTION.
-    METHODS aggregates_multiple_carriers FOR TESTING.
-    METHODS handles_empty_input FOR TESTING.
-ENDCLASS.
-
-CLASS ltcl_revenue_rollup_grader IMPLEMENTATION.
-  METHOD aggregates_multiple_carriers.
-    FINAL(input) = VALUE lcl_revenue_rollup=>booking_lines(
-      ( carrier_id = 'SQ' amount = '500.00' )
-      ( carrier_id = 'LH' amount = '320.50' )
-      ( carrier_id = 'LH' amount = '179.50' )
-      ( carrier_id = 'SQ' amount = '250.00' ) ).
-    FINAL(res) = lcl_revenue_rollup=>summarize_by_carrier( input ).
-    cl_abap_unit_assert=>assert_equals( act = lines( res ) exp = 2 ).
-    cl_abap_unit_assert=>assert_equals( act = res[ carrier_id = 'LH' ]-bookings exp = 2 ).
-    cl_abap_unit_assert=>assert_equals(
-      act = res[ carrier_id = 'LH' ]-total
-      exp = CONV lcl_revenue_rollup=>money( '500.00' ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = res[ carrier_id = 'SQ' ]-total
-      exp = CONV lcl_revenue_rollup=>money( '750.00' ) ).
-  ENDMETHOD.
-
-  METHOD handles_empty_input.
-    DATA empty TYPE lcl_revenue_rollup=>booking_lines.
-    cl_abap_unit_assert=>assert_initial( lcl_revenue_rollup=>summarize_by_carrier( empty ) ).
-  ENDMETHOD.
-ENDCLASS.
-```
+@stored-in-ims

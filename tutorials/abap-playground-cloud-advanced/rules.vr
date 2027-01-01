@@ -1,3 +1,4 @@
+# @ims-stage: 680f14e4c34c914f
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -6,8 +7,9 @@ single-choice
 In a Managed RAP Behavior Definition, what does `field ( readonly, numbering : managed ) TravelId;` instruct the RAP runtime to do?
 
 ###Match
+@stored-in-ims
 [ ] Require callers to supply `TravelId` manually on every `CREATE`
-[x] Automatically generate key values for `TravelId` during `CREATE` and prevent external callers from modifying it
+[ ] Automatically generate key values for `TravelId` during `CREATE` and prevent external callers from modifying it
 [ ] Delete `TravelId` from the database table `/dmo/travel`
 [ ] Expose `TravelId` only inside `DELETE` operations
 [VALIDATE_2]
@@ -18,9 +20,10 @@ single-choice
 When does `validation validateDates on save { create; update; field BeginDate, EndDate; }` execute in a RAP transaction?
 
 ###Match
+@stored-in-ims
 [ ] Before the class constructor runs
 [ ] Only during `SELECT FROM /dmo/travel`
-[x] During the RAP Save Sequence triggered by `COMMIT ENTITIES`, blocking persistence if `failed-travel` is populated
+[ ] During the RAP Save Sequence triggered by `COMMIT ENTITIES`, blocking persistence if `failed-travel` is populated
 [ ] After rows are permanently committed to `/dmo/travel`
 [VALIDATE_3]
 ###Rule
@@ -30,8 +33,9 @@ single-choice
 Why do Behavior Pool handlers call `MODIFY ENTITIES OF ZI_Adv_Travel IN LOCAL MODE` instead of omitting `IN LOCAL MODE`?
 
 ###Match
+@stored-in-ims
 [ ] To bypass `COMMIT ENTITIES`
-[x] To allow internal BO handlers to update read-only fields and skip external authorization checks within the same BO
+[ ] To allow internal BO handlers to update read-only fields and skip external authorization checks within the same BO
 [ ] To switch the language version back to classic R/3
 [ ] To disable all determinations permanently
 [VALIDATE_4]
@@ -42,8 +46,9 @@ single-choice
 In `MODIFY ENTITIES ... CREATE ... CREATE BY \_Booking`, what connects newly created child bookings to an unsaved parent travel whose managed `TravelId` is not known yet?
 
 ###Match
+@stored-in-ims
 [ ] A hardcoded SQL foreign key trigger
-[x] Matching the parent's temporary `%cid` with the child's `%cid_ref`
+[ ] Matching the parent's temporary `%cid` with the child's `%cid_ref`
 [ ] Calling `COMMIT ENTITIES` twice before inserting children
 [ ] Copying `sy-tabix` manually
 [VALIDATE_5]
@@ -54,8 +59,9 @@ multiple-choice
 Which two artifacts work together in Step 5 to publish `ZI_Travel_Svc` as an authorized OData V4 entity set?
 
 ###Match
-[x] The Service Definition (`zui_travel_v4.srvd.assrvd`) containing `expose ZI_Travel_Svc as Travel;`
-[x] The CDS Access Control (`zi_travel_svc.dcls.asdcls`) enforcing `where OverallStatus <> 'X'`
+@stored-in-ims
+[ ] The Service Definition (`zui_travel_v4.srvd.assrvd`) containing `expose ZI_Travel_Svc as Travel;`
+[ ] The CDS Access Control (`zi_travel_svc.dcls.asdcls`) enforcing `where OverallStatus <> 'X'`
 [ ] A classic Dynpro screen painter module
 [ ] A `REPORT` program with `WRITE` statements
 [CODECHECK_6]
@@ -67,80 +73,4 @@ abap
 - Return `VALUE #( is_valid = abap_false reason = ... )` and `RETURN.` on each violated rule.
 - Only return `is_valid = abap_true` when `end_date >= begin_date`, `current_status = 'O'`, and `target_status` is `'A'` or `'X'`.
 ###ReferenceSolution
-```abap
-CLASS lcl_travel_guard DEFINITION FINAL.
-  PUBLIC SECTION.
-    TYPES status_code TYPE c LENGTH 1.
-    TYPES: BEGIN OF check_result,
-             is_valid TYPE abap_bool,
-             reason   TYPE string,
-           END OF check_result.
-
-    CLASS-METHODS validate_transition
-      IMPORTING current_status TYPE status_code
-                target_status  TYPE status_code
-                begin_date     TYPE d
-                end_date       TYPE d
-      RETURNING VALUE(result)  TYPE check_result.
-ENDCLASS.
-
-CLASS lcl_travel_guard IMPLEMENTATION.
-  METHOD validate_transition.
-    IF end_date < begin_date.
-      result = VALUE #( is_valid = abap_false reason = `End date precedes begin date` ).
-      RETURN.
-    ENDIF.
-
-    IF current_status <> 'O'.
-      result = VALUE #( is_valid = abap_false reason = `Only Open travels can change status` ).
-      RETURN.
-    ENDIF.
-
-    IF target_status <> 'A' AND target_status <> 'X'.
-      result = VALUE #( is_valid = abap_false reason = `Target status must be A or X` ).
-      RETURN.
-    ENDIF.
-
-    result = VALUE #( is_valid = abap_true reason = `OK` ).
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS ltcl_travel_guard_grader DEFINITION FINAL FOR TESTING
-  DURATION SHORT RISK LEVEL HARMLESS.
-  PRIVATE SECTION.
-    METHODS allows_open_to_accepted FOR TESTING.
-    METHODS rejects_inverted_dates FOR TESTING.
-    METHODS rejects_closed_travel_transition FOR TESTING.
-    METHODS rejects_invalid_target_status FOR TESTING.
-ENDCLASS.
-
-CLASS ltcl_travel_guard_grader IMPLEMENTATION.
-  METHOD allows_open_to_accepted.
-    FINAL(res) = lcl_travel_guard=>validate_transition(
-      current_status = 'O' target_status = 'A'
-      begin_date = '20270901' end_date = '20270905' ).
-    cl_abap_unit_assert=>assert_true( res-is_valid ).
-  ENDMETHOD.
-
-  METHOD rejects_inverted_dates.
-    FINAL(res) = lcl_travel_guard=>validate_transition(
-      current_status = 'O' target_status = 'A'
-      begin_date = '20270910' end_date = '20270905' ).
-    cl_abap_unit_assert=>assert_false( res-is_valid ).
-  ENDMETHOD.
-
-  METHOD rejects_closed_travel_transition.
-    FINAL(res) = lcl_travel_guard=>validate_transition(
-      current_status = 'A' target_status = 'X'
-      begin_date = '20270901' end_date = '20270905' ).
-    cl_abap_unit_assert=>assert_false( res-is_valid ).
-  ENDMETHOD.
-
-  METHOD rejects_invalid_target_status.
-    FINAL(res) = lcl_travel_guard=>validate_transition(
-      current_status = 'O' target_status = 'Z'
-      begin_date = '20270901' end_date = '20270905' ).
-    cl_abap_unit_assert=>assert_false( res-is_valid ).
-  ENDMETHOD.
-ENDCLASS.
-```
+@stored-in-ims

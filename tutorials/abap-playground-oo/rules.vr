@@ -1,3 +1,4 @@
+# @ims-stage: b9d17b69c38cb9c4
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -6,8 +7,9 @@ single-choice
 Why should `lcl_flight_segment` declare its attributes as `READ-ONLY` and initialize them inside `constructor`?
 
 ###Match
+@stored-in-ims
 [ ] Because ABAP Cloud forbids `PRIVATE SECTION` attributes
-[x] So callers can read the values while only the class itself can set or validate state
+[ ] So callers can read the values while only the class itself can set or validate state
 [ ] Because `NEW` cannot pass parameters to `constructor` otherwise
 [ ] So `out->write( )` can modify attributes automatically
 [VALIDATE_2]
@@ -18,8 +20,9 @@ single-choice
 What is the main advantage of storing `STANDARD TABLE OF REF TO lif_pricing_rule` instead of referencing concrete classes directly?
 
 ###Match
+@stored-in-ims
 [ ] It skips ABAP Cloud Gatekeeper checks
-[x] New pricing rules can be added and combined polymorphically without modifying the calculation loop
+[ ] New pricing rules can be added and combined polymorphically without modifying the calculation loop
 [ ] Interfaces automatically persist objects to `/dmo/flight`
 [ ] It removes the need for `METHODS` declarations
 [VALIDATE_3]
@@ -30,9 +33,10 @@ single-choice
 In `lcl_notification_channel`, what does marking `METHODS send FINAL` enforce?
 
 ###Match
+@stored-in-ims
 [ ] `send` cannot be called from outside the class
 [ ] `send` can only be executed once per program run
-[x] Subclasses cannot redefine `send`, preserving the shared template workflow while still customizing hook methods
+[ ] Subclasses cannot redefine `send`, preserving the shared template workflow while still customizing hook methods
 [ ] Subclasses must delete `send` before compiling
 [VALIDATE_4]
 ###Rule
@@ -42,8 +46,9 @@ single-choice
 What happens when a class is declared with `CREATE PRIVATE` and exposes a `CLASS-METHODS create ... RAISING lcx_booking_error` factory?
 
 ###Match
+@stored-in-ims
 [ ] External callers can bypass validation by calling `NEW lcl_seat_reservation( )`
-[x] External callers must instantiate objects through `create`, guaranteeing invariants and forcing callers to handle or propagate `lcx_booking_error`
+[ ] External callers must instantiate objects through `create`, guaranteeing invariants and forcing callers to handle or propagate `lcx_booking_error`
 [ ] Exceptions inheriting from `cx_static_check` are silently ignored
 [ ] The class can only have static attributes
 [VALIDATE_5]
@@ -54,8 +59,9 @@ multiple-choice
 Which two characteristics make `ltcl_fare_service` a clean ABAP Unit test class?
 
 ###Match
-[x] It declares `FOR TESTING DURATION SHORT RISK LEVEL HARMLESS`
-[x] It injects an in-memory `lcl_fake_repo` test double through the constructor instead of depending on live database state
+@stored-in-ims
+[ ] It declares `FOR TESTING DURATION SHORT RISK LEVEL HARMLESS`
+[ ] It injects an in-memory `lcl_fake_repo` test double through the constructor instead of depending on live database state
 [ ] It modifies production rows in `/dmo/flight` during every run
 [ ] It uses `WRITE` to print pass/fail status
 [CODECHECK_6]
@@ -68,91 +74,4 @@ abap
 - Compute `lcl_percent_discount` with `result = amount * ( 100 - percent ) / 100.`
 - Loop over `rules` in `lcl_price_engine=>apply_all` updating `result = rule->discount( result ).`
 ###ReferenceSolution
-```abap
-INTERFACE lif_discount_policy.
-  TYPES money TYPE p LENGTH 8 DECIMALS 2.
-  METHODS discount
-    IMPORTING amount        TYPE money
-    RETURNING VALUE(result) TYPE money.
-ENDINTERFACE.
-
-CLASS lcl_flat_discount DEFINITION FINAL.
-  PUBLIC SECTION.
-    INTERFACES lif_discount_policy.
-    METHODS constructor IMPORTING off_amount TYPE lif_discount_policy=>money.
-  PRIVATE SECTION.
-    DATA off_amount TYPE lif_discount_policy=>money.
-ENDCLASS.
-
-CLASS lcl_flat_discount IMPLEMENTATION.
-  METHOD constructor.
-    me->off_amount = off_amount.
-  ENDMETHOD.
-
-  METHOD lif_discount_policy~discount.
-    result = COND #( WHEN amount > off_amount THEN amount - off_amount ELSE 0 ).
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS lcl_percent_discount DEFINITION FINAL.
-  PUBLIC SECTION.
-    INTERFACES lif_discount_policy.
-    METHODS constructor IMPORTING percent TYPE i.
-  PRIVATE SECTION.
-    DATA percent TYPE i.
-ENDCLASS.
-
-CLASS lcl_percent_discount IMPLEMENTATION.
-  METHOD constructor.
-    me->percent = percent.
-  ENDMETHOD.
-
-  METHOD lif_discount_policy~discount.
-    result = amount * ( 100 - percent ) / 100.
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS lcl_price_engine DEFINITION FINAL.
-  PUBLIC SECTION.
-    TYPES policies TYPE STANDARD TABLE OF REF TO lif_discount_policy WITH EMPTY KEY.
-    CLASS-METHODS apply_all
-      IMPORTING base_amount   TYPE lif_discount_policy=>money
-                rules         TYPE policies
-      RETURNING VALUE(result) TYPE lif_discount_policy=>money.
-ENDCLASS.
-
-CLASS lcl_price_engine IMPLEMENTATION.
-  METHOD apply_all.
-    result = base_amount.
-    LOOP AT rules INTO FINAL(rule).
-      result = rule->discount( result ).
-    ENDLOOP.
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS ltcl_discount_grader DEFINITION FINAL FOR TESTING
-  DURATION SHORT RISK LEVEL HARMLESS.
-  PRIVATE SECTION.
-    METHODS chains_percent_then_flat FOR TESTING.
-    METHODS flat_never_goes_negative FOR TESTING.
-ENDCLASS.
-
-CLASS ltcl_discount_grader IMPLEMENTATION.
-  METHOD chains_percent_then_flat.
-    FINAL(rules) = VALUE lcl_price_engine=>policies(
-      ( NEW lcl_percent_discount( 10 ) )
-      ( NEW lcl_flat_discount( '50.00' ) ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = lcl_price_engine=>apply_all( base_amount = '500.00' rules = rules )
-      exp = CONV lif_discount_policy=>money( '400.00' ) ).
-  ENDMETHOD.
-
-  METHOD flat_never_goes_negative.
-    FINAL(rules) = VALUE lcl_price_engine=>policies(
-      ( NEW lcl_flat_discount( '250.00' ) ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = lcl_price_engine=>apply_all( base_amount = '100.00' rules = rules )
-      exp = CONV lif_discount_policy=>money( '0.00' ) ).
-  ENDMETHOD.
-ENDCLASS.
-```
+@stored-in-ims

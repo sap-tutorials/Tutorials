@@ -1,3 +1,4 @@
+# @ims-stage: 0a6e735f417fbc29
 [VALIDATE_1]
 ###Rule
 single-choice
@@ -6,8 +7,9 @@ single-choice
 Which XCO call chain converts `flight_booking_service` into `flightBookingService`?
 
 ###Match
+@stored-in-ims
 [ ] `xco_cp=>string( 'flight_booking_service' )->to_upper( )`
-[x] `xco_cp=>string( 'flight_booking_service' )->decompose( xco_cp_string=>decomposition->underscore )->compose( xco_cp_string=>composition->camel_case )->value`
+[ ] `xco_cp=>string( 'flight_booking_service' )->decompose( xco_cp_string=>decomposition->underscore )->compose( xco_cp_string=>composition->camel_case )->value`
 [ ] `xco_cp=>strings( 'flight_booking_service' )->join( '-' )`
 [ ] `xco_cp_hash=>string( 'flight_booking_service' )->as( xco_cp_hash=>algorithm->sha256 )`
 [VALIDATE_2]
@@ -18,9 +20,10 @@ single-choice
 Which XCO class computes cryptographic digests such as SHA-256 or MD5 for a string in ABAP Cloud?
 
 ###Match
+@stored-in-ims
 [ ] `XCO_CP_UUID`
 [ ] `XCO_CP_BINARY`
-[x] `XCO_CP_HASH`
+[ ] `XCO_CP_HASH`
 [ ] `XCO_CP_LANGUAGE`
 [VALIDATE_3]
 ###Rule
@@ -30,8 +33,9 @@ single-choice
 What ISO-8601 date does `xco_cp_time=>date( iv_year = '2027' iv_month = '01' iv_day = '31' )->add( iv_month = 1 )` produce?
 
 ###Match
+@stored-in-ims
 [ ] `2027-03-03`
-[x] `2027-02-28`
+[ ] `2027-02-28`
 [ ] `2027-02-31`
 [ ] An overflow exception
 [VALIDATE_4]
@@ -42,8 +46,9 @@ multiple-choice
 Which two `XCO_CP_JSON` transformations were chained in Step 4 to convert ABAP `flight_event` into idiomatic JSON?
 
 ###Match
-[x] `xco_cp_json=>transformation->underscore_to_camel_case`
-[x] `xco_cp_json=>transformation->abap_bool_to_boolean`
+@stored-in-ims
+[ ] `xco_cp_json=>transformation->underscore_to_camel_case`
+[ ] `xco_cp_json=>transformation->abap_bool_to_boolean`
 [ ] `xco_cp_json=>transformation->zip_compress`
 [ ] `xco_cp_json=>transformation->xml_escape`
 [VALIDATE_5]
@@ -54,8 +59,9 @@ single-choice
 Which XCO API writes an internal table into an in-memory `.xlsx` worksheet range such as `A1:C4`?
 
 ###Match
+@stored-in-ims
 [ ] `XCO_CP_BAL`
-[x] `XCO_CP_XLSX`
+[ ] `XCO_CP_XLSX`
 [ ] `XCO_CP_CALL_STACK`
 [ ] `XCO_CP_TIME`
 [VALIDATE_6]
@@ -66,9 +72,10 @@ single-choice
 Which XCO API inspects the fields of a CDS View Entity like `ZI_XCO_CARRIER` in a Clean-Core compliant way?
 
 ###Match
+@stored-in-ims
 [ ] Direct `SELECT FROM dd03l`
 [ ] `XCO_CP_HASH`
-[x] `XCO_CP_CDS`
+[ ] `XCO_CP_CDS`
 [ ] `XCO_CP_BINARY`
 [CODECHECK_7]
 ###Goal
@@ -79,51 +86,4 @@ abap
 - Convert `snake_name` with `xco_cp=>string( snake_name )->decompose( xco_cp_string=>decomposition->underscore )->compose( xco_cp_string=>composition->camel_case )->value`.
 - Build JSON via `xco_cp_json=>data->builder( )`, call `end_object( )`, and hash `result-json_body` with `xco_cp_hash=>string( result-json_body )->as( xco_cp_hash=>algorithm->sha256 )`.
 ###ReferenceSolution
-```abap
-CLASS lcl_xco_envelope DEFINITION FINAL.
-  PUBLIC SECTION.
-    TYPES: BEGIN OF signed_envelope,
-             camel_name TYPE string,
-             json_body  TYPE string,
-             sha256     TYPE string,
-           END OF signed_envelope.
-
-    CLASS-METHODS build
-      IMPORTING snake_name    TYPE string
-                code          TYPE string
-      RETURNING VALUE(result) TYPE signed_envelope.
-ENDCLASS.
-
-CLASS lcl_xco_envelope IMPLEMENTATION.
-  METHOD build.
-    result-camel_name = xco_cp=>string( snake_name
-      )->decompose( xco_cp_string=>decomposition->underscore
-      )->compose( xco_cp_string=>composition->camel_case )->value.
-
-    FINAL(builder) = xco_cp_json=>data->builder( ).
-    builder->begin_object(
-      )->add_member( `name` )->add_string( result-camel_name
-      )->add_member( `code` )->add_string( code
-      )->end_object( ).
-    result-json_body = builder->get_data( )->to_string( ).
-    result-sha256    = xco_cp_hash=>string( result-json_body )->as( xco_cp_hash=>algorithm->sha256 ).
-  ENDMETHOD.
-ENDCLASS.
-
-CLASS ltcl_xco_envelope_grader DEFINITION FINAL FOR TESTING
-  DURATION SHORT RISK LEVEL HARMLESS.
-  PRIVATE SECTION.
-    METHODS builds_camel_json_and_sha256 FOR TESTING.
-ENDCLASS.
-
-CLASS ltcl_xco_envelope_grader IMPLEMENTATION.
-  METHOD builds_camel_json_and_sha256.
-    FINAL(env) = lcl_xco_envelope=>build( snake_name = `flight_status_check` code = `LH400` ).
-    cl_abap_unit_assert=>assert_equals( act = env-camel_name exp = `flightStatusCheck` ).
-    cl_abap_unit_assert=>assert_true( xsdbool( env-json_body CS `"flightStatusCheck"` AND env-json_body CS `"LH400"` ) ).
-    cl_abap_unit_assert=>assert_equals(
-      act = env-sha256
-      exp = xco_cp_hash=>string( env-json_body )->as( xco_cp_hash=>algorithm->sha256 ) ).
-  ENDMETHOD.
-ENDCLASS.
-```
+@stored-in-ims
