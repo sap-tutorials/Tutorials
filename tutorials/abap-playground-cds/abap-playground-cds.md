@@ -41,7 +41,7 @@ In ABAP Cloud, **CDS View Entities** (`define view entity`) replace legacy DDIC 
 
 1. Inspect the two tabs (`zi_carrier_flight.ddls.asddls` and `zcl_cds_step1.abap`), then click :ui[Data Preview (F8)]{type=button} to inspect the CDS view directly and :ui[Run (F9)]{type=button} to query it from ABAP SQL:
 
-:::playground{title="Step 1 — Basic CDS View Entity + ABAP SQL Consumer" entity="ZI_Carrier_Flight"}
+:::playground{title="Step 1: Basic CDS View Entity + ABAP SQL Consumer" entity="ZI_Carrier_Flight"}
 
 ```cds [zi_carrier_flight.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -82,7 +82,7 @@ CDS View Entities let you push calculations directly into the database view so e
 
 1. Click :ui[Run (F9)]{type=button} (or :ui[Data Preview (F8)]{type=button}) to evaluate `SeatsAvailable` and `OccupancyTier`:
 
-:::playground{title="Step 2 — Calculated Fields, CASE & CAST" entity="ZI_Flight_Occupancy"}
+:::playground{title="Step 2: Calculated Fields, CASE & CAST" entity="ZI_Flight_Occupancy"}
 
 ```cds [zi_flight_occupancy.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -128,7 +128,7 @@ out->write( data = occupancy name = 'Flight Occupancy Tiers' ).
 
 1. Explore `zi_flight_details.ddls.asddls` and click :ui[Run (F9)]{type=button} to enrich `/dmo/flight` rows with airline names and departure/arrival airports:
 
-:::playground{title="Step 3 — Multi-Association CDS View Entity" entity="ZI_Flight_Details"}
+:::playground{title="Step 3: Multi-Association CDS View Entity" entity="ZI_Flight_Details"}
 
 ```cds [zi_flight_details.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -176,14 +176,14 @@ out->write( data = details name = 'Enriched EUR Flights' ).
 
 When an analytical view requires a mandatory filter (such as reporting currency or key date), declare **`with parameters`** on the view entity and reference them via **`$parameters.<name>`**. Combine this with **`count( * )`**, **`sum( ... )`**, and **`group by`** to publish reusable database-level KPI views.
 
-1. Click :ui[Run (F9)]{type=button} to invoke `ZI_Carrier_Revenue( p_currency = 'EUR' )` from ABAP SQL:
+1. Click :ui[Run (F9)]{type=button} to invoke `ZI_Agency_Revenue( p_currency = 'EUR' )` from ABAP SQL:
 
-:::playground{title="Step 4 — Parameterized & Aggregated CDS View Entity" entity="ZI_Carrier_Revenue"}
+:::playground{title="Step 4: Parameterized & Aggregated CDS View Entity" entity="ZI_Agency_Revenue"}
 
-```cds [zi_carrier_revenue.ddls.asddls]
+```cds [zi_agency_revenue.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'Carrier Revenue by Currency'
-define view entity ZI_Carrier_Revenue
+@EndUserText.label: 'Agency Revenue by Currency'
+define view entity ZI_Agency_Revenue
   with parameters
     p_currency : abap.cuky( 5 )
   as select from /dmo/travel as Travel
@@ -198,7 +198,7 @@ group by Travel.agency_id, Travel.overall_status
 ```
 
 ```abap [zcl_param_cds.abap]
-SELECT FROM ZI_Carrier_Revenue( p_currency = 'EUR' )
+SELECT FROM ZI_Agency_Revenue( p_currency = 'EUR' )
   FIELDS AgencyId, OverallStatus, TravelCount, TotalRevenue
   ORDER BY TotalRevenue DESCENDING
   INTO TABLE @FINAL(revenue_rows).
@@ -207,6 +207,9 @@ out->write( data = revenue_rows name = 'EUR Agency Revenue' ).
 ```
 
 :::
+
+> [!RESULT]
+> The query groups EUR travels by `AgencyId` and `OverallStatus`, printing four summary rows led by agency `070004` (`2360.00`).
 
 Try changing `p_currency = 'EUR'` to `p_currency = 'USD'` in `zcl_param_cds.abap` and pressing :kbd[F9] to re-aggregate on USD travels.
 
@@ -221,7 +224,7 @@ In RAP and Clean-Core domain modeling, two features turn plain CDS views into en
 
 1. Inspect all four tabs below (root view, child view, DCL role, and ABAP consumer) and click :ui[Run (F9)]{type=button} to see only rows satisfying the DCL rule (`OverallStatus = 'A' or OverallStatus = 'O'`):
 
-:::playground{title="Step 5 — Composition Hierarchy & CDS Access Control (DCL)" entity="ZI_Travel_Secured"}
+:::playground{title="Step 5: Composition Hierarchy & CDS Access Control (DCL)" entity="ZI_Travel_Secured"}
 
 ```cds [zi_travel_secured.ddls.asddls]
 @AccessControl.authorizationCheck: #CHECK
@@ -291,7 +294,7 @@ Apply the same database pushdown aggregation pattern in an ABAP Cloud helper cla
 
 Complete the `TODO` in the sandbox and click :ui[Run (F9)]{type=button} to verify that `LH` ranks first for `'EUR'`:
 
-:::playground{title="Step 6 — Flight KPI Pushdown Challenge"}
+:::playground{title="Step 6: Flight KPI Pushdown Challenge"}
 
 ```abap [zcl_route_analytics.abap]
 CLASS lcl_route_analytics DEFINITION FINAL.
@@ -322,7 +325,7 @@ out->write( data = lcl_route_analytics=>summarize_by_currency( 'EUR' ) name = 'E
 
 :::
 
-Paste your completed `lcl_route_analytics` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit suite!
+Copy your finished `lcl_route_analytics` class into the **Code Check** box below to run the ABAP Unit verification.
 
 :::hint
 Select `carrier_id`, `COUNT( * ) AS flight_count`, and `SUM( seats_occupied ) AS seats_occupied` from `/dmo/flight`, filter with `WHERE currency_code = @currency`, group with `GROUP BY carrier_id`, and sort with `ORDER BY seats_occupied DESCENDING`.

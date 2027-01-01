@@ -39,7 +39,7 @@ In **ABAP Cloud** (Language Version 5, `abap_for_cloud_development`), classic ex
 
 Review the class below and click :ui[Run (F9)]{type=button} (or press :kbd[F9] inside the editor) to compile and execute it directly in your browser:
 
-:::playground{title="Step 1 — Your First ABAP Cloud Class"}
+:::playground{title="Step 1: Your First ABAP Cloud Class"}
 
 ```abap [zcl_hello_cloud.clas.abap]
 CLASS zcl_hello_cloud DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -79,7 +79,7 @@ Internal tables are the core in-memory collection type in ABAP. In modern ABAP C
 
 Click :ui[Run (F9)]{type=button} to create a sorted flight table, print every route, and test both a matching and a missing key lookup:
 
-:::playground{title="Step 2 — Structures, Sorted Tables & Safe Lookups"}
+:::playground{title="Step 2: Structures, Sorted Tables & Safe Lookups"}
 
 ```abap [zcl_tables_intro.abap]
 TYPES: BEGIN OF flight_summary,
@@ -109,7 +109,7 @@ out->write( |Lookup SQ: { sq_route-fare_eur } EUR \| Lookup AA present: { xsdboo
 
 :::
 
-Try adding a fourth tuple for carrier `'BA'` with route `` `LHR -> JFK` `` and pressing :kbd[F9] — because `flight_summaries` is a `SORTED TABLE`, the new entry automatically appears first in alphabetical order!
+Try adding a fourth tuple for carrier `'BA'` with route `` `LHR -> JFK` `` and pressing :kbd[F9]. Because `flight_summaries` is a `SORTED TABLE`, the new entry automatically appears first in alphabetical order.
 
 > [!RESULT]
 > The console lists the three sorted routes (`LH`, `SQ`, `UA`) followed by `Lookup SQ: 890.50 EUR | Lookup AA present: false`.
@@ -124,7 +124,7 @@ Modern ABAP SQL puts **`SELECT FROM <source>`** first so code completion can imm
 
 1. Click :ui[Run (F9)]{type=button} to fetch the five highest-priced `EUR` flights, or click :ui[Data Preview (F8)]{type=button} to inspect the raw `/DMO/FLIGHT` table:
 
-:::playground{title="Step 3 — First ABAP SQL Query on /DMO/FLIGHT" entity="/DMO/FLIGHT"}
+:::playground{title="Step 3: First ABAP SQL Query on /DMO/FLIGHT" entity="/DMO/FLIGHT"}
 
 ```abap [zcl_select_flights.abap]
 SELECT FROM /dmo/flight
@@ -148,9 +148,9 @@ out->write( data = eur_flights name = 'Top 5 EUR Flights' ).
 
 Instead of fetching rows into ABAP and aggregating them in a `LOOP`, push joins and aggregations down to the database with **`INNER JOIN`**, **`GROUP BY`**, and **`HAVING`**. Use the tilde (`~`) separator to qualify columns on aliased tables (for example, `flight~carrier_id`).
 
-Click :ui[Run (F9)]{type=button} to calculate flight counts, total passengers, and average fares per airline:
+Click :ui[Run (F9)]{type=button} to calculate flight counts, total passengers, and average fares for airlines operating at least two flights:
 
-:::playground{title="Step 4 — INNER JOIN & GROUP BY Aggregations"}
+:::playground{title="Step 4: INNER JOIN & GROUP BY Aggregations"}
 
 ```abap [zcl_sql_join_kpi.abap]
 SELECT FROM /dmo/flight AS flight
@@ -162,48 +162,48 @@ SELECT FROM /dmo/flight AS flight
          SUM( flight~seats_occupied ) AS total_passengers,
          AVG( flight~price ) AS avg_fare
   GROUP BY flight~carrier_id, carrier~name
-  HAVING COUNT( * ) >= 1
+  HAVING COUNT( * ) >= 2
   ORDER BY total_passengers DESCENDING
   INTO TABLE @FINAL(carrier_kpis).
 
-out->write( data = carrier_kpis name = 'Airline KPIs' ).
+out->write( data = carrier_kpis name = 'Multi-Flight Airline KPIs' ).
 ```
 
 :::
 
 > [!RESULT]
-> The console renders a table titled `Airline KPIs` sorted by `total_passengers` descending, with `LH` (Lufthansa) at the top.
+> `HAVING COUNT( * ) >= 2` filters out single-flight carriers, leaving `LH` (Lufthansa, 4 flights) and `SQ` (Singapore Airlines, 2 flights) sorted by `total_passengers` descending.
 
 ---
 
 ### Apply Clean-Core rules with the ABAP Cloud Gatekeeper {time=3m}
 
-ABAP Cloud enforces strict **Clean-Core** guardrails at compile time via the Language Version 5 Gatekeeper:
+ABAP Cloud (Language Version 5) blocks classic R/3 statements such as `WRITE` and `MOVE` at compile time, replaces direct reads of classic system fields like `sy-datum` with released APIs, and encourages concise expression-based branching with `COND` and `SWITCH`:
 
-| Classic R/3 Pattern (Forbidden) | Clean-Core ABAP Cloud Replacement |
+| Classic Pattern | Clean-Core ABAP Cloud Practice |
 | --- | --- |
-| `WRITE 'Hello'.` | `out->write( 'Hello' ).` via `if_oo_adt_classrun` |
-| `MOVE source TO target.` | `target = source.` |
-| `sy-datum` | `cl_abap_context_info=>get_system_date( )` |
-| Verbose `IF ... ELSEIF ...` assignments | `COND #( ... )` and `SWITCH #( ... )` expressions |
+| `WRITE 'Hello'.` (blocked in v5) | `out->write( 'Hello' ).` via `if_oo_adt_classrun` |
+| `MOVE source TO target.` (obsolete/blocked in v5) | `target = source.` |
+| `sy-datum` (unreleased system field) | `cl_abap_context_info=>get_system_date( )` |
+| Multi-branch `IF ... ELSEIF` assignment | `COND #( ... )` and `SWITCH #( ... )` expressions |
 
 Click :ui[Run (F9)]{type=button} to evaluate `SWITCH` and `COND` expressions alongside `cl_abap_context_info=>get_system_date( )`:
 
-:::playground{title="Step 5 — Clean-Core Expressions (SWITCH & COND)"}
+:::playground{title="Step 5: Clean-Core Expressions (SWITCH & COND)"}
 
 ```abap [zcl_clean_core.abap]
-FINAL(status_code) = c`A`.
+DATA status_code TYPE c LENGTH 1 VALUE 'A'.
 FINAL(status_label) = SWITCH string( status_code
   WHEN 'O' THEN `Open`
   WHEN 'A' THEN `Accepted`
   WHEN 'X' THEN `Canceled`
   ELSE          `Unknown` ).
 
-FINAL(fare) = p`650.00`.
+DATA fare TYPE p LENGTH 8 DECIMALS 2 VALUE '650.00'.
 FINAL(tier) = COND string(
-  WHEN fare >= p`800.00` THEN `Premium`
-  WHEN fare >= p`400.00` THEN `Standard`
-  ELSE                        `Saver` ).
+  WHEN fare >= '800.00' THEN `Premium`
+  WHEN fare >= '400.00' THEN `Standard`
+  ELSE                       `Saver` ).
 
 FINAL(today) = cl_abap_context_info=>get_system_date( ).
 
@@ -212,7 +212,7 @@ out->write( |Date={ today DATE = ISO } \| Status={ status_label } \| Fare Tier={
 
 :::
 
-To see the **ABAP Cloud Gatekeeper** in action, temporarily add `WRITE status_label.` at the bottom and press :kbd[F9] — the compiler immediately flags the classic statement as a Clean-Core violation and suggests replacing it with `out->write( ... )`.
+To see the playground's Clean-Core Gatekeeper in action, temporarily add `WRITE status_label.` at the bottom and press :kbd[F9]. The Gatekeeper flags the classic statement as a Language Version 5 violation and displays a quick-fix replacement using `out->write( ... )`.
 
 :ask[Why does ABAP Cloud disallow classic statements like WRITE and MOVE?]
 
@@ -220,7 +220,7 @@ To see the **ABAP Cloud Gatekeeper** in action, temporarily add `WRITE status_la
 
 ### Complete the airline seat utilization challenge {time=3m}
 
-Put your ABAP Cloud fundamentals to work! Implement the static method `lcl_flight_kpi=>utilization_pct` so it computes a flight's seat load factor as a percentage with two decimal places:
+Implement the static method `lcl_flight_kpi=>utilization_pct` so it computes a flight's seat load factor as a percentage with two decimal places:
 
 - Keep the exact `PUBLIC SECTION` signature (`TYPES percent TYPE p LENGTH 8 DECIMALS 2.` and `CLASS-METHODS utilization_pct IMPORTING occupied TYPE i max_seats TYPE i RETURNING VALUE(result) TYPE percent.`).
 - Guard against division by zero: when `max_seats <= 0`, return `0`.
@@ -228,7 +228,7 @@ Put your ABAP Cloud fundamentals to work! Implement the static method `lcl_fligh
 
 Complete the `TODO` inside the sandbox below and click :ui[Run (F9)]{type=button} to verify your output (`75.00%` for 150 of 200 seats, and `0.00%` when `max_seats = 0`):
 
-:::playground{title="Step 6 — Seat Utilization Challenge"}
+:::playground{title="Step 6: Seat Utilization Challenge"}
 
 ```abap [zcl_flight_kpi_solution.abap]
 CLASS lcl_flight_kpi DEFINITION.
@@ -254,10 +254,10 @@ out->write( |10/0    = { lcl_flight_kpi=>utilization_pct( occupied = 10  max_sea
 
 :::
 
-Paste your completed `lcl_flight_kpi` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit verification suite!
+When your output matches, copy your `lcl_flight_kpi` definition and implementation into the **Code Check** box below to verify it against the ABAP Unit tests.
 
 :::hint
-Check `IF max_seats <= 0.` first, assign `result = 0.`, and exit early with `RETURN.`. Then assign `result = ( occupied * 100 ) / max_seats.` — ABAP automatically converts the division to `percent` (`p LENGTH 8 DECIMALS 2`).
+Check `IF max_seats <= 0.` first, assign `result = 0.`, and exit early with `RETURN.`. Then assign `result = ( occupied * 100 ) / max_seats.`. ABAP converts the result to `percent` (`p LENGTH 8 DECIMALS 2`) automatically.
 :::
 
 :::solution

@@ -41,7 +41,7 @@ Clean Object-Oriented ABAP favors small, self-validating classes whose attribute
 
 Click :ui[Run (F9)]{type=button} to instantiate a `lcl_flight_segment` value object with `NEW` and invoke its instance methods:
 
-:::playground{title="Step 1 — Encapsulation & Read-Only Value Object"}
+:::playground{title="Step 1: Encapsulation & Read-Only Value Object"}
 
 ```abap [zcl_oo_encapsulation.abap]
 CLASS lcl_flight_segment DEFINITION FINAL.
@@ -106,7 +106,7 @@ In Clean ABAP, callers depend on **interfaces** rather than concrete classes. St
 
 Click :ui[Run (F9)]{type=button} to chain two completely different `lif_pricing_rule` implementations over a base fare:
 
-:::playground{title="Step 2 — Interfaces & Polymorphic Pricing Pipeline"}
+:::playground{title="Step 2: Interfaces & Polymorphic Pricing Pipeline"}
 
 ```abap [zcl_oo_interfaces.abap]
 INTERFACE lif_pricing_rule.
@@ -128,7 +128,7 @@ CLASS lcl_early_bird_rule IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD lif_pricing_rule~apply.
-    result = fare * p`0.90`.
+    result = fare * 90 / 100.
   ENDMETHOD.
 ENDCLASS.
 
@@ -143,7 +143,7 @@ CLASS lcl_lounge_fee_rule IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD lif_pricing_rule~apply.
-    result = fare + p`45.00`.
+    result = fare + CONV lif_pricing_rule=>amount( '45.00' ).
   ENDMETHOD.
 ENDCLASS.
 
@@ -176,7 +176,7 @@ When multiple subclasses share a fixed algorithm structure while customizing spe
 
 Click :ui[Run (F9)]{type=button} to dispatch the same message through both `lcl_email_channel` and `lcl_sms_channel`:
 
-:::playground{title="Step 3 — Abstract Base Class & Method Redefinition"}
+:::playground{title="Step 3: Abstract Base Class & Method Redefinition"}
 
 ```abap [zcl_oo_inheritance.abap]
 CLASS lcl_notification_channel DEFINITION ABSTRACT.
@@ -258,7 +258,7 @@ Marking a class **`CREATE PRIVATE`** prevents callers from constructing invalid 
 
 Click :ui[Run (F9)]{type=button} to create one valid reservation and catch a rejected reservation of 12 seats:
 
-:::playground{title="Step 4 — Static Factory & Checked Exceptions"}
+:::playground{title="Step 4: Static Factory & Checked Exceptions"}
 
 ```abap [zcl_oo_factory_exception.abap]
 CLASS lcx_booking_error DEFINITION INHERITING FROM cx_static_check FINAL.
@@ -329,9 +329,9 @@ ENDTRY.
 
 Because `lcl_fare_service` accepts `lif_fare_repository` through its constructor rather than querying the database directly, your **ABAP Unit** test class (`FOR TESTING DURATION SHORT RISK LEVEL HARMLESS`) can inject an in-memory `lcl_fake_repo` double for fast, deterministic assertions.
 
-Click :ui[Run Tests]{type=button} (or press :kbd[Mod+Shift+F10]) to execute both ABAP Unit methods in the browser:
+Click :ui[Run (F9)]{type=button} to execute both ABAP Unit methods in the browser (this playground block has `unit=true` enabled, so running it executes the `FOR TESTING` class automatically):
 
-:::playground{title="Step 5 — ABAP Unit & Dependency Injection" unit=true}
+:::playground{title="Step 5: ABAP Unit & Dependency Injection" unit=true}
 
 ```abap [zcl_oo_unit_di.clas.abap]
 INTERFACE lif_fare_repository.
@@ -396,6 +396,14 @@ ENDCLASS.
 
 :::
 
+> [!RESULT]
+> Both ABAP Unit methods (`QUOTES_LUFTHANSA_WITH_20PCT_TAX` and `QUOTES_FALLBACK_CARRIER`) pass in the test runner panel.
+
+To see a failing assertion diff, try editing one of the expected values:
+
+> [!TIP]
+> Change `exp = 600` to `exp = 550` in `quotes_lufthansa_with_20pct_tax` and press :kbd[F9] to observe how ABAP Unit reports an expected-versus-actual assertion failure.
+
 :ask[When should I use constructor injection with an interface instead of calling a static helper method?]
 
 ---
@@ -411,7 +419,7 @@ Combine interfaces, constructors, and polymorphism into a reusable discount engi
 
 Fill in the three `TODO` methods below and click :ui[Run (F9)]{type=button} to confirm the chained result is `400.00`:
 
-:::playground{title="Step 6 — Discount Strategy Challenge"}
+:::playground{title="Step 6: Discount Strategy Challenge"}
 
 ```abap [zcl_discount_solution.abap]
 INTERFACE lif_discount_policy.
@@ -483,7 +491,7 @@ out->write( |Final fare: { lcl_price_engine=>apply_all( base_amount = '500.00' r
 
 :::
 
-Paste your completed `lif_discount_policy`, `lcl_flat_discount`, `lcl_percent_discount`, and `lcl_price_engine` definitions and implementations into the **Code Check** box below to run the automated ABAP Unit suite!
+Submit your completed `lif_discount_policy`, `lcl_flat_discount`, `lcl_percent_discount`, and `lcl_price_engine` code in the **Code Check** panel below to verify both test cases.
 
 :::hint
 In `lcl_flat_discount`, use `result = COND #( WHEN amount > off_amount THEN amount - off_amount ELSE 0 ).` to avoid negative amounts.

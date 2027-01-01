@@ -18,7 +18,7 @@ testedWith:
 
 # Build Clean-Core Utilities and Introspection with the XCO Cloud Platform Library
 
-<!-- description -->Master the released XCO Cloud Platform Library (XCO_CP_*) in your browser — covering fluent strings, PCRE regex, UUIDs, Base64, SHA-256, calendar time arithmetic, JSON, Excel (XLSX), BAL logs, and repository introspection.
+<!-- description -->Use the released XCO Cloud Platform Library (XCO_CP_*) in your browser for fluent strings, PCRE regex, UUIDs, Base64, SHA-256, calendar time arithmetic, JSON, Excel (XLSX), BAL logs, and repository introspection.
 
 ## You will learn
 
@@ -41,7 +41,7 @@ The **XCO (eXtension Components) Cloud Platform Library** provides object-orient
 
 Click :ui[Run (F9)]{type=button} to convert snake_case identifiers into `PascalCase` and `camelCase`, reverse and join a string table, and extract digits via the XCO PCRE engine:
 
-:::playground{title="Step 1 — XCO_CP_STRING, XCO_CP_STRINGS & PCRE"}
+:::playground{title="Step 1: XCO_CP_STRING, XCO_CP_STRINGS & PCRE"}
 
 ```abap [zcl_xco_strings.abap]
 " 1. Decompose snake_case and compose PascalCase / camelCase
@@ -76,7 +76,7 @@ Integration and security workflows routinely convert between text, UTF-8 byte st
 
 Click :ui[Run (F9)]{type=button} to generate a UUID in both `c36` and compact `c22` formats, Base64 round-trip a UTF-8 string, hash it with SHA-256, and map SAP language `'D'` to `'DE'`:
 
-:::playground{title="Step 2 — UUID, Base64, SHA-256 & ISO Languages"}
+:::playground{title="Step 2: UUID, Base64, SHA-256 & ISO Languages"}
 
 ```abap [zcl_xco_crypto_uuid.abap]
 " 1. UUID generation in multiple standard formats
@@ -111,7 +111,7 @@ Raw ABAP `d`/`t` arithmetic treats dates as integer day offsets, making month-en
 
 Click :ui[Run (F9)]{type=button} to add 1 month to January 31 (clamping cleanly to February 28), roll a time past midnight, round-trip a UTC moment through a Unix timestamp, and test interval containment:
 
-:::playground{title="Step 3 — XCO_CP_TIME Dates, Moments, Unix Epoch & Intervals"}
+:::playground{title="Step 3: XCO_CP_TIME Dates, Moments, Unix Epoch & Intervals"}
 
 ```abap [zcl_xco_time.abap]
 " 1. Calendar-safe date arithmetic (Jan 31 + 1 month -> Feb 28)
@@ -141,6 +141,9 @@ out->write( |In 2027?    = { year_2027->contains( feb_end ) XSD = YES }| ).
 
 :::
 
+> [!RESULT]
+> The console prints `Jan 31 + 1m = 2027-02-28`, `23:45 + 30m = 00:15:00`, the round-tripped UTC moment `2027-06-15T14:00:00`, and `In 2027? = true`.
+
 ---
 
 ### Build and transform JSON payloads with `XCO_CP_JSON` {time=4m}
@@ -149,7 +152,7 @@ out->write( |In 2027?    = { year_2027->contains( feb_end ) XSD = YES }| ).
 
 Click :ui[Run (F9)]{type=button} to construct a JSON object with the builder, serialize a snake_case ABAP structure with boolean conversion, and deserialize it back into `inbound`:
 
-:::playground{title="Step 4 — XCO_CP_JSON Fluent Builder & Transformations"}
+:::playground{title="Step 4: XCO_CP_JSON Fluent Builder & Transformations"}
 
 ```abap [zcl_xco_json.abap]
 " 1. Build JSON programmatically with the fluent builder
@@ -206,7 +209,7 @@ Beyond string and JSON utilities, XCO includes enterprise operational APIs relea
 
 Click :ui[Run (F9)]{type=button} to export four `/dmo/carrier` rows into an in-memory Excel workbook, read the workbook back into a fresh table, write a BAL log message, and inspect the call stack:
 
-:::playground{title="Step 5 — XCO_CP_XLSX, XCO_CP_BAL & XCO_CP_CALL_STACK"}
+:::playground{title="Step 5: XCO_CP_XLSX, XCO_CP_BAL & XCO_CP_CALL_STACK"}
 
 ```abap [zcl_xco_ops.clas.abap]
 CLASS zcl_xco_ops DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -216,7 +219,7 @@ ENDCLASS.
 
 CLASS zcl_xco_ops IMPLEMENTATION.
   METHOD if_oo_adt_classrun~main.
-    " 1. XCO_CP_XLSX — export /DMO/CARRIER into an Excel workbook and read it back
+    " 1. XCO_CP_XLSX: export /DMO/CARRIER into an Excel workbook and read it back
     TYPES: BEGIN OF carrier_row,
              carrier_id    TYPE string,
              name          TYPE string,
@@ -245,13 +248,13 @@ CLASS zcl_xco_ops IMPLEMENTATION.
     out->write( |XLSX size={ xstrlen( xlsx_bytes ) } bytes \| Rows read back={ lines( sheet_out ) }| ).
     out->write( data = sheet_out name = 'Read Back from XLSX' ).
 
-    " 2. XCO_CP_BAL — structured Business Application Log
+    " 2. XCO_CP_BAL: structured Business Application Log
     FINAL(log) = xco_cp_bal=>for->database( )->log->create( ).
     log->add_free_text( iv_text = `Exported carrier workbook successfully` iv_type = `S` ).
     FINAL(messages) = log->get_messages( ).
     out->write( |BAL message count: { lines( messages ) }| ).
 
-    " 3. XCO_CP_CALL_STACK — runtime stack inspection
+    " 3. XCO_CP_CALL_STACK: runtime stack inspection
     FINAL(stack_text) = xco_cp_call_stack=>current( )->as_text( ).
     out->write( |Call stack contains ZCL_XCO_OPS: { xsdbool( stack_text CS `ZCL_XCO_OPS` ) XSD = YES }| ).
   ENDMETHOD.
@@ -260,15 +263,18 @@ ENDCLASS.
 
 :::
 
+> [!RESULT]
+> The console prints the generated XLSX size and the four carrier rows read back from the workbook, followed by `BAL message count: 1` and `Call stack contains ZCL_XCO_OPS: true`.
+
 ---
 
 ### Introspect ABAP classes, DDIC tables, and CDS views {time=3m}
 
-Classic ABAP programs queried internal system tables (`TADIR`, `DD03L`, `SEOCLASS`) directly — a pattern strictly blocked in ABAP Cloud. XCO replaces those table reads with clean metadata APIs: **`XCO_CP_ABAP`**, **`XCO_CP_ABAP_DICTIONARY`**, **`XCO_CP_CDS`**, and **`XCO_CP_ABAP_REPOSITORY`**.
+Classic ABAP programs queried internal system tables (`TADIR`, `DD03L`, `SEOCLASS`) directly, which is blocked in ABAP Cloud. XCO replaces those table reads with clean metadata APIs: **`XCO_CP_ABAP`**, **`XCO_CP_ABAP_DICTIONARY`**, **`XCO_CP_CDS`**, and **`XCO_CP_ABAP_REPOSITORY`**.
 
-Click :ui[Run (F9)]{type=button} to introspect `ZCL_XCO_INTROSPECT`, `/DMO/CARRIER`, `ZI_XCO_CARRIER`, and the workspace class repository:
+Click :ui[Run (F9)]{type=button} to introspect `ZCL_XCO_INTROSPECT`, `/DMO/CARRIER`, `ZI_XCO_CARRIER`, and the classes registered in the playground repository:
 
-:::playground{title="Step 6 — XCO Metadata & Repository Introspection"}
+:::playground{title="Step 6: XCO Metadata & Repository Introspection"}
 
 ```cds [zi_xco_carrier.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -307,18 +313,26 @@ CLASS zcl_xco_introspect IMPLEMENTATION.
     FINAL(cds_view)   = xco_cp_cds=>view_entity( `ZI_XCO_CARRIER` ).
     FINAL(cds_fields) = cds_view->fields->all->get( ).
 
-    " 4. ABAP Repository class listing
+    " 4. ABAP Repository class listing (in production systems, scope with a package filter)
     FINAL(repo_classes) = xco_cp_abap_repository=>objects->clas->all->get( ).
 
     out->write( |Class exists={ cls->exists( ) XSD = YES } \| Public methods={ lines( pub_methods ) }| ).
     out->write( |Table /DMO/CARRIER exists={ tab->exists( ) XSD = YES } \| Has CARRIER_ID={ has_key XSD = YES }| ).
     out->write( |CDS ZI_XCO_CARRIER exists={ cds_view->exists( ) XSD = YES } \| Fields={ lines( cds_fields ) }| ).
-    out->write( |Workspace classes found in repository: { lines( repo_classes ) }| ).
+    out->write( |Repository classes returned: { lines( repo_classes ) }| ).
   ENDMETHOD.
 ENDCLASS.
 ```
 
 :::
+
+> [!RESULT]
+> The console confirms `Class exists=true | Public methods=2`, `Table /DMO/CARRIER exists=true | Has CARRIER_ID=true`, `CDS ZI_XCO_CARRIER exists=true | Fields=3`, and `Repository classes returned: 1` (the single custom class in this sandbox).
+
+When using repository queries outside the sandbox, scope the query to avoid scanning the whole system:
+
+> [!NOTE]
+> On a full SAP BTP ABAP Environment tenant, calling `xco_cp_abap_repository=>objects->clas->all->get( )` returns every class visible to the tenant. Always add a package or name filter (`where( ... )`) in production code.
 
 :ask[Why should ABAP Cloud code use XCO_CP_ABAP_DICTIONARY and XCO_CP_CDS instead of querying DD03L or TADIR directly?]
 
@@ -335,7 +349,7 @@ Combine `XCO_CP_STRING`, `XCO_CP_JSON`, and `XCO_CP_HASH` inside `lcl_xco_envelo
 
 Complete the `TODO` in the sandbox and click :ui[Run (F9)]{type=button} to inspect the generated envelope:
 
-:::playground{title="Step 7 — Signed XCO JSON Envelope Challenge"}
+:::playground{title="Step 7: Signed XCO JSON Envelope Challenge"}
 
 ```abap [zcl_xco_envelope.abap]
 CLASS lcl_xco_envelope DEFINITION FINAL.
@@ -365,7 +379,7 @@ out->write( |Camel={ env-camel_name } \| JSON={ env-json_body } \| SHA256={ env-
 
 :::
 
-Paste your completed `lcl_xco_envelope` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit suite!
+Submit your finished `lcl_xco_envelope` class in the **Code Check** box below to verify the camelCase name, JSON payload, and SHA-256 digest.
 
 :::hint
 Chain ``builder->begin_object( )->add_member( `name` )->add_string( result-camel_name )->add_member( `code` )->add_string( code )->end_object( ).``, then read `builder->get_data( )->to_string( )` and hash it with `xco_cp_hash=>string( result-json_body )->as( xco_cp_hash=>algorithm->sha256 )`.

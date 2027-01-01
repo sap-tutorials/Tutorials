@@ -47,7 +47,7 @@ Modern ABAP Cloud replaces multi-step accumulator loops with concise, expression
 
 1. Click :ui[Run (F9)]{type=button} to filter `EUR` flights, compute the total and average fare, and label each flight as `Premium` or `Standard`:
 
-:::playground{title="Step 1 — FILTER, REDUCE, LET & VALUE FOR"}
+:::playground{title="Step 1: FILTER, REDUCE, LET & VALUE FOR"}
 
 ```abap [zcl_functional_expr.abap]
 TYPES: BEGIN OF flight_item,
@@ -61,7 +61,7 @@ TYPES sorted_flights TYPE SORTED TABLE OF flight_item
 
 SELECT FROM /dmo/flight
   FIELDS carrier_id, currency_code, price, seats_occupied
-  INTO TABLE @DATA(all_flights).
+  INTO TABLE @FINAL(all_flights).
 
 FINAL(indexed_flights) = CONV sorted_flights( all_flights ).
 FINAL(eur_flights)     = FILTER sorted_flights( indexed_flights WHERE currency_code = 'EUR' ).
@@ -72,13 +72,14 @@ FINAL(total_eur_fare) = REDUCE money(
   FOR row IN eur_flights
   NEXT sum = sum + row-price ).
 
-FINAL(summary_line) = LET count = lines( eur_flights )
-                          avg   = CONV money( total_eur_fare / count )
-                      IN |EUR flights: { count } \| Total: { total_eur_fare } EUR \| Avg: { avg } EUR|.
+FINAL(summary_line) = CONV string(
+  LET count = lines( eur_flights )
+      avg   = CONV money( total_eur_fare / count )
+  IN |EUR flights: { count } \| Total: { total_eur_fare } EUR \| Avg: { avg } EUR| ).
 
 FINAL(labels) = VALUE string_table(
   FOR row IN eur_flights
-  ( |{ row-carrier_id }: { row-price } EUR ({ COND string( WHEN row-price >= p`900.00` THEN `Premium` ELSE `Standard` ) })| ) ).
+  ( |{ row-carrier_id }: { row-price } EUR ({ COND string( WHEN row-price >= '900.00' THEN `Premium` ELSE `Standard` ) })| ) ).
 
 out->write( summary_line ).
 out->write( data = labels name = 'Tagged EUR Flights' ).
@@ -93,11 +94,11 @@ out->write( data = labels name = 'Tagged EUR Flights' ).
 
 ### Group and summarize internal tables with `LOOP AT ... GROUP BY` {time=4m}
 
-When data is already in memory (for example, coming from an API payload or RAP buffer), **`LOOP AT ... GROUP BY`** partitions rows by any key expression — and exposes built-in **`GROUP SIZE`** — without manual control-level `AT NEW` / `AT END OF` sorting pitfalls.
+When data is already in memory (for example, coming from an API payload or RAP buffer), **`LOOP AT ... GROUP BY`** partitions rows by any key expression, exposing built-in **`GROUP SIZE`** without manual control-level `AT NEW` / `AT END OF` sorting pitfalls.
 
 1. Click :ui[Run (F9)]{type=button} to group `/dmo/flight` rows by `carrier_id` and compute flight count, occupied seats, and total fare per airline:
 
-:::playground{title="Step 2 — In-Memory Aggregation with LOOP AT GROUP BY"}
+:::playground{title="Step 2: In-Memory Aggregation with LOOP AT GROUP BY"}
 
 ```abap [zcl_group_by.abap]
 TYPES: BEGIN OF carrier_rollup,
@@ -112,13 +113,15 @@ SELECT FROM /dmo/flight
   FIELDS carrier_id, seats_occupied, price
   INTO TABLE @FINAL(flights).
 
-DATA rollups TYPE carrier_rollups.
+DATA rollups   TYPE carrier_rollups.
+DATA seats_sum TYPE i.
+DATA price_sum TYPE p LENGTH 8 DECIMALS 2.
+
 LOOP AT flights INTO FINAL(row)
   GROUP BY ( carrier_id = row-carrier_id size = GROUP SIZE )
   ASCENDING INTO FINAL(grp).
 
-  DATA seats_sum TYPE i VALUE 0.
-  DATA price_sum TYPE p LENGTH 8 DECIMALS 2 VALUE 0.
+  CLEAR: seats_sum, price_sum.
   LOOP AT GROUP grp INTO FINAL(member).
     seats_sum += member-seats_occupied.
     price_sum += member-price.
@@ -137,7 +140,7 @@ out->write( data = rollups name = 'Grouped Carrier Rollup' ).
 :::
 
 > [!TIP]
-> Notice how `DATA seats_sum` and `DATA price_sum` are initialized inside the outer `LOOP AT ... GROUP BY` body so each group starts cleanly at `0`.
+> Declare accumulators (`seats_sum`, `price_sum`) outside the loop and reset them with `CLEAR` inside each group. In ABAP, `DATA` declarations are method-scoped, so `DATA ... VALUE 0` inside a loop is initialized only once per method call, not on every iteration.
 
 ---
 
@@ -147,7 +150,7 @@ ABAP Cloud allows you to pass an in-memory internal table (`@promos`) directly a
 
 1. Click :ui[Run (F9)]{type=button} to join an in-memory promotion table with `/dmo/flight`:
 
-:::playground{title="Step 3 — Hybrid ABAP SQL (@itab INNER JOIN DB Table)"}
+:::playground{title="Step 3: Hybrid ABAP SQL (@itab INNER JOIN DB Table)"}
 
 ```abap [zcl_hybrid_sql.abap]
 TYPES: BEGIN OF promo_discount,
@@ -193,7 +196,7 @@ ABAP Cloud ships released Tier-1 standard library classes for runtime metadata, 
 
 1. Click :ui[Run (F9)]{type=button} to inspect `travel_payload` via RTTI, round-trip it through CamelCase JSON, and pack/unpack it inside an in-memory ZIP archive:
 
-:::playground{title="Step 4 — RTTI, /UI2/CL_JSON & CL_ABAP_ZIP"}
+:::playground{title="Step 4: RTTI, /UI2/CL_JSON & CL_ABAP_ZIP"}
 
 ```abap [zcl_rtti_json_zip.abap]
 TYPES: BEGIN OF travel_payload,
@@ -245,6 +248,9 @@ out->write( |ZIP round-trip bytes: { xstrlen( zip_bytes ) } \| Restored len: { s
 
 :::
 
+> [!RESULT]
+> The console prints all four RTTI fields (`TRAVEL_ID`, `AGENCY_NAME`, `TOTAL_AMOUNT`, `IS_CONFIRMED`), the serialized CamelCase JSON object, `Restored agency: Sunshine Travel | Confirmed: true`, and the round-tripped ZIP byte count.
+
 ---
 
 ### Validate text with PCRE built-ins and export RFC 4180 CSV {time=5m}
@@ -253,7 +259,7 @@ Classic POSIX `REGEX` is obsolete in ABAP Cloud; always use **PCRE** (`pcre = ..
 
 1. Click :ui[Run (F9)]{type=button} to validate a normalized flight code with PCRE and export `/dmo/carrier` as CSV:
 
-:::playground{title="Step 5 — PCRE Built-Ins & CL_CSV_WRITER"}
+:::playground{title="Step 5: PCRE Built-Ins & CL_CSV_WRITER"}
 
 ```abap [zcl_regex_csv.abap]
 " 1. PCRE validation and normalization
@@ -277,6 +283,9 @@ out->write( data = writer->get_csv( ) name = 'Carriers CSV' ).
 
 :::
 
+> [!RESULT]
+> The console prints `Normalized=FLIGHT-LH-0400 | Valid=true | FlightNo=0400` followed by the comma-separated carrier CSV with header row `carrier_id,name,currency_code`.
+
 :ask[Why did ABAP Cloud replace POSIX regular expressions with PCRE?]
 
 ---
@@ -291,7 +300,7 @@ Combine `LOOP AT ... GROUP BY` with sorted target tables to implement `lcl_reven
 
 Complete the `TODO` in the sandbox below and click :ui[Run (F9)]{type=button} to check that `LH` totals `500.00` (2 bookings) and `SQ` totals `750.00` (2 bookings):
 
-:::playground{title="Step 6 — Functional Revenue Rollup Challenge"}
+:::playground{title="Step 6: Functional Revenue Rollup Challenge"}
 
 ```abap [zcl_revenue_rollup.abap]
 CLASS lcl_revenue_rollup DEFINITION FINAL.
@@ -332,10 +341,10 @@ out->write( data = lcl_revenue_rollup=>summarize_by_carrier( sample ) name = 'Ca
 
 :::
 
-Paste your completed `lcl_revenue_rollup` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit verification suite!
+Submit your completed `lcl_revenue_rollup` class in the **Code Check** box below to validate your implementation against the unit tests.
 
 :::hint
-Because `carrier_totals` is a `SORTED TABLE WITH UNIQUE KEY carrier_id`, use `INSERT VALUE #( ... ) INTO TABLE result.` (rather than `APPEND`) so rows are always inserted in key order.
+Because `carrier_totals` is a `SORTED TABLE WITH UNIQUE KEY carrier_id`, use `INSERT VALUE #( ... ) INTO TABLE result.` (rather than `APPEND`) so rows are always inserted in key order, and remember to `CLEAR sum.` for every group.
 :::
 
 :::solution
@@ -364,11 +373,13 @@ ENDCLASS.
 
 CLASS lcl_revenue_rollup IMPLEMENTATION.
   METHOD summarize_by_carrier.
+    DATA sum TYPE money.
+
     LOOP AT lines INTO FINAL(line)
       GROUP BY ( carrier_id = line-carrier_id size = GROUP SIZE )
       ASCENDING INTO FINAL(grp).
 
-      DATA sum TYPE money VALUE 0.
+      CLEAR sum.
       LOOP AT GROUP grp INTO FINAL(member).
         sum += member-amount.
       ENDLOOP.

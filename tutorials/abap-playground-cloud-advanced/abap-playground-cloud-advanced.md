@@ -19,7 +19,7 @@ testedWith:
 
 # Build Managed RAP Business Objects and OData V4 Services in ABAP Cloud
 
-<!-- description -->Build complete Managed RAP Business Objects in your browser — with strict(2) Behavior Definitions, determinations, validations, instance actions, parent-child compositions, EML, DCL access controls, and OData V4 Service Definitions.
+<!-- description -->Build complete Managed RAP Business Objects in your browser with strict(2) Behavior Definitions, determinations, validations, instance actions, parent-child compositions, EML, DCL access controls, and OData V4 Service Definitions.
 
 ## You will learn
 
@@ -42,7 +42,7 @@ The **ABAP RESTful Application Programming Model (RAP)** separates data modeling
 
 1. Explore the three tabs below (`zi_rap_basic.ddls.asddls`, `zi_rap_basic.bdef.asbdef`, and `zcl_rap_crud.abap`) and click :ui[Run (F9)]{type=button} to create a new travel instance via EML, read it from the buffer, and persist it with `COMMIT ENTITIES`:
 
-:::playground{title="Step 1 — Managed RAP BO + EML CREATE & COMMIT" entity="ZI_RAP_Basic"}
+:::playground{title="Step 1: Managed RAP BO + EML CREATE & COMMIT" entity="ZI_RAP_Basic"}
 
 ```cds [zi_rap_basic.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -69,7 +69,7 @@ strict ( 2 );
 define behavior for ZI_RAP_Basic alias Travel
 persistent table /dmo/travel
 lock master
-authorization master ( instance )
+authorization master ( global )
 {
   create;
   update;
@@ -126,6 +126,11 @@ out->write( data = persisted name = 'Persisted in /DMO/TRAVEL' ).
 > [!RESULT]
 > RAP assigns the next managed `TravelId`, persists the row into `/DMO/TRAVEL` during `COMMIT ENTITIES`, and displays it in the console.
 
+Keep one production detail in mind when moving this pattern to a full SAP BTP ABAP Environment tenant:
+
+> [!NOTE]
+> For simplicity, the browser playground allows `numbering : managed` on `/dmo/travel-travel_id` (`NUMC(8)`). On a full SAP BTP ABAP Environment system, `numbering : managed` applies to `RAW(16)` UUID keys; numeric keys use `early numbering` with a `FOR NUMBERING` handler or `late numbering`.
+
 ---
 
 ### Implement determinations and validations in the Behavior Pool {time=5m}
@@ -137,7 +142,7 @@ To enforce business rules inside a Managed RAP BO, declare **`determination`** a
 
 1. Click :ui[Run (F9)]{type=button} to test both the automatic status determination and the save-sequence date validation:
 
-:::playground{title="Step 2 — Determinations, Validations & Instance Actions" entity="ZI_Adv_Travel"}
+:::playground{title="Step 2: Determinations, Validations & Instance Actions" entity="ZI_Adv_Travel"}
 
 ```cds [zi_adv_travel.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -163,7 +168,7 @@ strict ( 2 );
 define behavior for ZI_Adv_Travel alias Travel
 persistent table /dmo/travel
 lock master
-authorization master ( instance )
+authorization master ( global )
 {
   create;
   update;
@@ -259,7 +264,7 @@ ENDCLASS.
 ```
 
 ```abap [zcl_rap_full_demo.abap]
-" 1. Create a valid travel — setInitialStatus sets OverallStatus = 'O'
+" 1. Create a valid travel (setInitialStatus sets OverallStatus = 'O')
 MODIFY ENTITIES OF ZI_Adv_Travel
   ENTITY Travel
   CREATE FIELDS ( AgencyId CustomerId BeginDate EndDate TotalPrice CurrencyCode Description )
@@ -313,7 +318,7 @@ Review how the operations you just ran flow through the RAP Logical Unit of Work
 :::walkthrough
 
 ```abap
-" Interaction Phase — all writes stay inside the transactional buffer
+" Interaction Phase: all writes stay inside the transactional buffer
 MODIFY ENTITIES OF ZI_Adv_Travel
   ENTITY Travel
   CREATE FIELDS ( ... ) WITH VALUE #( ( %cid = 'T1' ... ) )
@@ -326,7 +331,7 @@ MODIFY ENTITIES OF ZI_Adv_Travel
   RESULT FINAL(accepted).
 " -> Action updates buffer and returns $self in %param
 
-" Save Sequence — validations guard persistence before DB commit
+" Save Sequence: validations guard persistence before DB commit
 COMMIT ENTITIES
   RESPONSE OF ZI_Adv_Travel
   FAILED FINAL(commit_failed)
@@ -351,7 +356,7 @@ Real enterprise business objects span multiple tables. In Managed RAP, declare a
 
 1. Click :ui[Run (F9)]{type=button} to create one `Travel` root and two `Booking` children atomically and read them back via `ENTITY Travel BY \_Booking`:
 
-:::playground{title="Step 4 — Managed RAP Composition & CREATE BY Association" entity="ZI_Comp_Travel"}
+:::playground{title="Step 4: Managed RAP Composition & CREATE BY Association" entity="ZI_Comp_Travel"}
 
 ```cds [zi_comp_travel.ddls.asddls]
 @AccessControl.authorizationCheck: #NOT_REQUIRED
@@ -394,13 +399,13 @@ define view entity ZI_Comp_Booking
 ```
 
 ```bdef [zi_comp_travel.bdef.asbdef]
-managed implementation in class zbp_i_comp_travel unique;
+managed;
 strict ( 2 );
 
 define behavior for ZI_Comp_Travel alias Travel
 persistent table /dmo/travel
 lock master
-authorization master ( instance )
+authorization master ( global )
 {
   create;
   update;
@@ -444,13 +449,6 @@ authorization dependent by _Travel
     BookingStatus = booking_status;
   }
 }
-```
-
-```abap [zbp_i_comp_travel.clas.abap]
-CLASS lhc_comp DEFINITION INHERITING FROM cl_abap_behavior_handler.
-ENDCLASS.
-CLASS lhc_comp IMPLEMENTATION.
-ENDCLASS.
 ```
 
 ```abap [zcl_rap_comp_demo.abap]
@@ -502,7 +500,7 @@ The final layer of RAP is the **Business Service**: a **Service Definition (`*.s
 
 Review all five tabs below (`zi_travel_svc.ddls.asddls`, `zi_travel_svc.dcls.asdcls`, `zi_travel_svc.bdef.asbdef`, `zui_travel_v4.srvd.assrvd`, and `zcl_srvd_preview.abap`) and click :ui[Run (F9)]{type=button} to query the DCL-filtered entities:
 
-:::playground{title="Step 5 — RAP OData V4 Service Definition (SRVD) + DCL" entity="ZI_Travel_Svc"}
+:::playground{title="Step 5: RAP OData V4 Service Definition (SRVD) + DCL" entity="ZI_Travel_Svc"}
 
 ```cds [zi_travel_svc.ddls.asddls]
 @AccessControl.authorizationCheck: #CHECK
@@ -532,13 +530,13 @@ define role ZI_Travel_Svc {
 ```
 
 ```bdef [zi_travel_svc.bdef.asbdef]
-managed implementation in class zbp_i_travel_svc unique;
+managed;
 strict ( 2 );
 
 define behavior for ZI_Travel_Svc alias Travel
 persistent table /dmo/travel
 lock master
-authorization master ( instance )
+authorization master ( global )
 {
   create;
   update;
@@ -579,6 +577,9 @@ out->write( data = active_travels name = 'Active Travels Exposed via ZUI_Travel_
 
 :::
 
+> [!RESULT]
+> The console displays the top four non-canceled travels (`OverallStatus` `'A'` or `'O'`), confirming that the DCL rule filters out canceled (`'X'`) rows automatically.
+
 Click :ui[Open in Full IDE ↗]{type=button} to open this exact workspace in `/abap-playground/` and test live OData V4 requests such as `GET /odata/v4/ZUI_Travel_V4/Travel?$top=3&$orderby=TotalPrice desc` or `POST /odata/v4/ZUI_Travel_V4/Travel`.
 
 :ask[How does a RAP Service Definition (SRVD) differ from a Service Binding (SRVB)?]
@@ -593,11 +594,11 @@ Implement a reusable RAP validation helper class `lcl_travel_guard` that encapsu
 - Return `is_valid = abap_false` if `end_date < begin_date`.
 - Return `is_valid = abap_false` if `current_status <> 'O'` (only Open travels may transition).
 - Return `is_valid = abap_false` if `target_status <> 'A' AND target_status <> 'X'`.
-- Otherwise return `VALUE #( is_valid = abap_true reason = \`OK\` )`.
+- Otherwise return ``VALUE #( is_valid = abap_true reason = `OK` )``.
 
 Implement the `TODO` in the sandbox below and click :ui[Run (F9)]{type=button} to verify both valid and rejected transitions:
 
-:::playground{title="Step 6 — RAP Validation Guard Challenge"}
+:::playground{title="Step 6: RAP Validation Guard Challenge"}
 
 ```abap [zcl_travel_guard.abap]
 CLASS lcl_travel_guard DEFINITION FINAL.
@@ -636,7 +637,7 @@ out->write( |Valid A->X: { bad-is_valid XSD = YES } ({ bad-reason })| ).
 
 :::
 
-Paste your completed `lcl_travel_guard` `CLASS ... DEFINITION` and `CLASS ... IMPLEMENTATION` into the **Code Check** box below to run the automated ABAP Unit suite!
+Copy your finished `lcl_travel_guard` class into the **Code Check** box below to verify all four transition rules.
 
 :::hint
 Use three guard `IF ... RETURN. ENDIF.` clauses in order: `end_date < begin_date`, `current_status <> 'O'`, and `target_status <> 'A' AND target_status <> 'X'`.
