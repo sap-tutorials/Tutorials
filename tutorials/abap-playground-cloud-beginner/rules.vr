@@ -1,0 +1,118 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which released interface makes an ABAP Cloud global class directly executable as a console runner with `out->write( )`?
+
+###Match
+[ ] `IF_SERIALIZABLE_OBJECT`
+[x] `IF_OO_ADT_CLASSRUN`
+[ ] `IF_ABAP_BEHV_MESSAGE`
+[ ] `IF_HTTP_SERVICE_EXTENSION`
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+What happens when you read a missing key using `VALUE #( routes[ carrier_id = 'AA' route = 'JFK -> LHR' ] OPTIONAL )`?
+
+###Match
+[ ] It raises an unhandled `CX_SY_ITAB_LINE_NOT_FOUND` exception
+[x] It returns an initial structure without raising an exception
+[ ] It inserts a blank row into `routes`
+[ ] It deletes all rows from `routes`
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+In modern ABAP SQL (`SELECT FROM /dmo/flight FIELDS ... INTO TABLE @FINAL(eur_flights)`), what does the `@` prefix indicate?
+
+###Match
+[ ] A database view alias
+[ ] A CDS annotation
+[x] A host variable or host expression from the ABAP program
+[ ] A table buffer bypass hint
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+When joining `/dmo/flight AS flight` with `/dmo/carrier AS carrier` in ABAP SQL, which character separates the table alias from the column name?
+
+###Match
+[ ] `->`
+[ ] `=>`
+[x] `~`
+[ ] `:`
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two practices comply with ABAP Cloud (Language Version 5) Clean-Core rules?
+
+###Match
+[x] Reading the system date via `cl_abap_context_info=>get_system_date( )`
+[x] Writing console output with `out->write( )` inside `if_oo_adt_classrun~main`
+[ ] Using classic `WRITE` statements inside a `REPORT` program
+[ ] Assigning values with `MOVE a TO b.`
+[CODECHECK_6]
+###Goal
+Implement `lcl_flight_kpi` with `TYPES percent TYPE p LENGTH 8 DECIMALS 2.` and static method `utilization_pct( occupied max_seats )` returning `0` when `max_seats <= 0` and `( occupied * 100 ) / max_seats` otherwise.
+###Language
+abap
+###Hints
+- Guard against division by zero with `IF max_seats <= 0. result = 0. RETURN. ENDIF.`
+- Compute `result = ( occupied * 100 ) / max_seats.` using Clean ABAP Cloud syntax.
+###ReferenceSolution
+```abap
+CLASS lcl_flight_kpi DEFINITION.
+  PUBLIC SECTION.
+    TYPES percent TYPE p LENGTH 8 DECIMALS 2.
+
+    CLASS-METHODS utilization_pct
+      IMPORTING occupied      TYPE i
+                max_seats     TYPE i
+      RETURNING VALUE(result) TYPE percent.
+ENDCLASS.
+
+CLASS lcl_flight_kpi IMPLEMENTATION.
+  METHOD utilization_pct.
+    IF max_seats <= 0.
+      result = 0.
+      RETURN.
+    ENDIF.
+    result = ( occupied * 100 ) / max_seats.
+  ENDMETHOD.
+ENDCLASS.
+
+CLASS ltcl_flight_kpi_grader DEFINITION FINAL FOR TESTING
+  DURATION SHORT RISK LEVEL HARMLESS.
+  PRIVATE SECTION.
+    METHODS normal_load FOR TESTING.
+    METHODS full_flight FOR TESTING.
+    METHODS zero_capacity_guard FOR TESTING.
+ENDCLASS.
+
+CLASS ltcl_flight_kpi_grader IMPLEMENTATION.
+  METHOD normal_load.
+    cl_abap_unit_assert=>assert_equals(
+      act = lcl_flight_kpi=>utilization_pct( occupied = 150 max_seats = 200 )
+      exp = CONV lcl_flight_kpi=>percent( '75.00' ) ).
+  ENDMETHOD.
+
+  METHOD full_flight.
+    cl_abap_unit_assert=>assert_equals(
+      act = lcl_flight_kpi=>utilization_pct( occupied = 330 max_seats = 330 )
+      exp = CONV lcl_flight_kpi=>percent( '100.00' ) ).
+  ENDMETHOD.
+
+  METHOD zero_capacity_guard.
+    cl_abap_unit_assert=>assert_equals(
+      act = lcl_flight_kpi=>utilization_pct( occupied = 10 max_seats = 0 )
+      exp = CONV lcl_flight_kpi=>percent( '0.00' ) ).
+  ENDMETHOD.
+ENDCLASS.
+```

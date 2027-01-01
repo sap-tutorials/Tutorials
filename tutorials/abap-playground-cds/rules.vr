@@ -1,0 +1,119 @@
+[VALIDATE_1]
+###Rule
+single-choice
+
+###Question
+Which CDS statement defines a modern ABAP Cloud View Entity without requiring a legacy `@AbapCatalog.sqlViewName` DDIC view?
+
+###Match
+[ ] `define classic view`
+[x] `define view entity`
+[ ] `create table view`
+[ ] `define legacy projection`
+[VALIDATE_2]
+###Rule
+single-choice
+
+###Question
+Why did Step 2 wrap the `CASE` expression for `OccupancyTier` inside `cast( ... as abap.char( 8 ) )`?
+
+###Match
+[ ] To convert the text into a numeric integer
+[x] To ensure the column length accommodates longer branch literals like `'MEDIUM'` without truncating to the length of `'HIGH'`
+[ ] Because `CASE` expressions cannot return string literals in CDS
+[ ] To bypass DCL authorization checks
+[VALIDATE_3]
+###Rule
+single-choice
+
+###Question
+How does the CDS relational engine evaluate an association such as `association [0..1] to /dmo/carrier as _Carrier`?
+
+###Match
+[ ] It materializes a permanent copy of `/dmo/carrier` on disk
+[x] It lowers path expressions such as `_Carrier.name` into an on-demand `LEFT OUTER JOIN` only when requested
+[ ] It always forces a Cartesian cross join
+[ ] It runs a separate ABAP `LOOP` for each row
+[VALIDATE_4]
+###Rule
+single-choice
+
+###Question
+Inside a parameterized CDS View Entity (`with parameters p_currency : abap.cuky( 5 )`), how do you reference the parameter in the `WHERE` clause?
+
+###Match
+[ ] `@p_currency`
+[ ] `$projection.p_currency`
+[x] `$parameters.p_currency`
+[ ] `:p_currency`
+[VALIDATE_5]
+###Rule
+multiple-choice
+
+###Question
+Which two elements are required to enforce row-level security with CDS Access Control (DCL) on `ZI_Travel_Secured`?
+
+###Match
+[x] `@AccessControl.authorizationCheck: #CHECK` on the CDS View Entity
+[x] A `.dcls.asdcls` access control file containing `define role ... { grant select on ZI_Travel_Secured where ...; }`
+[ ] Replacing `define root view entity` with a classic `REPORT`
+[ ] Adding `BYPASSING BUFFER` to every `SELECT`
+[CODECHECK_6]
+###Goal
+Implement `lcl_route_analytics=>summarize_by_currency` to query `/dmo/flight` for `@currency`, aggregate `COUNT( * ) AS flight_count` and `SUM( seats_occupied ) AS seats_occupied` grouped by `carrier_id`, and sort by `seats_occupied DESCENDING`.
+###Language
+abap
+###Hints
+- Keep `IMPORTING currency TYPE currency_code` (`c LENGTH 5`) so `'EUR'` is not truncated.
+- Use `GROUP BY carrier_id` and `ORDER BY seats_occupied DESCENDING INTO TABLE @result.`
+###ReferenceSolution
+```abap
+CLASS lcl_route_analytics DEFINITION FINAL.
+  PUBLIC SECTION.
+    TYPES currency_code TYPE c LENGTH 5.
+    TYPES: BEGIN OF route_kpi,
+             carrier_id     TYPE c LENGTH 3,
+             flight_count   TYPE i,
+             seats_occupied TYPE i,
+           END OF route_kpi.
+    TYPES route_kpis TYPE STANDARD TABLE OF route_kpi WITH EMPTY KEY.
+
+    CLASS-METHODS summarize_by_currency
+      IMPORTING currency      TYPE currency_code
+      RETURNING VALUE(result) TYPE route_kpis.
+ENDCLASS.
+
+CLASS lcl_route_analytics IMPLEMENTATION.
+  METHOD summarize_by_currency.
+    SELECT FROM /dmo/flight
+      FIELDS carrier_id,
+             COUNT( * ) AS flight_count,
+             SUM( seats_occupied ) AS seats_occupied
+      WHERE currency_code = @currency
+      GROUP BY carrier_id
+      ORDER BY seats_occupied DESCENDING
+      INTO TABLE @result.
+  ENDMETHOD.
+ENDCLASS.
+
+CLASS ltcl_route_analytics_grader DEFINITION FINAL FOR TESTING
+  DURATION SHORT RISK LEVEL HARMLESS.
+  PRIVATE SECTION.
+    METHODS summarizes_eur_flights FOR TESTING.
+    METHODS empty_for_unknown_currency FOR TESTING.
+ENDCLASS.
+
+CLASS ltcl_route_analytics_grader IMPLEMENTATION.
+  METHOD summarizes_eur_flights.
+    FINAL(rows) = lcl_route_analytics=>summarize_by_currency( 'EUR' ).
+    cl_abap_unit_assert=>assert_not_initial( rows ).
+    cl_abap_unit_assert=>assert_equals( act = rows[ 1 ]-carrier_id exp = 'LH' ).
+    cl_abap_unit_assert=>assert_true( xsdbool( rows[ 1 ]-seats_occupied > 0 ) ).
+  ENDMETHOD.
+
+  METHOD empty_for_unknown_currency.
+    FINAL(rows) = lcl_route_analytics=>summarize_by_currency( 'ZZZ' ).
+    cl_abap_unit_assert=>assert_initial( rows ).
+  ENDMETHOD.
+ENDCLASS.
+```
