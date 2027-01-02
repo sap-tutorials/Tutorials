@@ -50,7 +50,7 @@ With the **SAP Cloud Application Programming Model (CAP)** and its implementatio
 CDS solves this with the `@cds.persistence.exists` annotation, which lets you declare a proxy entity for an existing database object so that CAP does not attempt to create or alter it during deployment. Instead, CAP assumes the object already exists in SAP HANA Cloud with the exact same name, columns, and compatible data types.
 
 > [!NOTE]
-> Calculation views and other SAP HANA native artifacts let you leverage database-specific optimizations such as pushdown aggregation, joins, and filtering across large datasets. In this tutorial, you build a simple join calculation view over our small dataset so you can focus on the integration mechanics between SAP HANA Cloud and CAP. For advanced features such as view parameters and quoted identifiers, see the [CAP documentation on native SAP HANA objects](https://cap.cloud.sap/docs/advanced/hana#create-sap-hana-native-object). :ask[When should I use an SAP HANA calculation view instead of a standard CDS view in CAP?]
+> Calculation views and other SAP HANA native artifacts let you leverage database-specific optimizations such as pushdown aggregation, joins, and filtering across large datasets. In this tutorial, you build a simple join calculation view over our small dataset so you can focus on the integration mechanics between SAP HANA Cloud and CAP. For advanced features such as view parameters and quoted identifiers, see the [CAP documentation on SAP HANA](https://cap.cloud.sap/docs/guides/databases/hana). :ask[When should I use an SAP HANA calculation view instead of a standard CDS view in CAP?]
 
 [OPTION BEGIN [SAP Business Application Studio] sync=env]
 
