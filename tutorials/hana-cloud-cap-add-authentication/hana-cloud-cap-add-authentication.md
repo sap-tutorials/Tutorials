@@ -1,226 +1,748 @@
 ---
+parser: v2
 time: 20
 author_name: Thomas Jung
 author_profile: https://github.com/jung-thomas
-tags: [ tutorial>intermediate, products>sap-hana, software-product-function>sap-cloud-application-programming-model, products>sap-business-application-studio]
-primary_tag: products>sap-hana-cloud
-parser: v2
+primary_tag: technology-platform>sap-hana-cloud
+tags:
+  - tutorial>intermediate
+  - sap-cloud-application-programming-model
+  - technology-platform>sap-business-application-studio
+  - technology-platform>sap-hana
+  - business-development>sap-business-ai-platform
+  - odata
+  - business-development>security
+  - node-js
+video:
+  url: https://www.youtube.com/watch?v=anvKQP8yOr4
+  title: Add User Authentication to Your Application (SAP HANA Cloud)
+testedWith:
+  "@sap/cds": "10.x"
+  node: "22"
+  "SAP Business AI Platform Playground": "WASM"
+syncGroups:
+  env:
+    label: Execution Environment
+    values: [SAP Business Application Studio, Browser Playground]
 ---
 
 # Add User Authentication to Your Application (SAP HANA Cloud)
 
-<!-- description --> Define security and enable user authentication and authorization for your SAP HANA Cloud CAP application.
+<!-- description --> Define security descriptors, provision an OAuth 2.0 service instance, enforce CAP role-based and instance-based authorization, and test end-to-end authentication through the Application Router.
 
 ## You will learn
 
-- How to create an instance of the User Authentication and Authorization service
-- How to incorporate security into the routing endpoint of your application
-- How to configure Cloud Application Programming (CAP) service authentication
+- How to configure and provision an instance of the OAuth 2.0 service on SAP platform (`xsuaa`)
+- How to enforce CAP `@requires` and `@restrict` authorization rules on OData V4 entities
+- How to enable route-level authentication and the User API in the Application Router (`xs-app.json`)
 
 ## Prerequisites
 
-- This tutorial is designed for SAP HANA Cloud. It is not designed for SAP HANA on premise or SAP HANA, express edition.
-- You have created database artifacts, loaded data, and added basic UI as explained in [the previous tutorial](hana-cloud-cap-create-ui).
+- This tutorial is designed for SAP HANA Cloud on SAP Business AI Platform (or the zero-setup **Browser Playground** tab). It is not designed for SAP HANA on premise or SAP HANA, express edition.
+- ::requires[hana-cloud-cap-create-ui]
 
-## Video Version
+---
 
-Video tutorial version:
+### Create XSUAA configuration {time=5m}
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/anvKQP8yOr4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+You will set up production-grade security using the **OAuth 2.0 service on SAP platform** ([SAP Authorization and Trust Management service](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/649961f8d4ad463daca33b3a20deba4c.html), `xsuaa`) in the Cloud Foundry environment on SAP platform. While CAP lets you mock authentication during early prototyping, enabling real `xsuaa` security lets the Application Router redirect users to sign in, obtain a signed JWT containing roles and attributes, and forward that token to your CAP service.
 
-### Create XSUAA configuration
+Review the three declarative authorization rules you are adding to `srv/interaction_srv.cds`:
 
-We are going to set up production level security using the [SAP Authorization and Trust Management service for SAP BTP in the Cloud Foundry environment](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/649961f8d4ad463daca33b3a20deba4c.html) and more specifically the User Account and Authorization or UAA Service. By default CAP allows you to mock your security for testing during development (which we used in the last tutorial). However we also want to teach you how to setup the full production security and test that during development as well.  
+:::walkthrough
+```cds
+service CatalogService {
 
-The UAA will provide user identity, as well as assigned roles and user attributes. This is done in the form of a JWT token in the Authorization header of the incoming HTTP request.  We will need the Application Router we added to our application in the last tutorial to perform the redirect to the UAA Login Page and then forward this JWT token to your CAP service. Therefore this will be a multiple step process.
+    @requires           : 'authenticated-user'
+    @cds.redirection.target
+    @odata.draft.enabled: true
+    entity Interactions_Header as projection on interactions.Headers;
 
-1. In the previous tutorial, we used an Application Router in our project. When we did, the wizard created an xs-security.json file in the root of the project. This file is used during the creation or update of the XSUAA service instance and controls the roles, scopes, attributes and role templates that will be part of the security for your application.  What was generated was a basic version of the xs-security.json that will only require authentication but not specific roles.
+    @requires: 'Admin'
+    entity Interactions_Items  as projection on interactions.Items;
+
+    @readonly
+    entity Languages           as projection on sap.common.Languages;
+
+    @readonly
+    @restrict: [{ grant: 'READ', where: 'country_code = ''DE''' }]
+    entity HeaderView          as projection on interactions.Headers;
+
+}
+```
+1. {3-6} `@requires: 'authenticated-user'` allows any signed-in user to access `Interactions_Header`, while rejecting unauthenticated callers with HTTP `401`.
+2. {8-9} `@requires: 'Admin'` restricts `Interactions_Items` to callers whose JWT carries the `$XSAPPNAME.Admin` scope; authenticated users without that role receive HTTP `403`.
+3. {14-16} `@restrict: [{ grant: 'READ', where: 'country_code = ''DE''' }]` adds instance-based row filtering on `HeaderView` so queries automatically return only German (`DE`) records.
+:::
+
+[OPTION BEGIN [SAP Business Application Studio] sync=env]
+
+1. In the root of your project, locate the basic `xs-security.json` file generated by the Application Router wizard. This descriptor controls the scopes, attributes, and role templates created with your `xsuaa` service instance.
 
     ![Basic xs-security.json](basic_xs_security.png)
 
-1. To really test the impact of roles in our application, lets add some security to our services. Open the `interaction_srv.cds` from the `srv` folder. Adjust the code as follows to make `Interactions_Header` service only available to authenticated users and `Interactions_Items` only available to users with the `Admin` role and restrict the results during certain read operations to only those records where the Country column has the value of German (DE).
+2. Open `srv/interaction_srv.cds` and update it with the secured service definition below, then press :kbd[Mod+S] to save:
 
-   ``` cds
-   using app.interactions from '../db/interactions';
-   using {sap} from '@sap/cds-common-content';
+    ```cds
+    using app.interactions from '../db/interactions';
+    using {sap} from '@sap/cds-common-content';
 
-   service CatalogService {
+    service CatalogService {
 
-   @requires           : 'authenticated-user'
-   @cds.redirection.target
-   @odata.draft.enabled: true
-   entity Interactions_Header as projection on interactions.Headers;
+    @requires           : 'authenticated-user'
+    @cds.redirection.target
+    @odata.draft.enabled: true
+    entity Interactions_Header as projection on interactions.Headers;
 
-   @requires: 'Admin'
-   entity Interactions_Items  as projection on interactions.Items;
+    @requires: 'Admin'
+    entity Interactions_Items  as projection on interactions.Items;
 
-   @readonly
-   entity Languages           as projection on sap.common.Languages;
+    @readonly
+    entity Languages           as projection on sap.common.Languages;
 
-   @readonly
-   @restrict: [{ grant: 'READ', where: 'country_code = ''DE'''}]
-   entity HeaderView as projection on interactions.Headers;
+    @readonly
+    @restrict: [{ grant: 'READ', where: 'country_code = ''DE'''}]
+    entity HeaderView as projection on interactions.Headers;
 
-   }
-   ```
+    }
+    ```
 
-1. When you do add scopes to the services as we did in the previous step you can generate a sample `xs-security.json` using the following command and merge that into the basics `xs-security.json` file generated by the Application Router wizard.
+3. Compile your CDS service model to generate an `xs-security.json` containing the derived `Admin` scope and role template:
 
-   ```shell
-   cds compile srv/ --to xsuaa > xs-security.json
-   ```
+    ```console
+    $ cds compile srv/ --to xsuaa > xs-security.json
+    ```
 
     ![Updated xs-security.json](updated_xs_security.png)
 
-1. Since we want to test the security setup from the Business Application Studio, we are going to have add some additional configuration to the `xs-security.json`. You need to add another property to the `xs-security.json` to configure which redirect URIs are allowed by the `OAuth` configuration. Also while editing, add an `xsappname` with the value `myhanaapp` (plus your group number or intials if you in a group workshop) and a `tenant-mode` of `dedicated` as well. We can also add `credential-types` as a security best practice. You can read more about the [Credential Types in this blog post](https://blogs.sap.com/2022/07/05/why-developers-should-care-about-credential-types-for-xsuaa/) by [`Dinu PAVITHRAN`](https://people.sap.com/dinu.pavithran)
+4. To test OAuth 2.0 login from SAP Business Application Studio, add `xsappname` (`myhanaapp`, plus your group number or initials in a shared workshop), `tenant-mode` (`dedicated`), `credential-types`, and `redirect-uris` under `oauth2-configuration`. Replace `xs-security.json` with the following content and press :kbd[Mod+S]:
 
-   ```json
-   {
-   "xsappname": "myhanaapp",
-   "tenant-mode": "dedicated",
-   "scopes": [
-       {
-           "name": "$XSAPPNAME.Admin",
-           "description": "Admin"
-       }
-   ],
-   "attributes": [],
-   "role-templates": [
-       {
-           "name": "Admin",
-           "description": "generated",
-           "scope-references": [
-               "$XSAPPNAME.Admin"
-           ],
-           "attribute-references": []
-       }
-   ],
-   "oauth2-configuration": {
-       "credential-types": [
-           "binding-secret",
-           "x509"
-       ],
-       "redirect-uris": [
-           "https://*.applicationstudio.cloud.sap/**"
-       ]
-   }
-   }
-   ```
+    ```json
+    {
+      "xsappname": "myhanaapp",
+      "tenant-mode": "dedicated",
+      "scopes": [
+        {
+          "name": "$XSAPPNAME.Admin",
+          "description": "Admin"
+        }
+      ],
+      "attributes": [],
+      "role-templates": [
+        {
+          "name": "Admin",
+          "description": "generated",
+          "scope-references": [
+            "$XSAPPNAME.Admin"
+          ],
+          "attribute-references": []
+        }
+      ],
+      "oauth2-configuration": {
+        "credential-types": [
+          "binding-secret",
+          "x509"
+        ],
+        "redirect-uris": [
+          "https://*.applicationstudio.cloud.sap/**"
+        ]
+      }
+    }
+    ```
 
     ![oauth2-configuration in the xs-security.json](oauth2_config.png)
 
-    This wild card will allow testing from the Application Studio by telling the XSUAA it should allow authentication requests from this URL. See section [Application Security Descriptor Configuration Syntax](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/517895a9612241259d6941dbf9ad81cb.html) for more details on configuration options.
+    > [!NOTE]
+    > The `https://*.applicationstudio.cloud.sap/**` allowlist lets `xsuaa` redirect authenticated sessions back to your SAP Business Application Studio dev space. See [Application Security Descriptor Configuration Syntax](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/517895a9612241259d6941dbf9ad81cb.html) and [Why Developers Should Care About Credential Types for XSUAA](https://blogs.sap.com/2022/07/05/why-developers-should-care-about-credential-types-for-xsuaa/) for details.
 
-1. Open a terminal and create the XSUAA services instance with the `xs-security.json` configuration using the following command (adjusting `MyHANAApp-auth` to include your group number or intitials if you are in a group workshop like we did earlier):
+5. Create the `xsuaa` service instance in the Cloud Foundry environment on SAP platform (append your workshop group number or initials to `MyHANAApp-auth` if needed):
 
-   ```shell
-   cf create-service xsuaa application MyHANAApp-auth -c xs-security.json
-   ```
+    ```console
+    $ cf create-service xsuaa application MyHANAApp-auth -c xs-security.json
+    ```
 
     ![Create XSUAA service](create_service.png)
 
-1. Finally return the `package.json` file in the root. In the last tutorial we changed the authentication configuration to `mocked`. Now we can change it back to `xsuaa`.
+6. Open `package.json` in the project root and switch `cds.requires.auth` from `mocked` back to `xsuaa`, then press :kbd[Mod+S] to save.
 
     ![XSUAA back in the package.json](mocked_to_xsuaa.png)
 
-### Configure the application
+[OPTION END]
 
-1. From the terminal, we need to create a service key (adjusting names to include your group number or initials if you are in a group workshop). This will give us access to the credentials for your XSUAA instance.
+[OPTION BEGIN [Browser Playground] sync=env]
 
-   ```shell
-   cf create-service-key MyHANAApp-auth default  
-   ```
+1. Click :ui[Compile CDS (SQL/EDMX)]{type=button} in the playground below to inspect the compiled security descriptor (`xs-security.json`) generated from `srv/interaction_srv.cds`, confirming the `$XSAPPNAME.Admin` scope and `Admin` role template.
+2. Click :ui[Run OData Request (F9)]{type=button} (or press :kbd[F9]) with `Persona: admin` on `GET /odata/v4/catalog/HeaderView` to verify that `@restrict` automatically filters the four seeded headers down to only the single `DE` record.
 
-2. Change back to the root of your project in the terminal and issue the command `cds bind -2 MyHANAApp-auth:default`.  This is the same command that we used to bind our running CAP application to HANA DB earlier. Now we are adding a binding to the security XSUAA service as well.
+:::playground{runtime="cap" title="Step 1: Add @requires / @restrict & Generate xs-security.json" request="GET /odata/v4/catalog/HeaderView" persona="admin"}
+
+```cds [db/interactions.cds]
+namespace app.interactions;
+
+using {
+    Country,
+    Currency,
+    cuid,
+    managed
+} from '@sap/cds/common';
+
+type BusinessKey : String(10);
+type Price       : Decimal(10, 2);
+type Text        : String(1024);
+
+entity Headers : cuid, managed {
+    items   : Composition of many Items
+                  on items.interaction = $self;
+    partner : BusinessKey;
+    country : Country;
+};
+
+entity Items : cuid {
+    interaction : Association to Headers;
+    text        : localized Text;
+    date        : DateTime;
+    @Semantics.amount.currencyCode: 'currency'
+    price       : Price;
+    currency    : Currency;
+};
+```
+
+```cds [srv/interaction_srv.cds]
+using app.interactions from '../db/interactions';
+using { sap } from '@sap/cds/common';
+
+service CatalogService {
+
+    @requires           : 'authenticated-user'
+    @cds.redirection.target
+    @odata.draft.enabled: true
+    entity Interactions_Header as projection on interactions.Headers;
+
+    @requires: 'Admin'
+    entity Interactions_Items  as projection on interactions.Items;
+
+    @readonly
+    entity Languages           as projection on sap.common.Languages;
+
+    @readonly
+    @restrict: [{ grant: 'READ', where: 'country_code = ''DE''' }]
+    entity HeaderView          as projection on interactions.Headers;
+
+}
+```
+
+```csv [db/data/app.interactions-Headers.csv]
+ID,createdAt,createdBy,modifiedAt,modifiedBy,partner,country_code
+45fc6542-c57b-4ea9-9554-9b40dd46f93b,2024-04-03 18:24:50,User_0,2024-04-03 19:24:50,User_1,0100000000,CA
+7528b7b3-f654-4dd1-ae28-0a925bd8eca3,2024-04-02 18:24:50,User_1,2024-04-02 19:24:50,User_2,0100000002,US
+afad7147-a2c8-4357-92ad-60e37dc6b92c,2024-04-01 18:24:50,User_2,2024-04-01 19:24:50,User_3,0100000003,DE
+968c0474-08bc-4f43-82d3-0e9e6166c722,2024-03-31 18:24:50,User_3,2024-03-31 19:24:50,User_4,0100000004,FR
+```
+
+```csv [db/data/app.interactions-Items.csv]
+ID,interaction_ID,text,date,price,currency_code
+2e1a82e7-1f39-4748-85cc-6675292a55cc,45fc6542-c57b-4ea9-9554-9b40dd46f93b,Customer loves the product. Wants to try it before purchasing.,2024-04-03 18:24:50,100,USD
+9dec3516-8212-491f-95e2-5184870dba6d,45fc6542-c57b-4ea9-9554-9b40dd46f93b,Quality is essential to the product.,2024-04-03 18:24:50,250,USD
+fc0d764b-952e-49a2-824f-183dbfb732a9,7528b7b3-f654-4dd1-ae28-0a925bd8eca3,She is the decision maker. The customer is happy about the trial.,2024-04-03 18:24:50,310,EUR
+2aede967-316a-4ca2-862b-160d2beb13a4,7528b7b3-f654-4dd1-ae28-0a925bd8eca3,Customer is happy about the features.,2024-04-03 18:24:50,100,EUR
+ab6345d7-6519-40be-882b-8ad1a0210672,afad7147-a2c8-4357-92ad-60e37dc6b92c,The customer will make the decision based on recommendations and features.,2024-04-03 18:24:50,110,USD
+47a090b0-a0c4-4f1d-9df5-0f1e02caaaa4,968c0474-08bc-4f43-82d3-0e9e6166c722,,2024-04-03 18:24:50,500,EUR
+```
+
+```csv [db/data/app.interactions-Items.texts.csv]
+locale,ID,text
+de,47a090b0-a0c4-4f1d-9df5-0f1e02caaaa4,"Er liebt es, sich mit anderen auszutauschen und gemeinsam das Leben zu genießen"
+fr,2e1a82e7-1f39-4748-85cc-6675292a55cc,"Le client adore le produit. Il veut l'essayer avant de l'acheter."
+de,2e1a82e7-1f39-4748-85cc-6675292a55cc,"Der Kunde liebt das Produkt. Er möchte es ausprobieren, bevor er es kauft."
+de,9dec3516-8212-491f-95e2-5184870dba6d,"Qualität ist für das Produkt wesentlich."
+```
+
+:::
+
+> [!RESULT]
+> `GET /odata/v4/catalog/HeaderView` returns HTTP `200 OK` with exactly **1 record** (`ID: "afad7147-a2c8-4357-92ad-60e37dc6b92c"`, `partner: "0100000003"`, `country_code: "DE"`).
+
+[OPTION END]
+
+:ask[How does CAP combine @requires and @restrict when both are declared on a service or entity?]
+
+---
+
+### Configure the application {time=3m}
+
+Create a service key for your `MyHANAApp-auth` instance and register its hybrid binding with CAP so both the CAP service and the Application Router can load OAuth 2.0 credentials securely without copying secrets into source files.
+
+[OPTION BEGIN [SAP Business Application Studio] sync=env]
+
+1. Create a `default` service key for your `xsuaa` service instance (adjusting `MyHANAApp-auth` if you added a workshop suffix):
+
+    ```console
+    $ cf create-service-key MyHANAApp-auth default
+    ```
+
+2. From the root of your project, bind the CAP hybrid profile to the new service key:
+
+    ```console
+    $ cds bind -2 MyHANAApp-auth:default
+    ```
 
     ![CDS Bind](cds_bind.png)
 
-### Create and grant roles for application
+[OPTION END]
 
-1. Before we can test our application, we need to create a role that includes the XSUAA instance details and grant to that our user. We will do this from the SAP Business Technology Platform cockpit. In the cockpit, you set up the roles and role collections and assign the role collections to your users. This brings the necessary authorization information into the JWT token when the user logs on to your application through XSUAA and Application Router.
+[OPTION BEGIN [Browser Playground] sync=env]
 
-1. Open the SAP BTP cockpit.
+1. Click :ui[Run CLI (F9)]{type=button} (or press :kbd[F9]) to provision the `MyHANAApp-auth` service instance in the simulated Cloud Foundry environment on SAP platform.
+2. Run the remaining commands from `commands.sh` (`cf create-service-key`, `cds bind -2`, and `cf services`) in the CLI bar to create the `default` service key, bind your CAP project, and verify the provisioned service instance.
 
-1. The roles collections are created on subaccount level in the cockpit. Navigate to your subaccount and then to Security > Role Collections. Then press the `+` to create a new Role Collection.
+:::playground{runtime="platform" mode="terminal" title="Step 2: Provision XSUAA Service, Service Key & Hybrid Binding" command="cf create-service xsuaa application MyHANAApp-auth"}
+
+```json [xs-security.json]
+{
+  "xsappname": "myhanaapp",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "oauth2-configuration": {
+    "credential-types": [
+      "binding-secret",
+      "x509"
+    ],
+    "redirect-uris": [
+      "https://*.applicationstudio.cloud.sap/**"
+    ]
+  }
+}
+```
+
+```sh [commands.sh]
+cf create-service xsuaa application MyHANAApp-auth -c xs-security.json
+cf create-service-key MyHANAApp-auth default
+cds bind -2 MyHANAApp-auth:default
+cf services
+```
+
+:::
+
+> [!RESULT]
+> `cf create-service` provisions `MyHANAApp-auth` (`xsuaa`, plan `application`), `cf create-service-key` generates the `default` credential key, `cds bind -2 MyHANAApp-auth:default` records the hybrid binding, and `cf services` lists `MyHANAApp-auth` in your space.
+
+[OPTION END]
+
+---
+
+### Create and grant roles for application {time=4m}
+
+Before testing authenticated requests, create a role collection containing your application's `Admin` role and assign it to your user so the OAuth 2.0 service on SAP platform embeds the `$XSAPPNAME.Admin` scope inside your JWT.
+
+[OPTION BEGIN [SAP Business Application Studio] sync=env]
+
+1. Open the **SAP Business AI Platform** cockpit and navigate to your subaccount.
+
+2. Select :menu[Security > Role Collections] and click :ui[+]{type=button} to create a new role collection.
 
     ![New Role Collection](new_role_collection.png)
 
-1. Name your role collection `MyHANAApp` (plus your group number or intials if you in a group workshop). Then go into edit mode on the role collection. Use the value help for the Role. Use the Application Identifier to find your service instance (`myhanaapp!XXXXX`). Select the role and press **Add**
+3. Name the role collection `MyHANAApp` (plus your group number or initials in a shared workshop), open it in edit mode, and use the **Role Name** value help to locate your service instance's Application Identifier (`myhanaapp!XXXXX`). Select the `Admin` role and click :ui[Add]{type=button}.
 
     ![Select Role](select_role.png)
 
-1. From the Role Collection edit screen you can also grant the role to your user.  In the Users section fill in your email address you use for your SAP BTP account. Save the Role Collection.
+4. In the **Users** section of the role collection edit screen, enter the email address associated with your platform user account and click :ui[Save]{type=button}.
 
     ![Assign Role](assign_role.png)
 
-    See [Assign Role Collections](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/9e1bf57130ef466e8017eab298b40e5e.html) in SAP BTP documentation for more details.
+    > [!NOTE]
+    > See [Assign Role Collections](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/9e1bf57130ef466e8017eab298b40e5e.html) in the SAP Help Portal for additional role management details.
 
-### Adjust Application Router
+[OPTION END]
 
-1. The `approuter` component implements the necessary handshake with XSUAA to let the user log in interactively. The resulting JWT token is sent to the application where it's used to enforce authorization.
+[OPTION BEGIN [Browser Playground] sync=env]
 
-1. Next open the xs-app.json file in the `/app/router` folder.  Here want to make several adjustments. Change the `authenicationMethod` to `route`. This will turn on authentication. You can deactivate it later by switching back to `none`.  Also add/update the routes.  We are adding authentication to CAP service route.  We are also adding the Application Router User API route (`sap-approuter-userapi`), which is nice for testing the UAA connection. We will also add the custom `logoutEndpoint` of `/app-logout`.  You can add this path to your URL if you want to force logout your user; which can be helpful to pickup any changes to your role configuration during development. Finally add the route to the local directory to serve the UI5/Fiori web content.
+You can automate the exact same role collection creation and user assignment with the `btp` CLI.
 
-   ```json
-   {
-   "authenticationMethod": "route",
-   "logout": {
-       "logoutEndpoint": "/app-logout",
-       "logoutPage": "/"
-   },
-   "routes": [
-       {
-           "source": "^/app/(.*)$",
-           "target": "$1",
-           "localDir": ".",
-           "cacheControl": "no-cache, no-store, must-revalidate",
-           "authenticationType": "xsuaa"
-       },
-       {
-           "source": "^/appconfig/",
-           "localDir": ".",
-           "cacheControl": "no-cache, no-store, must-revalidate"
-       },
-       {
-           "source": "^/user-api(.*)",
-           "target": "$1",
-           "service": "sap-approuter-userapi"
-       },
-       {
-           "source": "^/(.*)$",
-           "target": "$1",
-           "destination": "srv-api",
-           "csrfProtection": true,
-           "authenticationType": "xsuaa"
-       }
-   ]
-   }
-   ```
+1. Click :ui[Run CLI (F9)]{type=button} (or press :kbd[F9]) to create the `MyHANAApp` role collection.
+2. Execute the remaining commands from `commands.sh` to assign `MyHANAApp` to `developer@example.com` and list the subaccount's role collections.
 
-### Test
+:::playground{runtime="platform" mode="terminal" title="Step 3: Create & Assign MyHANAApp Role Collection via btp CLI" command="btp create security/role-collection MyHANAApp"}
 
-1. If you open the CAP service test page (`cds watch --profile hybrid` if you need to restart it) and try to access one of the service endpoints or metadata, you should receive an Unauthorized error.
+```sh [commands.sh]
+btp create security/role-collection MyHANAApp --description "Admin access for MyHANAApp"
+btp assign security/role-collection MyHANAApp --to-user developer@example.com
+btp list security/role-collection
+```
+
+:::
+
+> [!RESULT]
+> `btp list security/role-collection` lists `MyHANAApp` alongside the subaccount's built-in role collections, assigned to `developer@example.com`.
+
+[OPTION END]
+
+---
+
+### Adjust Application Router {time=3m}
+
+The `@sap/approuter` module performs the interactive OAuth 2.0 login handshake with `xsuaa` and forwards the resulting JWT to your CAP backend. Now switch `xs-app.json` from unauthenticated pass-through (`"none"`) to route-based authentication (`"route"`), add a custom `/app-logout` endpoint, and expose the built-in `sap-approuter-userapi` service for inspecting the active user token.
+
+[OPTION BEGIN [SAP Business Application Studio] sync=env]
+
+1. Open `app/router/xs-app.json`.
+
+2. Update `authenticationMethod` to `"route"`, add the `logout` configuration (`/app-logout`), add the `/user-api` route (`sap-approuter-userapi`), and add `"authenticationType": "xsuaa"` to both the `/app/` static UI route and the `srv-api` backend route. Replace the file content with the JSON below and press :kbd[Mod+S] to save:
+
+    ```json
+    {
+      "authenticationMethod": "route",
+      "logout": {
+        "logoutEndpoint": "/app-logout",
+        "logoutPage": "/"
+      },
+      "routes": [
+        {
+          "source": "^/app/(.*)$",
+          "target": "$1",
+          "localDir": ".",
+          "cacheControl": "no-cache, no-store, must-revalidate",
+          "authenticationType": "xsuaa"
+        },
+        {
+          "source": "^/appconfig/",
+          "localDir": ".",
+          "cacheControl": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "source": "^/user-api(.*)",
+          "target": "$1",
+          "service": "sap-approuter-userapi"
+        },
+        {
+          "source": "^/(.*)$",
+          "target": "$1",
+          "destination": "srv-api",
+          "csrfProtection": true,
+          "authenticationType": "xsuaa"
+        }
+      ]
+    }
+    ```
+
+    > [!TIP]
+    > Visiting `/app-logout` forces a clean session logout during development so newly assigned role collections take effect immediately on your next sign-in.
+
+[OPTION END]
+
+[OPTION BEGIN [Browser Playground] sync=env]
+
+Debug your updated `xs-app.json` routes and inspect the minted `xsuaa` JWTs across all three personas before sending live traffic to CAP:
+
+1. Click :ui[Test AppRouter Route]{type=button} with `Persona: admin` on `GET /odata/v4/catalog/Interactions_Header` — inspect the minted JWT containing the `myhanaapp.Admin` scope and confirm `200 Forward` to `srv-api`.
+2. Switch the persona dropdown to `Persona: viewer` and click :ui[Test AppRouter Route]{type=button} — the authenticated user passes AppRouter (`200 Forward`) with a JWT that does **not** include `myhanaapp.Admin`.
+3. Switch to `Persona: anonymous` and click :ui[Test AppRouter Route]{type=button} — AppRouter rejects the unauthenticated request with **401 Unauthorized**.
+4. Change the request bar to `GET /app-logout` and click :ui[Test AppRouter Route]{type=button} to verify the `302` logout redirect to `/`.
+
+:::playground{runtime="platform" title="Step 4: Debug AppRouter Routes & Minted XSUAA JWTs" request="GET /odata/v4/catalog/Interactions_Header" persona="admin"}
+
+```json [xs-app.json]
+{
+  "authenticationMethod": "route",
+  "logout": {
+    "logoutEndpoint": "/app-logout",
+    "logoutPage": "/"
+  },
+  "routes": [
+    {
+      "source": "^/app/(.*)$",
+      "target": "$1",
+      "localDir": ".",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/appconfig/",
+      "localDir": ".",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "source": "^/user-api(.*)",
+      "target": "$1",
+      "service": "sap-approuter-userapi"
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "destination": "srv-api",
+      "csrfProtection": true,
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
+```
+
+```json [xs-security.json]
+{
+  "xsappname": "myhanaapp",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "oauth2-configuration": {
+    "credential-types": [
+      "binding-secret",
+      "x509"
+    ],
+    "redirect-uris": [
+      "https://*.applicationstudio.cloud.sap/**"
+    ]
+  }
+}
+```
+
+:::
+
+> [!RESULT]
+> `admin` and `viewer` both forward `GET /odata/v4/catalog/Interactions_Header` to `srv-api` (`200 Forward`), `anonymous` stops with `401 Unauthorized`, and `GET /app-logout` triggers the `302` logout redirect to `/`.
+
+[OPTION END]
+
+---
+
+### Test {time=5m}
+
+Verify the full authentication and authorization chain — confirming that unauthenticated access is rejected, role-protected entities enforce `Admin`, `HeaderView` enforces the `DE` row restriction, and `/user-api/attributes` returns your signed-in identity.
+
+[OPTION BEGIN [SAP Business Application Studio] sync=env]
+
+1. Open the CAP service test page (restart `cds watch --profile hybrid` if needed) and try accessing an entity endpoint or `$metadata` directly. You should receive an **Unauthorized** (`401`) error.
 
     ![Unauthorized](unauthorized_cap.png)
 
-    This means your security setup is working. Accessing the CAP service directly will always produce an error now as there is no authentication token present.  We need to run via the Application Router to generate and forward the authentication token.
+    > [!IMPORTANT]
+    > Receiving HTTP `401` on direct CAP requests confirms that `xsuaa` security is active. All requests must now pass through the Application Router so a valid JWT is minted and forwarded.
 
-1. Without stopping the CAP service, open a second terminal. In this terminal run `cds bind --exec -- npm start --prefix app/router` to start the Application Router but using the `cds bind` command to inject all the `UAA` configuration into the Application Router automatically and securely as well.
+2. Keeping the CAP service running, open a second terminal and launch the Application Router with `cds bind --exec` so your `MyHANAApp-auth` credentials are injected securely at runtime:
+
+    ```console
+    $ cds bind --exec -- npm start --prefix app/router
+    ```
 
     ![Run Application Router](run_app_router.png)
 
-1. Open the application router in a new tab (the new service instance running on port 5000). Click on the `Interactions_Header`. Now instead of the Unauthorized error you received when testing CAP service directly, you should see the data returned normally.
+3. Open the Application Router URL in a new browser tab (port `5000`), sign in when prompted, and click :ui[Interactions_Header]{type=link}. Instead of `401 Unauthorized`, the JSON records are returned normally.
 
     ![CAP Service successful](cap_successful.png)
 
-1. Finally change to the `HeaderView` from the test page. You are now testing with data from the CAP service but all with authentication. You should also only be seeing a single record thanks to the data restriction we placed on the service as well.
+4. Navigate to :ui[HeaderView]{type=link} from the test page. You should see only a **single record** (`country_code: "DE"`) thanks to the `@restrict` filter on the service.
 
     ![Fiori with authentication](fiori_with_authentication.png)
 
-1. Add `/user-api/attributes` to the end of the URL and you should see your Email and other User details. This is testing that the application router is actually getting the security token from the UAA instance.
+5. Append `/user-api/attributes` to the Application Router URL in your browser address bar to inspect your signed-in email, name, and user attributes returned by `sap-approuter-userapi`.
 
     ![test auth details](user_attributes.png)
 
-Congratulations! You have now successfully configured and tested with production level authentication and authorization for the SAP HANA Cloud and Cloud Business Application based project.
+[OPTION END]
 
-If you are wanting to learn about packaging and deploying this complete application as a Multi-Target Application to SAP BTP, Cloud Foundry runtime; there is a separate, optional tutorial which is not part of this mission that covers this step.  Note: that this is an advanced topic and does allocate a large amount of your available resources in an SAP BTP trial account. [Deploy CAP with SAP HANA Cloud project as MTA](hana-cloud-cap-deploy-mta)
+[OPTION BEGIN [Browser Playground] sync=env]
+
+Run all five end-to-end authentication and authorization tests live across the **AppRouter -> OAuth 2.0 service on SAP platform -> CAP & User API** mesh:
+
+1. Switch :ui[Persona]{type=field} to `anonymous` on `GET /odata/v4/catalog/Interactions_Header` and click :ui[Run Mesh Request (F9)]{type=button} — expect **HTTP 401 Unauthorized**.
+2. Switch :ui[Persona]{type=field} to `viewer` (authenticated, without `Admin`) on `GET /odata/v4/catalog/Interactions_Header` and press :kbd[F9] — expect **HTTP 200 OK** with all **4 headers**.
+3. Stay on `viewer`, change the request to `GET /odata/v4/catalog/Interactions_Items`, and press :kbd[F9] — expect **HTTP 403 Forbidden** because `@requires: 'Admin'` blocks non-admin callers.
+4. Switch :ui[Persona]{type=field} to `admin`, change the request to `GET /odata/v4/catalog/HeaderView`, and press :kbd[F9] — expect **HTTP 200 OK** with **1 single row** (`country_code: "DE"`) enforced by `@restrict`.
+5. Change the request to `GET /user-api/attributes` and press :kbd[F9] — expect **HTTP 200 OK** returning the authenticated user's email, name, and `xsuaa` scopes from `sap-approuter-userapi`.
+
+:::playground{runtime="mesh" title="Step 5: End-to-End Authenticated Mesh (AppRouter -> XSUAA -> CAP & User API)" request="GET /odata/v4/catalog/Interactions_Header" persona="admin"}
+
+```json [xs-app.json]
+{
+  "authenticationMethod": "route",
+  "logout": {
+    "logoutEndpoint": "/app-logout",
+    "logoutPage": "/"
+  },
+  "routes": [
+    {
+      "source": "^/app/(.*)$",
+      "target": "$1",
+      "localDir": ".",
+      "cacheControl": "no-cache, no-store, must-revalidate",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/appconfig/",
+      "localDir": ".",
+      "cacheControl": "no-cache, no-store, must-revalidate"
+    },
+    {
+      "source": "^/user-api(.*)",
+      "target": "$1",
+      "service": "sap-approuter-userapi"
+    },
+    {
+      "source": "^/(.*)$",
+      "target": "$1",
+      "destination": "srv-api",
+      "csrfProtection": true,
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
+```
+
+```json [xs-security.json]
+{
+  "xsappname": "myhanaapp",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "oauth2-configuration": {
+    "credential-types": [
+      "binding-secret",
+      "x509"
+    ],
+    "redirect-uris": [
+      "https://*.applicationstudio.cloud.sap/**"
+    ]
+  }
+}
+```
+
+```cds [db/interactions.cds]
+namespace app.interactions;
+
+using {
+    Country,
+    Currency,
+    cuid,
+    managed
+} from '@sap/cds/common';
+
+type BusinessKey : String(10);
+type Price       : Decimal(10, 2);
+type Text        : String(1024);
+
+entity Headers : cuid, managed {
+    items   : Composition of many Items
+                  on items.interaction = $self;
+    partner : BusinessKey;
+    country : Country;
+};
+
+entity Items : cuid {
+    interaction : Association to Headers;
+    text        : localized Text;
+    date        : DateTime;
+    @Semantics.amount.currencyCode: 'currency'
+    price       : Price;
+    currency    : Currency;
+};
+```
+
+```cds [srv/interaction_srv.cds]
+using app.interactions from '../db/interactions';
+using { sap } from '@sap/cds/common';
+
+service CatalogService {
+
+    @requires           : 'authenticated-user'
+    @cds.redirection.target
+    @odata.draft.enabled: true
+    entity Interactions_Header as projection on interactions.Headers;
+
+    @requires: 'Admin'
+    entity Interactions_Items  as projection on interactions.Items;
+
+    @readonly
+    entity Languages           as projection on sap.common.Languages;
+
+    @readonly
+    @restrict: [{ grant: 'READ', where: 'country_code = ''DE''' }]
+    entity HeaderView          as projection on interactions.Headers;
+
+}
+```
+
+```csv [db/data/app.interactions-Headers.csv]
+ID,createdAt,createdBy,modifiedAt,modifiedBy,partner,country_code
+45fc6542-c57b-4ea9-9554-9b40dd46f93b,2024-04-03 18:24:50,User_0,2024-04-03 19:24:50,User_1,0100000000,CA
+7528b7b3-f654-4dd1-ae28-0a925bd8eca3,2024-04-02 18:24:50,User_1,2024-04-02 19:24:50,User_2,0100000002,US
+afad7147-a2c8-4357-92ad-60e37dc6b92c,2024-04-01 18:24:50,User_2,2024-04-01 19:24:50,User_3,0100000003,DE
+968c0474-08bc-4f43-82d3-0e9e6166c722,2024-03-31 18:24:50,User_3,2024-03-31 19:24:50,User_4,0100000004,FR
+```
+
+```csv [db/data/app.interactions-Items.csv]
+ID,interaction_ID,text,date,price,currency_code
+2e1a82e7-1f39-4748-85cc-6675292a55cc,45fc6542-c57b-4ea9-9554-9b40dd46f93b,Customer loves the product. Wants to try it before purchasing.,2024-04-03 18:24:50,100,USD
+9dec3516-8212-491f-95e2-5184870dba6d,45fc6542-c57b-4ea9-9554-9b40dd46f93b,Quality is essential to the product.,2024-04-03 18:24:50,250,USD
+fc0d764b-952e-49a2-824f-183dbfb732a9,7528b7b3-f654-4dd1-ae28-0a925bd8eca3,She is the decision maker. The customer is happy about the trial.,2024-04-03 18:24:50,310,EUR
+2aede967-316a-4ca2-862b-160d2beb13a4,7528b7b3-f654-4dd1-ae28-0a925bd8eca3,Customer is happy about the features.,2024-04-03 18:24:50,100,EUR
+ab6345d7-6519-40be-882b-8ad1a0210672,afad7147-a2c8-4357-92ad-60e37dc6b92c,The customer will make the decision based on recommendations and features.,2024-04-03 18:24:50,110,USD
+47a090b0-a0c4-4f1d-9df5-0f1e02caaaa4,968c0474-08bc-4f43-82d3-0e9e6166c722,,2024-04-03 18:24:50,500,EUR
+```
+
+```csv [db/data/app.interactions-Items.texts.csv]
+locale,ID,text
+de,47a090b0-a0c4-4f1d-9df5-0f1e02caaaa4,"Er liebt es, sich mit anderen auszutauschen und gemeinsam das Leben zu genießen"
+fr,2e1a82e7-1f39-4748-85cc-6675292a55cc,"Le client adore le produit. Il veut l'essayer avant de l'acheter."
+de,2e1a82e7-1f39-4748-85cc-6675292a55cc,"Der Kunde liebt das Produkt. Er möchte es ausprobieren, bevor er es kauft."
+de,9dec3516-8212-491f-95e2-5184870dba6d,"Qualität ist für das Produkt wesentlich."
+```
+
+:::
+
+> [!RESULT]
+> All five security checks pass across the mesh: `anonymous` returns `401`, `viewer` returns `200` on `Interactions_Header` and `403` on `Interactions_Items`, `admin` returns `200` with the single `DE` row on `HeaderView`, and `/user-api/attributes` returns the authenticated user profile and scopes.
+
+[OPTION END]
+
+> [!TROUBLESHOOT] Still seeing HTTP 403 after assigning the `MyHANAApp` role collection
+> Existing OAuth 2.0 sessions cache the JWT scopes granted at sign-in. Visit `/app-logout` (or open an incognito window) to mint a fresh token that includes `$XSAPPNAME.Admin`.
+
+Congratulations! You have configured and tested production-grade authentication and authorization for your SAP HANA Cloud and CAP application.
+
+> [!DETAILS] Optional next step: Multi-Target Application (MTA) deployment
+> To package and deploy this complete application as a Multi-Target Application to the Cloud Foundry runtime on SAP platform, see :tutorial[hana-cloud-cap-deploy-mta]. Note that this is an advanced, optional tutorial outside this mission and consumes a significant portion of the resources available in a trial account.
